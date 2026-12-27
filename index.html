@@ -1,0 +1,2119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#d9e5e9">
+<title>越过冰线｜南方电网防冰抗冰影像长卷</title>
+<style>
+:root{
+  --ink:#112c3c; --ink-2:#254454; --ink-3:#47616f;
+  --rust:#a8492f; --rust-deep:#8c3823;
+  --paper:#f8f5ee; --ice:#dbe7eb;
+  --serif:"Source Han Serif SC Heavy","Source Han Serif SC","Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --stage-w:636;
+  --topbar:52px; --bottombar:42px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#dce7ea;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+img{-webkit-user-drag:none;user-drag:none}
+
+/* ── 横向自由滑动容器 ───────────────────── */
+#viewport{position:relative;width:100vw;height:100vh;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;-webkit-overflow-scrolling:touch;cursor:grab;outline:none}
+#viewport::-webkit-scrollbar{display:none}
+#viewport.dragging{cursor:grabbing}
+#viewport.dragging *{user-select:none!important}
+#stage{position:relative;width:calc(var(--stage-w) * 1vw);height:100vh;overflow:hidden;background:#cfdde3;isolation:isolate}
+body.arch-open #viewport,body.arch-open .topbar,body.arch-open .bottom,body.arch-open .arrows{visibility:hidden;opacity:0;pointer-events:none}
+body.arch-open #snow{z-index:66}
+
+/* ── 背景：原始雪山电网全景，不拉伸、不镜像拼接 ── */
+#bg{position:absolute;left:0;top:0;height:130%;width:auto;max-width:none;z-index:0;pointer-events:none;user-select:none;will-change:transform;transform:translate3d(0,0,0)}
+.bg-tone{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(241,248,249,.60) 0%,rgba(240,247,248,.30) 14%,rgba(236,245,246,.06) 32%,rgba(230,241,243,0) 50%,rgba(11,30,39,.10) 100%),
+    linear-gradient(90deg,rgba(239,246,248,.40) 0%,rgba(239,246,248,0) 15%,rgba(239,246,248,0) 88%,rgba(239,246,248,.32) 100%);
+}
+
+/* ── SVG 绳索层（一根绳贯穿全程） ─────────── */
+#ropes{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible}
+.rope-shadow{fill:none;stroke:rgba(8,22,30,.30);stroke-width:6;stroke-linecap:round;filter:blur(2px);transform:translateY(2px)}
+.rope-outline{fill:none;stroke:#3b4745;stroke-width:4.3;stroke-linecap:round}
+.rope-main{fill:none;stroke:#e6e0d1;stroke-width:2.3;stroke-linecap:round}
+.rope-fiber{fill:none;stroke:#5e6862;stroke-width:.85;stroke-dasharray:1.8 5.4;stroke-linecap:round;opacity:.9}
+.rope-end{fill:#dcd5c4;stroke:#394644;stroke-width:1.8}
+
+/* ── 开篇 ───────────────────────────────── */
+.intro{position:absolute;left:4.4vw;top:12.5vh;width:36vw;max-width:510px;z-index:6}
+/* 光晕统一用 radial-gradient(ellipse 48% 48% at 50% 50%)：在盒子边缘之前就已渐变到全透明，不会出现任何矩形硬边 */
+.intro::before{content:"";position:absolute;z-index:-1;inset:-11vh -12vw -13vh -12vw;pointer-events:none;background:radial-gradient(ellipse 48% 48% at 50% 50%,rgba(245,249,250,.86) 0%,rgba(244,249,250,.72) 34%,rgba(243,248,249,.46) 58%,rgba(242,248,248,.2) 78%,rgba(241,247,248,0) 100%)}
+.eyebrow{display:flex;align-items:center;gap:9px;font-size:10px;font-weight:800;letter-spacing:.2em;color:#3d5f70;margin-bottom:16px;text-shadow:0 1px 10px rgba(255,255,255,.8)}
+.eyebrow::before{content:"";width:24px;height:1px;background:#3d5f70}
+.intro h1{font-family:var(--serif);font-weight:700;font-size:clamp(58px,7.2vw,114px);line-height:1;letter-spacing:.07em;color:#0d2838;margin:0 0 12px -5px;text-shadow:0 2px 26px rgba(255,255,255,.7)}
+.intro .en{font-size:10px;font-weight:800;letter-spacing:.36em;color:#4c6b7b;margin-bottom:20px}
+.intro .rule{width:42px;height:2px;background:var(--rust);margin-bottom:15px}
+.intro .sub{font-family:var(--serif);font-size:clamp(16px,1.5vw,21px);line-height:1.55;color:#17384a;margin:0 0 11px;letter-spacing:.01em}
+.intro .lead{font-size:clamp(12px,.95vw,13.5px);line-height:1.95;color:#2d4c5c;margin:0;max-width:418px;font-weight:450}
+.scroll-tip{display:inline-flex;align-items:center;gap:11px;margin-top:26px;font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#1d4052}
+.scroll-tip .line{position:relative;display:block;width:46px;height:1px;background:rgba(29,64,82,.55);overflow:hidden}
+.scroll-tip .line::after{content:"";position:absolute;inset:0;background:var(--rust);animation:tipmove 2.6s cubic-bezier(.6,.05,.3,.95) infinite}
+@keyframes tipmove{0%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
+
+/* ── 悬挂照片：金属夹的挂环套在绳索上，夹口咬住相纸上沿 ── */
+.hang{position:absolute;z-index:8;margin:0;transform:translateX(-50%) rotate(var(--rot,0deg));transform-origin:50% calc(14px * var(--cs,1));transition:filter .3s ease}
+.clip{position:absolute;left:50%;top:0;width:calc(44px * var(--cs,1));height:calc(92px * var(--cs,1));transform:translateX(-50%);z-index:4;filter:drop-shadow(0 3px 2px rgba(9,24,32,.36));pointer-events:none;overflow:visible}
+.paper{position:relative;margin-top:calc(72px * var(--cs,1));padding:9px 9px 11px;background:var(--paper);border:1px solid rgba(255,255,255,.72);box-shadow:0 26px 36px -18px rgba(9,26,36,.55),0 3px 6px rgba(9,26,36,.22);z-index:2;transition:box-shadow .45s ease}
+.paper::after{content:"";position:absolute;left:50%;top:0;width:calc(62px * var(--cs,1));height:calc(18px * var(--cs,1));transform:translateX(-50%);background:radial-gradient(ellipse 58% 100% at 50% 0%,rgba(9,24,32,.36),rgba(9,24,32,0) 74%);pointer-events:none;z-index:3}
+.hang:hover .paper{box-shadow:0 34px 44px -20px rgba(9,26,36,.62),0 4px 8px rgba(9,26,36,.22)}
+/* 悬停：不缩放照片，整张相纸绕着绳上的挂点轻轻左右晃一下 */
+.hang:hover,.hang:focus-within{animation:sway 1.25s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes sway{
+  0%{transform:translateX(-50%) rotate(var(--rot,0deg))}
+  16%{transform:translateX(-50%) rotate(calc(var(--rot,0deg) + 1.65deg))}
+  40%{transform:translateX(-50%) rotate(calc(var(--rot,0deg) - 1.4deg))}
+  60%{transform:translateX(-50%) rotate(calc(var(--rot,0deg) + .85deg))}
+  78%{transform:translateX(-50%) rotate(calc(var(--rot,0deg) - .45deg))}
+  90%{transform:translateX(-50%) rotate(calc(var(--rot,0deg) + .18deg))}
+  100%{transform:translateX(-50%) rotate(var(--rot,0deg))}
+}
+button.photo{display:block;width:100%;padding:0;margin:0;border:0;color:inherit;text-align:left;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.photo{position:relative;overflow:hidden;background:#c7d5da;line-height:0}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease;filter:saturate(.95) contrast(1.015)}
+.photo img.loaded{opacity:1}
+.photo:focus-visible{outline:2px solid var(--rust);outline-offset:-3px}
+.photo-fallback{display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;padding:14px;font-size:11px;line-height:1.8;color:#46606e;background:repeating-linear-gradient(135deg,#e3ecef 0 10px,#dbe7eb 10px 20px)}
+.photo.load-fail .photo-fallback{display:flex}
+.open-tag{position:absolute;right:8px;bottom:8px;z-index:5;display:inline-flex;align-items:center;gap:5px;padding:6px 10px 6px 11px;border-radius:999px;background:rgba(13,34,46,.82);color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em;line-height:1.2;box-shadow:0 6px 14px -6px rgba(4,16,24,.8);transition:background .25s ease,transform .25s ease;pointer-events:none}
+.open-tag i{font-style:normal;font-size:12px;line-height:1;font-weight:600;transition:transform .25s ease}
+.photo:hover .open-tag,.photo:focus-visible .open-tag{background:var(--rust);transform:translateY(-1px)}
+.photo:hover .open-tag i,.photo:focus-visible .open-tag i{transform:translate(1px,-1px)}
+.paper figcaption{padding:11px 3px 2px}
+.p-year{display:flex;align-items:center;gap:7px;font-size:9.5px;font-weight:800;letter-spacing:.16em;color:var(--rust);white-space:nowrap}
+.p-year::after{content:"";flex:1;height:1px;background:rgba(168,73,47,.28)}
+.p-title{font-family:var(--serif);font-weight:700;font-size:clamp(15px,1.22vw,19px);line-height:1.32;letter-spacing:.01em;color:var(--ink);margin:7px 0 6px}
+.p-brief{font-size:clamp(11.4px,.87vw,12.6px);line-height:1.72;color:#3a5563;margin:0;font-weight:450}
+.p-credit{display:block;margin-top:8px;font-size:9px;line-height:1.5;color:#7d8e96;letter-spacing:.015em}
+/* 2012 竖幅：相纸与其他照片同宽，竖幅照片居中、两侧由相纸留白边 */
+.hang[data-id="p2012"] .photo{width:61%;margin:0 auto}
+.hang[data-id="p2012"] .paper{cursor:zoom-in}
+.hang[data-id="p2012"] figcaption{cursor:default}
+
+/* ── 结尾 ───────────────────────────────── */
+.ending{position:absolute;left:590vw;top:9.5vh;width:min(28vw,400px);z-index:6}
+.ending::before{content:"";position:absolute;z-index:-1;inset:-130px -190px -140px -190px;pointer-events:none;
+  background:radial-gradient(ellipse 48% 46% at 50% 50%,rgba(248,251,251,.975) 0%,rgba(247,250,250,.94) 36%,rgba(246,250,250,.8) 56%,rgba(245,249,249,.55) 74%,rgba(245,249,249,.28) 88%,rgba(244,249,249,0) 100%)}
+.end-kicker{display:flex;align-items:center;gap:9px;font-size:10px;font-weight:800;letter-spacing:.2em;color:var(--rust-deep);margin-bottom:10px}
+.end-kicker::before{content:"";width:20px;height:1px;background:currentColor}
+.ending h2{font-family:var(--serif);font-weight:700;font-size:clamp(32px,3.3vw,52px);line-height:1.22;letter-spacing:.04em;color:#0d2837;margin:0 0 15px;text-shadow:0 1px 14px rgba(255,255,255,.55)}
+.ending>p{font-size:clamp(12px,.92vw,13px);line-height:1.95;color:#2a4757;margin:0 0 16px;font-weight:450;text-align:justify}
+.credits{border-top:1px solid rgba(17,44,60,.3);padding-top:10px;margin-top:4px}
+.credits h4{font-size:9px;font-weight:800;letter-spacing:.17em;color:var(--rust-deep);margin:0 0 7px}
+.credits ol{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:src}
+.credits li{position:relative;padding-left:17px;font-size:9.8px;line-height:1.62;color:#203f50;counter-increment:src}
+.credits li::before{content:counter(src,decimal-leading-zero);position:absolute;left:0;top:1px;color:var(--rust-deep);font-weight:800;font-size:8.5px;letter-spacing:.02em}
+.credits a{color:#1c3c4d;text-decoration:underline;text-decoration-color:rgba(28,60,77,.4);text-underline-offset:2px}
+.credits a:hover{color:var(--rust-deep)}
+.rights-note{font-size:9px;line-height:1.72;color:#3e5866;margin:10px 0 0}
+.back-start{display:inline-flex;align-items:center;gap:8px;margin-top:13px;padding:7px 13px;background:rgba(250,250,246,.55);border:1px solid rgba(17,44,60,.42);color:#17384a;font-size:10px;font-weight:700;letter-spacing:.1em;cursor:pointer;border-radius:2px;transition:background .2s}
+.back-start:hover{background:rgba(255,255,255,.85)}
+
+/* ── 固定界面 ───────────────────────────── */
+.topbar{position:fixed;left:0;right:0;top:0;height:var(--topbar);z-index:40;display:flex;align-items:center;justify-content:space-between;padding:0 4.3vw;pointer-events:none;
+  background:linear-gradient(180deg,rgba(238,245,247,.72) 0%,rgba(238,245,247,.34) 60%,rgba(238,245,247,0) 100%);color:#153748;
+  transition:opacity .35s ease,transform .35s ease}
+body.topbar-hidden .topbar{opacity:0;transform:translateY(-10px)}
+body.arch-open .topbar{transition:none}
+.brand{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.13em;text-shadow:0 1px 8px rgba(255,255,255,.8)}
+.brand svg{width:14px;height:17px;flex:none}
+.top-hint{display:flex;align-items:center;gap:16px;font-size:9.5px;font-weight:600;letter-spacing:.11em;color:#315463;text-shadow:0 1px 8px rgba(255,255,255,.85)}
+.top-hint span{display:inline-flex;align-items:center;gap:8px}
+.top-hint span+span::before{content:"";width:1px;height:9px;background:rgba(49,84,99,.4)}
+
+.bottom{position:fixed;left:0;right:0;bottom:0;height:var(--bottombar);z-index:40;display:flex;align-items:center;gap:16px;padding:0 4.3vw;pointer-events:none;
+  background:linear-gradient(0deg,rgba(222,238,246,.96) 0%,rgba(227,241,247,.74) 58%,rgba(228,241,247,0) 100%);color:#17394a}
+.b-left{font-size:9.5px;font-weight:800;letter-spacing:.15em;white-space:nowrap}
+/* 冰面融线：底栏是一段结着霜的冰轨，走过的地方被融开一道蓝色水路，位置标记是一滴融水 */
+.rail{position:relative;flex:1;height:24px;margin:0 11px;--p:0%}
+.rail-ice,.rail-melt{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.rail-ice{filter:drop-shadow(0 1px 1.6px rgba(15,48,64,.3))}
+.rail-melt{clip-path:inset(-6px calc(100% - var(--p)) -6px -8px)}
+.rail-spark{animation:spark 3.8s ease-in-out infinite}
+@keyframes spark{0%,100%{opacity:.2}50%{opacity:.95}}
+.rail-flow{animation:flow 2.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-108}}
+.rail-drop{position:absolute;left:0;top:50%;width:20px;height:26px;margin:-14px 0 0 -10px;z-index:3;pointer-events:none;will-change:left}
+.rail-drop svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 2px rgba(84,30,16,.36)) drop-shadow(0 0 7px rgba(76,158,224,.62))}
+.rail-drop::before{content:"";position:absolute;left:50%;top:62%;width:66px;height:46px;margin:-23px 0 0 -33px;border-radius:50%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,rgba(120,196,242,.5) 0%,rgba(62,146,212,.3) 42%,rgba(62,146,212,0) 72%)}
+.rail-drop::after{content:"";position:absolute;left:50%;bottom:0;width:14px;height:5px;margin-left:-7px;border-radius:50%;border:1px solid rgba(46,128,190,.62);pointer-events:none;animation:drip 2.6s ease-out infinite}
+@keyframes drip{0%{transform:scale(.5);opacity:.85}70%{transform:scale(1.9);opacity:0}100%{transform:scale(1.9);opacity:0}}
+.b-count{font-size:9.5px;font-weight:700;letter-spacing:.08em;white-space:nowrap;text-align:right;min-width:96px;font-variant-numeric:tabular-nums}
+.arrows{position:fixed;right:4.3vw;bottom:calc(var(--bottombar) + 12px);z-index:41;display:flex;gap:7px}
+.arrows button{width:34px;height:34px;padding:0;border:1px solid rgba(38,72,90,.34);border-radius:50%;background:rgba(249,250,246,.72);color:#1d4154;font-size:18px;line-height:1;cursor:pointer;backdrop-filter:blur(4px);transition:background .2s,border-color .2s}
+.arrows button:hover{background:rgba(255,255,255,.95);border-color:rgba(38,72,90,.6)}
+@media (pointer:coarse){.arrows{display:none}}
+
+/* ── 影像档案页（点击照片进入的新页面） ───── */
+.archive{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;color:var(--ink);overflow:hidden;overflow:clip}
+.archive::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(86% 78% at 10% 6%,#f8fbfa 0%,rgba(248,251,250,0) 62%),
+    radial-gradient(70% 72% at 94% 98%,#d4e3e9 0%,rgba(212,227,233,0) 64%),
+    linear-gradient(180deg,#eef4f5 0%,#e1ebee 100%)}
+.archive[hidden]{display:none}
+/* 进场前在暗处先把档案页排好版（占位、不绘制）：点照片后立刻做，交接进飞入过场时不再临时建 DOM、量布局 */
+.archive.prep{visibility:hidden!important;pointer-events:none}
+.arch-ghost{position:absolute;right:-1.2vw;bottom:-6vh;z-index:0;font-family:var(--serif);font-weight:700;font-size:clamp(220px,33vw,540px);line-height:.82;letter-spacing:-.02em;color:rgba(19,50,66,.058);pointer-events:none;user-select:none;white-space:nowrap}
+.arch-bar{position:relative;z-index:3;flex:none;height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 4vw}
+.arch-brand{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.14em;color:#17394a;white-space:nowrap}
+.arch-brand svg{width:14px;height:17px;flex:none}
+.arch-brand i{font-style:normal;font-weight:500;opacity:.45;margin:0 1px}
+.arch-brand em{font-style:normal;font-weight:700;color:var(--rust-deep)}
+.arch-count{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:10px;font-weight:800;letter-spacing:.22em;color:#5b7482;font-variant-numeric:tabular-nums}
+.arch-back{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border:1px solid rgba(23,57,74,.42);border-radius:999px;background:rgba(250,251,248,.6);color:#17394a;font-size:10.5px;font-weight:800;letter-spacing:.12em;cursor:pointer;transition:background .2s,border-color .2s}
+.arch-back:hover{background:#fff;border-color:rgba(23,50,66,.75)}
+.arch-back:focus-visible,.arch-nav button:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+.arch-body{position:relative;z-index:2;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:3vw;padding:0 4vw 3.2vh}
+
+.arch-visual{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;--ropeH:96px;--cs:1;--archDrop:calc(var(--ropeH) * .5729 + 58px * var(--cs))}
+.arch-rope{position:absolute;left:-4.2vw;top:0;width:calc(100% + 8.4vw);height:var(--ropeH);z-index:1;overflow:visible;pointer-events:none}
+.ar-shadow,.ar-outline,.ar-main,.ar-fiber{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.ar-shadow{stroke:rgba(8,22,30,.26);stroke-width:6;transform:translateY(3px);filter:blur(2px)}
+.ar-outline{stroke:#3b4745;stroke-width:4.3}
+.ar-main{stroke:#e6e0d1;stroke-width:2.3}
+.ar-fiber{stroke:#5e6862;stroke-width:.85;stroke-dasharray:1.8 5.4;opacity:.9}
+.arch-clip{position:absolute;left:50%;top:calc(var(--ropeH) * .5729 - 14px * var(--cs));width:calc(44px * var(--cs));height:calc(92px * var(--cs));transform:translateX(-50%) rotate(-1.1deg);transform-origin:50% calc(14px * var(--cs));z-index:4;filter:drop-shadow(0 4px 3px rgba(9,24,32,.3));pointer-events:none;overflow:visible}
+.arch-print{position:relative;z-index:2;flex:none;margin:var(--archDrop) 0 0;padding:12px;background:var(--paper);border:1px solid rgba(255,255,255,.82);box-shadow:0 42px 60px -32px rgba(7,22,32,.58),0 6px 14px rgba(7,22,32,.15);transition:opacity .18s ease,transform .18s ease}
+.arch-print[hidden]{display:none}
+.arch-print img{display:block;width:100%;height:auto;opacity:0;transition:opacity .45s ease}
+.arch-print img.loaded{opacity:1}
+.arch-print .arch-fail{display:none;position:absolute;inset:12px;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.9;color:#46606e;background:repeating-linear-gradient(135deg,#e3ecef 0 10px,#dbe7eb 10px 20px)}
+.arch-print.load-fail{min-height:280px}
+.arch-print.load-fail .arch-fail{display:flex}
+.arch-plate{position:relative;z-index:2;flex:none;margin:var(--archDrop) 0 0;padding:24px 24px 14px;background-color:#f0e7d2;
+  background-image:repeating-linear-gradient(0deg,rgba(121,99,64,0) 0 31px,rgba(121,99,64,.10) 31px 32px);
+  border:1px solid #d3c4a5;box-shadow:0 36px 52px -28px rgba(9,26,36,.56),0 4px 8px rgba(9,26,36,.2);transition:opacity .18s ease,transform .18s ease}
+.arch-plate[hidden]{display:none}
+.ap-head{display:flex;justify-content:space-between;gap:10px;font-size:10px;font-weight:800;letter-spacing:.17em;color:#87663a;border-bottom:1px solid rgba(120,96,62,.32);padding-bottom:10px;margin-bottom:6px;white-space:nowrap}
+.ap-row{display:flex;align-items:baseline;gap:14px;padding:10px 0;border-bottom:1px dashed rgba(120,96,62,.28)}
+.ap-row b{font-family:var(--serif);font-weight:700;font-size:clamp(34px,3.6vw,50px);line-height:1;color:var(--rust-deep);white-space:nowrap;letter-spacing:-.01em;min-width:1.95em}
+.ap-row b small{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:0;margin-left:3px;color:#774733}
+.ap-row span{font-size:12px;line-height:1.6;color:#494335;font-weight:500}
+.ap-foot{margin-top:10px;font-size:9.5px;color:#7c6b52;letter-spacing:.02em}
+.arch-cap{position:relative;z-index:2;margin-top:11px;padding:0 6px;max-width:92%;text-align:center;font-size:10px;line-height:1.6;color:#5a7481;letter-spacing:.03em}
+
+.arch-text{position:relative;min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:1.2vh 2.2vw 2vh 0;outline:none;scrollbar-width:thin;scrollbar-color:rgba(70,98,112,.38) transparent}
+.arch-text::-webkit-scrollbar{width:5px}
+.arch-text::-webkit-scrollbar-thumb{background:rgba(70,98,112,.34);border-radius:4px}
+.arch-text:focus-visible{outline:1px dashed rgba(140,56,35,.5);outline-offset:-2px}
+.arch-inner{max-width:520px}
+.arch-kicker{display:flex;align-items:center;gap:10px;font-size:10.5px;font-weight:800;letter-spacing:.2em;color:var(--rust-deep);margin-bottom:10px;white-space:nowrap}
+.arch-kicker::before{content:"";width:26px;height:1px;background:currentColor}
+.arch-title{font-family:var(--serif);font-weight:700;font-size:clamp(30px,3.1vw,46px);line-height:1.18;letter-spacing:.02em;color:#0d2838;margin:0 0 11px;text-wrap:balance}
+.arch-sum{font-size:clamp(12.5px,1vw,14px);line-height:1.8;color:#2b4a5a;margin:0 0 12px;font-weight:450;text-align:justify;text-justify:inter-character;letter-spacing:.005em}
+.arch-p{margin:0 0 10px;font-size:clamp(12.5px,.97vw,14px);line-height:1.9;color:#23414f;font-weight:450;text-align:justify;text-justify:inter-character;letter-spacing:.005em}
+.arch-p:first-of-type{margin-top:2px;padding-top:14px;border-top:1px solid rgba(17,44,60,.28);color:#183848}
+.arch-p:last-of-type{margin-bottom:2px}
+.arch-p b{font-weight:700;color:var(--rust-deep)}
+.arch-src{margin-top:10px}
+.arch-src h4{display:flex;align-items:center;gap:8px;font-size:9.5px;font-weight:800;letter-spacing:.18em;color:#8a3f2b;margin:0 0 7px}
+.arch-src h4::after{content:"";flex:1;height:1px;background:rgba(138,63,43,.25)}
+.arch-src a{display:flex;align-items:flex-start;gap:7px;padding:4px 0;font-size:11.5px;line-height:1.6;color:#1c3c4d;text-decoration:underline;text-decoration-color:rgba(28,60,77,.35);text-underline-offset:3px;font-weight:600}
+.arch-src a:hover{color:var(--rust-deep);text-decoration-color:currentColor}
+.arch-src a b{flex:none;font-weight:800;color:var(--rust-deep);text-decoration:none;line-height:1.5}
+.arch-nav{display:flex;align-items:stretch;gap:12px;margin-top:13px}
+.arch-nav button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:9px 14px;border:1px solid rgba(23,57,74,.32);border-radius:3px;background:rgba(250,251,248,.62);color:#17394a;font-size:10px;font-weight:800;letter-spacing:.1em;cursor:pointer;text-align:left;transition:background .2s,border-color .2s;max-width:50%}
+.arch-nav button:hover{background:#fff;border-color:rgba(23,57,74,.62)}
+.arch-nav button small{font-size:9px;font-weight:600;letter-spacing:.02em;color:#5d7784;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arch-nav .nav-next{margin-left:auto;align-items:flex-end;text-align:right}
+.arch-hint{margin-top:10px;font-size:9px;letter-spacing:.1em;color:#7b909a}
+
+/* 档案页内容入场动画 */
+.archive.open .arch-print,.archive.open .arch-plate{animation:archRise 1.05s cubic-bezier(.2,.7,.2,1) .15s backwards}
+.archive.open .arch-cap{animation:fadeIn .9s ease .62s backwards}
+.archive.open .arch-inner>*{animation:archRise .85s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(.32s + var(--i,0) * 68ms)}
+@keyframes archRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.archive.switching .arch-print,.archive.switching .arch-plate,.archive.switching .arch-cap,.archive.switching .arch-inner{opacity:0;transform:translateY(10px)}
+
+/* ── 「取下 · 落位」故事过场（方案甲）：照片离开绳索飞入档案页，返回时挂回原位 ── */
+.fly-print{position:fixed;left:0;top:0;z-index:78;background:var(--paper);border:1px solid rgba(255,255,255,.82);padding:12px;box-shadow:0 42px 60px -32px rgba(7,22,32,.58),0 6px 14px rgba(7,22,32,.15);transform-origin:50% 50%;overflow:hidden;pointer-events:none;will-change:transform;backface-visibility:hidden;contain:layout paint style}
+.fly-print img{display:block;width:100%;height:auto;pointer-events:none;user-select:none;-webkit-user-drag:none}
+/* 过场只做「底色淡入/淡出」这一层整屏透明度：不再叠第二层雾幕，也不模糊/缩放长卷 */
+body.leaving .topbar,body.leaving .bottom,body.leaving .arrows,body.returning .topbar,body.returning .bottom,body.returning .arrows{opacity:0;pointer-events:none}
+.topbar,.bottom,.arrows{transition:opacity .34s ease}
+body.leaving #snow,body.returning #snow{z-index:66}
+body.flying #snow{opacity:0}
+/* 飞行期间连环境小动画也一并暂停，避免它们在长卷与档案页交叠时继续逐帧合成 */
+body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,body.flying .scroll-tip .line::after,body.flying .hang:hover{animation-play-state:paused}
+/* 被取下的卡片：进场时相纸整张让位；返回时只把照片抽走，相纸框、图注一开始就挂在绳上等照片落回 */
+.hang.picked .paper{opacity:0;transition:opacity .15s ease}
+.hang.away .photo{background:#e8eef1}
+.hang.away .photo img{visibility:hidden}
+.hang.away .open-tag{display:none}
+.hang.picking .clip{animation:clipPop .34s cubic-bezier(.3,1.2,.5,1) both}
+@keyframes clipPop{0%{transform:translateX(-50%) rotate(0deg)}36%{transform:translateX(-50%) translateY(-5px) rotate(-8deg) scale(1.05)}72%{transform:translateX(-50%) translateY(1px) rotate(4deg)}100%{transform:translateX(-50%) rotate(0deg)}}
+.hang.just-hung{animation:sway 1.25s cubic-bezier(.36,.07,.19,.97) both}
+/* 档案页过场中的显隐：整屏只让 ::before 底色淡入淡出，其余元素各自轻量过渡 */
+.archive.entering::before{opacity:0}
+.archive.bg-in::before{animation:archBgIn .5s cubic-bezier(.25,.6,.3,1) both;will-change:opacity}
+@keyframes archBgIn{from{opacity:0}to{opacity:1}}
+.archive.open.leaving-back::before{animation:archBgOut .34s cubic-bezier(.4,.05,.3,1) both;will-change:opacity}
+@keyframes archBgOut{from{opacity:1}to{opacity:0}}
+.archive.open .arch-bar{animation:fadeIn .42s ease .04s both}
+.archive.open .arch-ghost{animation:fadeIn .7s ease .08s both}
+.archive.story-pre .arch-print,.archive.story-pre .arch-plate{visibility:hidden}
+.archive.story-pre .arch-clip,.archive.story-pre .arch-rope,.archive.story-pre .arch-cap{opacity:0}
+.archive.story-pre .arch-inner>*,.archive.story-pre .arch-bar,.archive.story-pre .arch-ghost{opacity:0}
+.archive.open.landed .arch-print,.archive.open.landed .arch-plate{animation:none}
+.archive.landed .arch-rope{animation:fadeIn .55s ease .12s both}
+.archive.landed .arch-clip{animation:clipBite .54s cubic-bezier(.25,1.25,.4,1) both}
+@keyframes clipBite{0%{opacity:0;transform:translateX(-50%) translateY(-10px) rotate(-9deg) scale(1.06)}55%{opacity:1;transform:translateX(-50%) translateY(1px) rotate(1.8deg) scale(.99)}100%{opacity:1;transform:translateX(-50%) rotate(-1.1deg)}}
+.archive.back-flying .arch-print,.archive.back-flying .arch-plate{visibility:hidden}
+.archive.back-flying .arch-clip{animation:clipLeave .36s cubic-bezier(.3,1.1,.5,1) both}
+@keyframes clipLeave{0%{transform:translateX(-50%) rotate(-1.1deg)}36%{transform:translateX(-50%) translateY(-4px) rotate(6deg) scale(1.04)}72%{transform:translateX(-50%) translateY(1px) rotate(-3deg)}100%{transform:translateX(-50%) rotate(-1.1deg)}}
+.archive.open.leaving-back .arch-inner>*{animation:none!important;opacity:0;transform:translateY(8px);transition:opacity .12s ease,transform .14s ease}
+.archive.open.leaving-back .arch-cap,.archive.open.leaving-back .arch-ghost,.archive.open.leaving-back .arch-bar,.archive.open.leaving-back .arch-rope{animation:none!important}
+.archive.open.leaving-back .arch-cap,.archive.open.leaving-back .arch-ghost,.archive.open.leaving-back .arch-bar{opacity:0;transition:opacity .14s ease}
+.archive.open.leaving-back .arch-rope{opacity:0;transition:opacity .16s ease}
+.archive.open.leaving-back .arch-clip{opacity:0;transition:opacity .16s ease}
+
+/* ── 开屏雾动画 ─────────────────────────── */
+.fog{position:fixed;inset:0;z-index:70;pointer-events:none;visibility:hidden;opacity:0;overflow:hidden;
+  transition:opacity .32s ease,visibility 0s linear .32s}
+.fog.on{visibility:visible;opacity:1;transition:opacity .34s ease}
+.fog-veil{position:absolute;inset:-8%;transform:scale(1.02);transition:transform 1.6s cubic-bezier(.22,.45,.2,1),opacity 1.3s ease;
+  background:radial-gradient(58% 64% at 26% 36%,rgba(253,254,254,.98) 0%,rgba(243,249,250,.95) 44%,rgba(222,236,240,.93) 100%)}
+.fog.reveal{opacity:0;transition:opacity 1.45s cubic-bezier(.5,.05,.3,1) .08s,visibility 0s linear 1.7s}
+.fog.reveal .fog-veil{transform:scale(1.14);opacity:0}
+.puff{position:absolute;left:50%;top:50%;width:var(--s);height:calc(var(--s) * .72);margin:calc(var(--s) * -.36) 0 0 calc(var(--s) * -.5);border-radius:50%;opacity:0;
+  background:radial-gradient(ellipse at 44% 42%,rgba(255,255,255,1) 0%,rgba(251,253,253,.97) 27%,rgba(227,239,243,.74) 54%,rgba(206,225,232,.34) 67%,rgba(206,225,232,0) 79%);
+  transform:translate3d(calc(var(--px) * 1.28),calc(var(--py) * 1.28),0) scale(.86);will-change:transform,opacity;
+  transition:transform .5s cubic-bezier(.25,.4,.3,1),opacity .36s ease}
+.fog.on .puff{opacity:.96;transform:translate3d(var(--px),var(--py),0) scale(1)}
+.fog.reveal .puff{opacity:0;transform:translate3d(calc(var(--px) * -2.1 - 10vw),calc(var(--py) * -1.5 - 8vh),0) scale(1.7);
+  transition:transform 1.6s cubic-bezier(.25,.5,.25,1) var(--d,0s),opacity 1.45s ease var(--d,0s)}
+
+/* ── 飘雪 & 横屏提示 ─────────────────────── */
+#snow{position:fixed;inset:0;z-index:18;pointer-events:none;transition:opacity .28s ease}
+/* ── 档案页入场前的小简笔动画：内联 SVG + CSS 关键帧，只在画面正中一小块，像加载动画 ── */
+.method{position:fixed;inset:0;z-index:59;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .16s ease}
+.method.on{opacity:1;pointer-events:auto;cursor:pointer}
+.method[hidden]{display:none}
+/* 整屏一层霜白：让长卷退到后面去，正中只留一小块亮处给动画（色调与档案页底色一致，霜散开就是档案页）
+   不用 backdrop-filter 模糊整屏：2× 屏下会把过场帧率拖到 30fps 以下，改用高不透明度渐变，效果接近且几乎零成本 */
+.method::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 70% 64% at 50% 50%,rgba(249,252,253,.975) 0%,rgba(242,248,251,.955) 46%,rgba(232,242,246,.94) 100%)}
+.method-core{position:relative;width:clamp(260px,46vmin,560px);aspect-ratio:8/5}
+/* 竖屏（手机、平板竖放）：宽度跟屏宽走，别被 vmin 压小 */
+@media (max-aspect-ratio:1/1){.method-core{width:clamp(220px,62vw,420px)}}
+.method-core::before{content:"";position:absolute;inset:-42% -48%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 50% 50% at 50% 48%,rgba(250,253,253,.98) 0%,rgba(248,251,252,.9) 36%,rgba(244,249,251,.5) 62%,rgba(243,248,251,0) 100%)}
+.method-svg{display:block;width:100%;height:100%;overflow:visible}
+.method-svg *{stroke-linecap:round;stroke-linejoin:round}
+.method-dots{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);display:flex;gap:5px}
+.method-dots i{width:4px;height:4px;border-radius:50%;background:#40748b;opacity:.25;animation:mDot .9s ease-in-out infinite}
+.method-dots i:nth-child(2){animation-delay:.15s}
+.method-dots i:nth-child(3){animation-delay:.3s}
+.method-svg .m-in{animation:mIn .26s ease both}
+.method-svg .m-bob{animation:mBob 1.15s ease-in-out infinite alternate}
+.method-svg .m-spin{animation:mSpin 1.5s linear infinite;transform-box:fill-box;transform-origin:50% 50%}
+.method-svg .m-flame{animation:mFlame .26s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.method-svg .m-drop{animation:mDrop .64s ease-in both}
+.method-svg .m-spark{animation:mSpark .55s ease-out both;transform-box:fill-box;transform-origin:50% 50%}
+.method-svg .m-snow{animation:mSnow 1.8s linear both;opacity:0}
+.method-svg .m-sway{animation:mSway 1.5s ease-in-out both}
+.method-svg .m-tap{animation:mTap .42s ease-in-out .45s 2 both;transform-box:fill-box;transform-origin:0% 50%}
+.method-svg .m-walk{animation:mWalk .95s cubic-bezier(.35,0,.3,1) .16s both}
+.method-svg .m-rotor{animation:mRotor .12s linear infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
+.method-svg .m-blink{animation:mBlink 1.5s ease-in-out both;transform-box:fill-box;transform-origin:50% 50%}
+.method-svg .m-beam{stroke-dasharray:112;stroke-dashoffset:112;animation:mBeam 1.1s ease-out .3s both}
+.method-svg .m-glow{stroke-dasharray:112;stroke-dashoffset:112;animation:mBeamGlow 1.1s ease-out .3s both}
+.method-svg .m-cutL{animation:mCutL .62s cubic-bezier(.4,0,.7,1) .95s both;transform-box:fill-box;transform-origin:50% 50%}
+.method-svg .m-cutR{animation:mCutR .62s cubic-bezier(.4,0,.7,1) .95s both;transform-box:fill-box;transform-origin:50% 50%}
+.method-svg .m-puff{animation:mPuff .75s ease-out 1s both;transform-box:fill-box;transform-origin:50% 50%}
+.method-svg .m-recoil{animation:mRecoil .5s ease-out .3s both}
+.method-svg .m-draw{animation:mDraw .85s ease-out .45s both}
+.method-svg .m-ping{animation:mPing 1.05s ease-out .25s both;transform-box:fill-box;transform-origin:50% 50%}
+.method-svg .m-melt{animation:mMelt .6s ease-in-out .9s both;transform-box:fill-box;transform-origin:50% 50%}
+.method-svg .m-slide{animation:mSlide .9s cubic-bezier(.4,0,.35,1) .3s both}
+.method-svg .m-drone2{animation:mDrone2 1.5s cubic-bezier(.34,.02,.3,1) .15s both}
+.method-svg .m-load{animation:mLoad 1.5s cubic-bezier(.34,.02,.3,1) .15s both}
+.method-svg .m-cable-out{animation:mCableOut 1.5s ease .15s both}
+.method-svg .m-roll{animation:mRoll .6s ease-in-out 1.02s both}
+@keyframes mIn{from{opacity:0}to{opacity:1}}
+@keyframes mBob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@keyframes mSpin{to{transform:rotate(360deg)}}
+@keyframes mFlame{from{transform:scaleY(.9) skewX(3deg)}to{transform:scaleY(1.14) skewX(-4deg)}}
+@keyframes mDrop{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(34px)}}
+@keyframes mSpark{0%{opacity:0;transform:scale(.3)}35%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.7)}}
+@keyframes mSnow{0%{opacity:0;transform:translateY(-6px)}25%{opacity:.9}100%{opacity:0;transform:translateY(26px)}}
+@keyframes mSway{0%{transform:rotate(-3deg)}55%{transform:rotate(2.2deg)}100%{transform:rotate(0deg)}}
+@keyframes mTap{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-22deg)}}
+@keyframes mWalk{0%{transform:translate(0,0)}100%{transform:translate(16px,-3px)}}
+@keyframes mRotor{from{transform:scaleX(1)}to{transform:scaleX(.3)}}
+@keyframes mBlink{0%,86%,100%{transform:scaleY(1);opacity:1}93%{transform:scaleY(.15);opacity:.6}}
+@keyframes mBeam{0%{opacity:0;stroke-dashoffset:112}14%{opacity:1}72%{opacity:1;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}
+@keyframes mBeamGlow{0%{opacity:0;stroke-dashoffset:112}14%{opacity:.3}72%{opacity:.24;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}
+@keyframes mCutL{0%{opacity:1;transform:translate(0,0) rotate(0deg)}100%{opacity:0;transform:translate(-14px,38px) rotate(-30deg)}}
+@keyframes mCutR{0%{opacity:1;transform:translate(0,0) rotate(0deg)}100%{opacity:0;transform:translate(16px,36px) rotate(28deg)}}
+@keyframes mPuff{0%{opacity:0;transform:translateY(5px) scale(.55)}35%{opacity:.85}100%{opacity:0;transform:translateY(-16px) scale(1.35)}}
+@keyframes mRecoil{0%,100%{transform:translateX(0)}30%{transform:translateX(-3px)}}
+@keyframes mDraw{to{stroke-dashoffset:0}}
+@keyframes mPing{0%{opacity:.8;transform:scale(.35)}100%{opacity:0;transform:scale(1.7)}}
+@keyframes mMelt{0%{opacity:1;transform:scale(1)}100%{opacity:.2;transform:scale(.6)}}
+@keyframes mSlide{0%{transform:translateX(0)}100%{transform:translateX(44px)}}
+@keyframes mDrone2{0%{transform:translateY(-26px)}42%{transform:translateY(0)}58%{transform:translateY(0)}100%{transform:translate(30px,-16px)}}
+@keyframes mLoad{0%{transform:translateY(-26px)}42%{transform:translateY(0)}100%{transform:translateY(0)}}
+@keyframes mCableOut{0%,42%{opacity:1}52%,100%{opacity:0}}
+@keyframes mRoll{0%{transform:translateX(0)}100%{transform:translateX(34px)}}
+@keyframes mDot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:.75;transform:translateY(-2px)}}
+.rotate{display:none;position:fixed;inset:0;z-index:80;background:radial-gradient(ellipse at 50% 40%,#eef5f6,#cfdfe5);align-items:center;justify-content:center;text-align:center;padding:34px;color:#173b4d}
+.rotate-box strong{display:block;font-family:var(--serif);font-size:23px;font-weight:700;letter-spacing:.05em;margin-bottom:10px}
+.rotate-box p{font-size:12px;line-height:1.9;margin:0;color:#36596b}
+.rotate-icon{width:46px;height:46px;margin:0 auto 16px;border:2px solid #2e566a;border-radius:9px;position:relative;animation:rot 2.6s ease-in-out infinite}
+.rotate-icon::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#2e566a;left:50%;bottom:4px;margin-left:-4px}
+@keyframes rot{0%,25%{transform:rotate(0)}65%,100%{transform:rotate(90deg)}}
+@media (orientation:portrait) and (max-width:900px){.rotate{display:flex}}
+
+/* 竖幅照片（2012）在偏矮的屏幕上收起图注短句，把高度让给照片，避免被压得过窄 */
+@media (max-height:700px){
+  .hang[data-id="p2012"] .p-brief{display:none}
+}
+
+/* ── 短屏（手机横屏）适配 ────────────────── */
+@media (max-height:600px){
+  :root{--topbar:38px;--bottombar:32px}
+  .topbar{padding:0 3.4vw}
+  .top-hint{font-size:8.5px;letter-spacing:.08em;gap:10px}
+  .top-hint span:first-child{display:none}
+  .brand{font-size:9.5px;letter-spacing:.1em}
+  .bottom{padding:0 3.4vw;gap:10px}
+  .b-left{font-size:8.5px;letter-spacing:.1em}
+  .b-count{font-size:8.5px;min-width:84px}
+  .rail{height:20px;margin:0 8px}
+  .rail-drop{width:17px;height:22px;margin:-12px 0 0 -8.5px}
+  .rail-drop::before{width:52px;height:38px;margin:-19px 0 0 -26px}
+  .intro{left:4.2vw;top:8.5vh;width:35vw}
+  .intro .eyebrow{font-size:8.5px;margin-bottom:9px;letter-spacing:.16em}
+  .intro h1{font-size:clamp(44px,6.2vw,66px);margin-bottom:8px}
+  .intro .en{font-size:8.5px;letter-spacing:.26em;margin-bottom:11px}
+  .intro .rule{margin-bottom:9px;width:32px}
+  .intro .sub{font-size:13.5px;line-height:1.5;margin-bottom:7px}
+  .intro .lead{font-size:10.5px;line-height:1.78;max-width:300px}
+  .scroll-tip{margin-top:12px;font-size:9px}
+  .scroll-tip .line{width:34px}
+  .ending{top:6.5vh;width:43vw}
+  .ending::before{inset:-56px -48px -62px -48px;background:radial-gradient(ellipse 48% 46% at 50% 50%,rgba(248,251,251,.97) 0%,rgba(247,250,250,.93) 38%,rgba(246,250,250,.78) 58%,rgba(245,249,249,.5) 78%,rgba(245,249,249,.2) 92%,rgba(244,249,249,0) 100%)}
+  .end-kicker{font-size:8.5px;margin-bottom:6px}
+  .ending h2{font-size:30px;line-height:1.18;margin-bottom:8px}
+  .ending>p{font-size:10.5px;line-height:1.75;margin-bottom:8px}
+  .credits{display:block;border-top:0;padding-top:0;margin-top:2px}
+  .credits h4,.credits ol{display:none}
+  .rights-note{font-size:8px;line-height:1.55;margin-top:6px}
+  .back-start{margin-top:9px;padding:5px 10px;font-size:9px}
+  .p-title{font-size:13px;margin:4px 0 3px;line-height:1.28}
+  .p-brief{font-size:9.6px;line-height:1.56;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .p-credit{font-size:8px;margin-top:3px;line-height:1.35}
+  .p-year{font-size:8px}
+  .paper{padding:6px 7px 6px}
+  .paper figcaption{padding:6px 2px 0}
+  .open-tag{font-size:8.5px;padding:4px 7px 4px 8px;right:6px;bottom:6px;gap:3px}
+  .open-tag i{font-size:10px}
+  .hang[data-id="p2012"] .p-brief{display:none}
+  .hang[data-id="p2012"] .p-title{font-size:10.5px;white-space:nowrap}
+
+  /* 档案页短屏 */
+  .arch-bar{height:40px;padding:0 3vw}
+  .arch-brand{font-size:8.5px;gap:6px}
+  .arch-brand svg{width:11px;height:13px}
+  .arch-back{padding:5px 10px;font-size:8.5px;gap:6px}
+  .arch-count{font-size:8px}
+  .arch-body{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:3vw;padding:0 3vw 1.6vh}
+  .arch-visual{--ropeH:64px;--cs:.76}
+  .arch-ghost{font-size:clamp(140px,24vw,260px);bottom:-3vh}
+  .arch-print{padding:8px}
+  .arch-print .arch-fail{inset:8px;font-size:10px}
+  .arch-plate{padding:12px 12px 7px}
+  .ap-head{font-size:8px;padding-bottom:4px;margin-bottom:0}
+  .ap-row{padding:3.5px 0;gap:9px}
+  .ap-row b{font-size:22px;min-width:1.9em}
+  .ap-row b small{font-size:9px}
+  .ap-row span{font-size:9px;line-height:1.42}
+  .ap-foot{margin-top:4px;font-size:8px;line-height:1.45}
+  .arch-cap{margin-top:6px;font-size:8px;line-height:1.45}
+  .arch-text{padding:1vh 1vw 1.5vh 0}
+  .arch-kicker{font-size:8px;margin-bottom:6px;gap:7px}
+  .arch-kicker::before{width:16px}
+  .arch-title{font-size:20px;margin-bottom:6px;line-height:1.22}
+  .arch-sum{font-size:10px;line-height:1.65;margin-bottom:8px}
+  .arch-p{font-size:10.3px;line-height:1.68;margin-bottom:6px}
+  .arch-p:first-of-type{padding-top:8px}
+  .arch-src{margin-top:9px}
+  .arch-src h4{font-size:8px;margin-bottom:4px}
+  .arch-src a{font-size:9px;padding:3px 0;line-height:1.5}
+  .arch-nav{margin-top:10px;gap:8px}
+  .arch-nav button{padding:5px 9px;font-size:8.5px;gap:1px}
+  .arch-nav button small{font-size:7.5px;max-width:110px}
+  .arch-hint{display:none}
+  .puff{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .scroll-tip .line::after,.rotate-icon{animation:none}
+  .hang:hover,.hang:focus-within{animation:none}
+  .rail-spark,.rail-flow,.rail-drop::after{animation:none}
+  #snow{display:none}
+  .puff{display:none}
+  .method{display:none}
+  .fog-veil{transition:none}
+  .archive.open .arch-print,.archive.open .arch-plate,.archive.open .arch-cap,.archive.open .arch-inner>*{animation:none}
+  .archive.switching .arch-print,.archive.switching .arch-plate,.archive.switching .arch-cap,.archive.switching .arch-inner{transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG 符号：金属夹（挂环 + 夹体 + 夹口）& 钢面渐变 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="steelGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f6f4"/><stop offset=".35" stop-color="#c5cdcb"/>
+      <stop offset=".62" stop-color="#e7ebe8"/><stop offset="1" stop-color="#8d9a99"/>
+    </linearGradient>
+    <symbol id="clipSym" viewBox="0 0 44 92">
+      <!-- 挂环：绳索从环中穿过（环内无填充，透出绳身）；环顶加厚，像咬住绳索的夹口 -->
+      <circle cx="22" cy="14" r="9.4" fill="none" stroke="#4f6064" stroke-width="3.2"/>
+      <path d="M12.4 9.2 A11 11 0 0 1 31.6 9.2" fill="none" stroke="#35464a" stroke-width="4.6" stroke-linecap="round"/>
+      <path d="M13.4 17.6 A9.6 9.6 0 0 0 19 22.6" fill="none" stroke="#eef2f0" stroke-width="1.1" stroke-linecap="round" opacity=".8"/>
+      <!-- 颈 -->
+      <rect x="18.6" y="24.5" width="6.8" height="8.5" rx="1.6" fill="#9caaa9" stroke="#435256" stroke-width="1.2"/>
+      <!-- 夹体 -->
+      <rect x="6.5" y="31" width="31" height="33" rx="4.5" fill="url(#steelGrad)" stroke="#3d4c50" stroke-width="1.6"/>
+      <rect x="9.8" y="34.4" width="24.4" height="3" rx="1.5" fill="#fff" opacity=".6"/>
+      <path d="M6.8 48 H37.2" stroke="#4c5b5e" stroke-width="1.1" opacity=".55"/>
+      <circle cx="22" cy="48" r="3" fill="#334246" stroke="#1f2c30" stroke-width=".8"/>
+      <circle cx="21.2" cy="47.1" r=".9" fill="#cfd8d6" opacity=".8"/>
+      <!-- 夹口：向下张开，咬住相纸/吊牌上沿 -->
+      <path d="M8.4 63.6 L35.6 63.6 L38.6 79 Q39.4 85 33.4 85 L10.6 85 Q4.6 85 5.4 79 Z" fill="url(#steelGrad)" stroke="#3d4c50" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M22 65.5 V85" stroke="#4a5a5d" stroke-width="1.1" opacity=".55"/>
+      <path d="M10.2 67.6 H33.8" stroke="#fff" stroke-width="1" opacity=".5"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 24 28" fill="none" stroke="#17394a" stroke-width="1.3" aria-hidden="true">
+      <path d="M12 1 L5 27 M12 1 L19 27 M7 10 H17 M5.6 15 H18.4 M4.2 21 H19.8 M8 5 L16 5"/>
+      <path d="M3 8 L12 5 L21 8"/>
+    </svg>
+    <span>越过冰线</span>
+  </div>
+  <div class="top-hint">
+    <span>2008 至 2026 防冰抗冰影像长卷</span>
+    <span>横向拖动 · 点击照片查看影像档案</span>
+  </div>
+</header>
+
+<div id="viewport" tabindex="0" aria-label="横向影像长卷，可拖动浏览">
+<main id="stage">
+
+  <img id="bg" src="图片/00_背景_冰雪山地电网全景.jpg" alt="层叠雪山、森林与跨谷输电线路的冬季山地全景" draggable="false">
+  <div class="bg-tone" aria-hidden="true"></div>
+
+  <svg id="ropes" aria-hidden="true"></svg>
+
+  <!-- 开篇 -->
+  <section class="intro">
+    <div class="eyebrow">南方电网防冰抗冰 · 融合新闻长卷</div>
+    <h1>越过冰线</h1>
+    <div class="en">CROSSING THE ICE LINE · 2008—2026</div>
+    <div class="rule"></div>
+    <p class="sub">从人围着火焰设备除冰，到无人机把机器人吊上导线</p>
+    <p class="lead">沿着一条穿过雪山的线路往前走。绳子上的每一张照片，都是有人在冰天雪地里待过的现场，从2008年山脊上的火焰，到2026年无人机吊上导线的机器人，都在里头。点开任意一张，看看那年冰天雪地里发生过什么。</p>
+    <div class="scroll-tip"><span>横向拖动，沿线前行</span><span class="line"></span></div>
+  </section>
+
+  <figure class="hang" data-id="p2008" data-ax="88" data-w="25" data-max="330" data-rot="-1.1" data-aspect="1.503" data-nat="750x499">
+    <svg class="clip" aria-hidden="true"><use href="#clipSym"/></svg>
+    <div class="paper">
+      <button class="photo" type="button" data-open="p2008" style="aspect-ratio:750/499" aria-label="打开2008年影像档案：冰雪山脊上的火焰">
+        <img src="图片/2008_南方电网历史抗冰照片_待核画面.jpg" alt="2008年历史照片：电力人员在覆冰山脊上操作火焰设备除冰" draggable="false">
+        <span class="photo-fallback">照片未能载入<br>请检查“图片”文件夹</span>
+        <span class="open-tag" aria-hidden="true"><span>影像档案</span><i>↗</i></span>
+      </button>
+      <figcaption>
+        <span class="p-year">2008 · 历史影像</span>
+        <strong class="p-title">冰雪山脊上的火焰</strong>
+        <p class="p-brief">覆冰的山脊上，电力人员围着火焰设备给冰层加热。2008年那场冰灾之后，不让冰压垮线路，成了每年冬天都要答的题。</p>
+        <span class="p-credit">赵万波 摄｜农村电气化信息网</span>
+      </figcaption>
+    </div>
+  </figure>
+
+  <figure class="hang" data-id="p2011" data-ax="146" data-w="22" data-max="300" data-rot="1" data-aspect="1.5" data-nat="750x500">
+    <svg class="clip" aria-hidden="true"><use href="#clipSym"/></svg>
+    <div class="paper">
+      <button class="photo" type="button" data-open="p2011" style="aspect-ratio:750/500" aria-label="打开2011年影像档案：不惧冰雪的电网人">
+        <img src="图片/2011_电网人员冰雪现场作业.jpg" alt="2011年现场影像：一名电网员工在覆冰设备上作业" draggable="false">
+        <span class="photo-fallback">照片未能载入<br>请检查“图片”文件夹</span>
+        <span class="open-tag" aria-hidden="true"><span>影像档案</span><i>↗</i></span>
+      </button>
+      <figcaption>
+        <span class="p-year">2011 · 现场影像</span>
+        <strong class="p-title">不惧冰雪的电网人</strong>
+        <p class="p-brief">2011年，一名电网员工系着安全绳，俯在裹满冰挂的设备上作业。那几年的冬天，守线路还得靠人上去。</p>
+        <span class="p-credit">王林 摄｜农村电气化信息网</span>
+      </figcaption>
+    </div>
+  </figure>
+
+  <figure class="hang" data-id="p2012" data-ax="204" data-w="22" data-max="300" data-rot="-0.7" data-aspect="1.632" data-nat="487x795">
+    <svg class="clip" aria-hidden="true"><use href="#clipSym"/></svg>
+    <div class="paper">
+      <button class="photo" type="button" data-open="p2012" style="aspect-ratio:487/795" aria-label="打开2012年影像档案：输电线路三相短接">
+        <img src="图片/2012_输电线路三相短接作业.jpg" alt="2012年现场影像：作业人员在输电导线上开展三相短接作业（竖幅）" draggable="false">
+        <span class="photo-fallback">照片未能载入<br>请检查“图片”文件夹</span>
+        <span class="open-tag" aria-hidden="true"><span>影像档案</span><i>↗</i></span>
+      </button>
+      <figcaption>
+        <span class="p-year">2012 · 现场影像</span>
+        <strong class="p-title">输电线路三相短接</strong>
+        <p class="p-brief">2012年，三名作业人员攀在铁塔的绝缘子串和导线上做三相短接。融冰之前，得有人先上去，把线路短接好。</p>
+        <span class="p-credit">杨彬 摄｜农村电气化信息网</span>
+      </figcaption>
+    </div>
+  </figure>
+
+  <figure class="hang" data-id="p2013" data-ax="262" data-w="22" data-max="300" data-rot="1.2" data-aspect="1.506" data-nat="750x498">
+    <svg class="clip" aria-hidden="true"><use href="#clipSym"/></svg>
+    <div class="paper">
+      <button class="photo" type="button" data-open="p2013" style="aspect-ratio:750/498" aria-label="打开2013年影像档案：观冰员在四格峰顶巡视">
+        <img src="图片/2013_观冰员山顶巡视.jpg" alt="2013年现场影像：观冰员在四格峰顶巡视输电线路" draggable="false">
+        <span class="photo-fallback">照片未能载入<br>请检查“图片”文件夹</span>
+        <span class="open-tag" aria-hidden="true"><span>影像档案</span><i>↗</i></span>
+      </button>
+      <figcaption>
+        <span class="p-year">2013 · 现场影像</span>
+        <strong class="p-title">观冰员在四格峰顶巡视</strong>
+        <p class="p-brief">2013年，四格峰顶，观冰员踩着积雪巡视线路。冰情有多厚，得靠人走上去看一眼。</p>
+        <span class="p-credit">李泵 摄｜农村电气化信息网</span>
+      </figcaption>
+    </div>
+  </figure>
+
+  <figure class="hang" data-id="p2018a" data-ax="320" data-w="22" data-max="300" data-rot="-1.3" data-aspect="1.506" data-nat="750x498">
+    <svg class="clip" aria-hidden="true"><use href="#clipSym"/></svg>
+    <div class="paper">
+      <button class="photo" type="button" data-open="p2018a" style="aspect-ratio:750/498" aria-label="打开2018年影像档案：喷火无人机首上阵">
+        <img src="图片/2018_六盘水无人机喷火融冰_李泵摄.jpg" alt="2018年现场影像：无人机悬停在覆冰线路旁喷出火焰，六盘水供电局首次无人机喷火融冰作业" draggable="false">
+        <span class="photo-fallback">照片未能载入<br>请检查“图片”文件夹</span>
+        <span class="open-tag" aria-hidden="true"><span>影像档案</span><i>↗</i></span>
+      </button>
+      <figcaption>
+        <span class="p-year">2018 · 技术突破</span>
+        <strong class="p-title">喷火无人机首上阵</strong>
+        <p class="p-brief">2018年，六盘水供电局第一次用无人机喷火给地线融冰。雾很大，那簇火就悬在导线旁边。</p>
+        <span class="p-credit">李泵 摄｜农村电气化信息网</span>
+      </figcaption>
+    </div>
+  </figure>
+
+  <figure class="hang" data-id="p2018b" data-ax="378" data-w="22" data-max="300" data-rot="0.9" data-aspect="1.778" data-nat="800x450">
+    <svg class="clip" aria-hidden="true"><use href="#clipSym"/></svg>
+    <div class="paper">
+      <button class="photo" type="button" data-open="p2018b" style="aspect-ratio:800/450" aria-label="打开2018年影像档案：激光大炮远程断冰">
+        <img src="图片/2018_激光清障仪现场融冰.jpg" alt="2018年现场影像：两名工作人员在冰雪中操作第五代激光清障仪" draggable="false">
+        <span class="photo-fallback">照片未能载入<br>请检查“图片”文件夹</span>
+        <span class="open-tag" aria-hidden="true"><span>影像档案</span><i>↗</i></span>
+      </button>
+      <figcaption>
+        <span class="p-year">2018 · 技术突破</span>
+        <strong class="p-title">“激光大炮”远程断冰</strong>
+        <p class="p-brief">2018年2月1日，韶关110千伏大梅线上，两名从东莞赶来支援的人员架起“激光大炮”。隔着一段距离，5到8分钟后，12厘米厚的冰层被切断。</p>
+        <span class="p-credit">报道配图｜国资委网站／新浪新闻</span>
+      </figcaption>
+    </div>
+  </figure>
+
+  <figure class="hang" data-id="p2022" data-ax="436" data-w="22" data-max="300" data-rot="-0.9" data-aspect="1.3345" data-nat="750x562">
+    <svg class="clip" aria-hidden="true"><use href="#clipSym"/></svg>
+    <div class="paper">
+      <button class="photo" type="button" data-open="p2022" style="aspect-ratio:750/562" aria-label="打开2022年影像档案：给铁塔装上冰情感知">
+        <img src="图片/2022_耐张塔覆冰监测装置安装_资料图片.jpg" alt="2022年资料图片：两名电力人员在耐张塔绝缘子串上安装导线覆冰监测装置" draggable="false">
+        <span class="photo-fallback">照片未能载入<br>请检查“图片”文件夹</span>
+        <span class="open-tag" aria-hidden="true"><span>影像档案</span><i>↗</i></span>
+      </button>
+      <figcaption>
+        <span class="p-year">2022 · 数字观冰</span>
+        <strong class="p-title">给铁塔装上“冰情感知”</strong>
+        <p class="p-brief">冰雾里，两名电力人员蹲在耐张塔的绝缘子串上，给导线装上覆冰监测装置。到2022年，1130套装置守着753条线路，重点线路的覆冰能提前3天被看见。</p>
+        <span class="p-credit">资料图片｜南网科研院南方电网防灾减灾中心 供图</span>
+      </figcaption>
+    </div>
+  </figure>
+
+  <figure class="hang" data-id="p2024" data-ax="494" data-w="22" data-max="300" data-rot="-0.8" data-aspect="1.779" data-nat="900x506">
+    <svg class="clip" aria-hidden="true"><use href="#clipSym"/></svg>
+    <div class="paper">
+      <button class="photo" type="button" data-open="p2024" style="aspect-ratio:900/506" aria-label="打开2024年影像档案：自动除冰机器人上线">
+        <img src="图片/2024_自动除冰机器人作业.jpg" alt="2024年现场影像：自动除冰机器人夹在覆冰导线上作业" draggable="false">
+        <span class="photo-fallback">照片未能载入<br>请检查“图片”文件夹</span>
+        <span class="open-tag" aria-hidden="true"><span>影像档案</span><i>↗</i></span>
+      </button>
+      <figcaption>
+        <span class="p-year">2024 · 机器人上线</span>
+        <strong class="p-title">自动除冰机器人“上线”</strong>
+        <p class="p-brief">2024年1月24日，韶关乳源10千伏红云线上，一台自动除冰机器人夹着导线，转动机械臂击碎覆冰。那是当地头一回让它上线路，现场还试了大于35度的拉线。</p>
+        <span class="p-credit">广州日报·新花城记者李天研 通讯员吴世韶、陈佳洛</span>
+      </figcaption>
+    </div>
+  </figure>
+
+  <figure class="hang" data-id="p2026" data-ax="558" data-w="25.5" data-max="340" data-rot="1.1" data-aspect="1.778" data-nat="1200x675">
+    <svg class="clip" aria-hidden="true"><use href="#clipSym"/></svg>
+    <div class="paper">
+      <button class="photo" type="button" data-open="p2026" style="aspect-ratio:1200/675" aria-label="打开2026年影像档案：无人机吊运，履带破冰">
+        <img src="图片/2026_无人机吊运除冰机器人.jpg" alt="2026年现场影像：雪山线路上，除冰机器人悬在覆冰导线旁作业" draggable="false">
+        <span class="photo-fallback">照片未能载入<br>请检查“图片”文件夹</span>
+        <span class="open-tag" aria-hidden="true"><span>影像档案</span><i>↗</i></span>
+      </button>
+      <figcaption>
+        <span class="p-year">2026 · 智能协同</span>
+        <strong class="p-title">无人机吊运，履带破冰</strong>
+        <p class="p-brief">2026年12月，云南昭通海拔2259米的35千伏云金线上，无人机把一台除冰机器人吊上了覆冰导线。人不用再上去，待在两公里外盯着实时画面遥控它一点点破冰。这一次，不用停电。</p>
+        <span class="p-credit">云南日报记者段晓瑞 通讯员吴学迁 摄影报道</span>
+      </figcaption>
+    </div>
+  </figure>
+
+  <!-- 结尾 -->
+  <section class="ending">
+    <div class="end-kicker">尾声 · AFTER THE ICE</div>
+    <h2>越过冰线，<br>守住灯火。</h2>
+    <p>冰雪还会再来，线路仍穿行于群山。2008年，人在覆冰的山脊上，围着火焰设备给冰层加热；2026年，人在两公里外，隔着实时画面遥控无人机把机器人吊上导线，不用停电。十八年过去，设备换了一代又一代，想做的事却一直没变。让冰情早一点被看见，让上去的人少一分危险，让山下的灯一直亮着。冰线还在那里，越过它的，从来不只是技术。</p>
+    <div class="credits">
+      <h4>影像与报道来源</h4>
+      <ol>
+        <li><a href="https://ncdqh.com.cn/character/201802/187143.html" target="_blank" rel="noopener">农村电气化信息网《回答南网风雪十年路》</a>（2018-02-02）</li>
+        <li><a href="https://news.sina.com.cn/c/2018-02-02/doc-ifyreuzn1707568.shtml" target="_blank" rel="noopener">国资委网站《采用科技利器 破解融冰难题》</a>（新浪新闻，2018-02-02）</li>
+        <li><a href="https://www.nea.gov.cn/2022-02/28/c_1310491732.htm" target="_blank" rel="noopener">科技日报《“数字观冰”助电网从容应对冰雪来袭》</a>（国家能源局，2022-02-28）</li>
+        <li><a href="https://huacheng.gz-cmc.com/pages/2024/01/25/SF114449277aedcf9a8b0441f68d65b8.html" target="_blank" rel="noopener">广州日报·新花城《广东电网出动机器人“上线”除冰》</a>（2024-01-25）</li>
+        <li><a href="https://www.yndaily.com/html/2026/zhoushi_1218/147399.html" target="_blank" rel="noopener">云南日报《智能装备协同开展线路除冰保电》</a>（2026-12-18）</li>
+      </ol>
+      <p class="rights-note">背景全景为 AI 生成的示意场景，非新闻现场影像。</p>
+    </div>
+    <button class="back-start" type="button" id="backStart"><span>回到开场</span><span>↺</span></button>
+  </section>
+
+</main>
+</div>
+
+<!-- 影像档案页：点击任意照片进入 -->
+<div class="archive" id="archive" role="dialog" aria-modal="true" aria-label="影像档案" hidden>
+  <div class="arch-ghost" id="archGhost" aria-hidden="true">2018</div>
+  <header class="arch-bar">
+    <div class="arch-brand">
+      <svg viewBox="0 0 24 28" fill="none" stroke="#17394a" stroke-width="1.3" aria-hidden="true">
+        <path d="M12 1 L5 27 M12 1 L19 27 M7 10 H17 M5.6 15 H18.4 M4.2 21 H19.8 M8 5 L16 5"/>
+        <path d="M3 8 L12 5 L21 8"/>
+      </svg>
+      <span>越过冰线</span><i>／</i><em>影像档案</em>
+    </div>
+    <div class="arch-count" id="archCount">01 / 09</div>
+    <button class="arch-back" id="archBack" type="button"><span>回到长卷</span><span aria-hidden="true">✕</span></button>
+  </header>
+  <div class="arch-body">
+    <section class="arch-visual" id="archVisual" aria-label="影像与署名">
+      <svg class="arch-rope" viewBox="0 0 600 96" preserveAspectRatio="none" aria-hidden="true">
+        <path class="ar-shadow" d="M-4 22 C150 66 450 66 604 22"/>
+        <path class="ar-outline" d="M-4 22 C150 66 450 66 604 22"/>
+        <path class="ar-main" d="M-4 22 C150 66 450 66 604 22"/>
+        <path class="ar-fiber" d="M-4 22 C150 66 450 66 604 22"/>
+      </svg>
+      <svg class="arch-clip" aria-hidden="true"><use href="#clipSym"/></svg>
+      <figure class="arch-print" id="archPrint">
+        <img id="archImg" alt="" draggable="false">
+        <span class="arch-fail" id="archFail">照片未能载入<br>请检查“图片”文件夹</span>
+      </figure>
+      <div class="arch-plate" id="archPlate" hidden>
+        <div class="ap-head"><span>2022</span><span>覆冰监测 · 数据记录</span></div>
+        <div class="ap-row"><b>1130<small>套</small></b><span>覆冰监测装置接入<br>“网省两级部署、网省地三级应用”</span></div>
+        <div class="ap-row"><b>753<small>条</small></b><span>中重冰区重要线路与西电东送主网架<br>753条输电线路冰情实时监测</span></div>
+        <div class="ap-row"><b>3<small>天</small></b><span>重点线路覆冰<br>预测时长</span></div>
+        <div class="ap-foot">来源 科技日报 2022.02.28　原报道无现场配图，以数据牌呈现</div>
+      </div>
+      <div class="arch-cap" id="archCap"></div>
+    </section>
+    <section class="arch-text" id="archText" tabindex="0" aria-label="档案正文，可上下滚动">
+      <div class="arch-inner" id="archInner"></div>
+    </section>
+  </div>
+</div>
+
+<!-- 开屏雾层 -->
+<div class="fog" id="fog" aria-hidden="true">
+  <div class="fog-veil"></div>
+  <i class="puff" style="--px:-18vw;--py:-8vh;--s:78vmax;--d:0s"></i>
+  <i class="puff" style="--px:16vw;--py:-14vh;--s:70vmax;--d:.02s"></i>
+  <i class="puff" style="--px:24vw;--py:16vh;--s:66vmax;--d:.05s"></i>
+  <i class="puff" style="--px:-26vw;--py:18vh;--s:72vmax;--d:.03s"></i>
+  <i class="puff" style="--px:0vw;--py:0vh;--s:60vmax;--d:.07s"></i>
+  <i class="puff" style="--px:-6vw;--py:-22vh;--s:56vmax;--d:.09s"></i>
+</div>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<div class="method" id="method" hidden aria-hidden="true"></div>
+
+<div class="bottom" aria-hidden="true">
+  <span class="b-left">2008 至 2026</span>
+  <div class="rail" id="rail"></div>
+  <span class="b-count" id="counter">序章 · 0%</span>
+</div>
+
+<div class="arrows">
+  <button type="button" id="arrowLeft" aria-label="向左浏览">‹</button>
+  <button type="button" id="arrowRight" aria-label="向右浏览">›</button>
+</div>
+
+<div class="rotate" role="dialog" aria-label="请横屏浏览">
+  <div class="rotate-box">
+    <div class="rotate-icon"></div>
+    <strong>把手机横过来</strong>
+    <p>这是一幅横向铺开的冰雪长卷。<br>把手机横过来，左右拖动，沿着冰线慢慢看。</p>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const vp = $('#viewport'), stage = $('#stage'), bg = $('#bg'), svg = $('#ropes');
+const STAGE_VW = 636;          // 与 CSS --stage-w 保持一致
+const ROPE_START = 41;         // 绳索起点（vw）
+const ROPE_END = 600;          // 绳索终点（vw）
+const SHORT_MAX_H = 600;
+const LOOP_R = 14;             // 夹子挂环中心到夹子顶部的距离（与 clipSym 对应）
+const CLIP_SHORT = 0.76;       // 短屏夹子缩放（长卷与档案页共用同一比例）
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W = 0, H = 0, shortMode = false, rafLayout = 0, bgW = 4096, suppressClick = false;
+
+/* ───────── 绳索数学：一根绳贯穿全程，自然下垂 ───────── */
+function ropeY(xv){
+  const u = xv - ROPE_START;
+  if (shortMode){
+    return H * (0.158
+      + 0.012 * Math.sin(u / 84 * Math.PI * 2 + 0.55)
+      + 0.003 * Math.sin(u / 31 * Math.PI * 2 + 1.35));
+  }
+  const c = H < 700 ? 0.305 : 0.285;
+  return H * (c
+    + 0.021 * Math.sin(u / 84 * Math.PI * 2 + 0.55)
+    + 0.0048 * Math.sin(u / 31 * Math.PI * 2 + 1.35));
+}
+
+function ropePath(){
+  const pxPerVw = W / 100, pts = [];
+  const startPx = ROPE_START * pxPerVw, endPx = ROPE_END * pxPerVw;
+  const step = Math.max(10, Math.round(16 * pxPerVw) / 8);
+  for (let x = startPx; x <= endPx + 0.5; x += step){
+    pts.push([x, ropeY(x / pxPerVw)]);
+  }
+  pts.push([endPx, ropeY(ROPE_END)]);
+  let d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+  for (let i = 1; i < pts.length; i++) d += ' L' + pts[i][0].toFixed(1) + ' ' + pts[i][1].toFixed(1);
+  return d;
+}
+
+function buildRopes(){
+  // 以舞台实际像素为坐标系（636vw 宽），与 CSS 尺寸 1:1 对应，避免 SVG 默认等比居中导致绳索只画在中段
+  const stagePx = STAGE_VW * W / 100;
+  svg.setAttribute('viewBox', '0 0 ' + stagePx.toFixed(2) + ' ' + H);
+  svg.removeAttribute('width');
+  svg.removeAttribute('height');
+  const d = ropePath();
+  let html = '';
+  ['rope-shadow', 'rope-outline', 'rope-main', 'rope-fiber'].forEach(cls => {
+    html += '<path class="' + cls + '" d="' + d + '"/>';
+  });
+  [ROPE_START, ROPE_END].forEach(xv => {
+    html += '<circle class="rope-end" cx="' + (xv * W / 100).toFixed(1) + '" cy="' + ropeY(xv).toFixed(1) + '" r="6"/>';
+  });
+  svg.innerHTML = html;
+}
+
+/* ───────── 布局：照片尺寸、挂点（夹子挂环中心 = 绳索上的挂点） ───────── */
+function layout(){
+  W = vp.clientWidth || window.innerWidth;
+  H = vp.clientHeight || window.innerHeight;
+  shortMode = H <= SHORT_MAX_H;
+  // 所有夹子共用同一缩放：长卷与档案页一致，短屏整体等比缩小
+  const cs = shortMode ? CLIP_SHORT : 1;
+  const fit = shortMode ? Math.min(1, H / 400) : Math.max(0.78, Math.min(1, H / 760));
+  const bottomLimit = H - (shortMode ? 38 : 50);   // 相纸下沿必须留在底栏之上
+
+  $$('.hang').forEach(el => {
+    const d = el.dataset;
+    const ax = parseFloat(d.ax);
+    const y = ropeY(ax);
+    const top = y - LOOP_R * cs;
+    el.style.left = (ax * W / 100).toFixed(1) + 'px';
+    el.style.top = top.toFixed(1) + 'px';
+    el.style.setProperty('--cs', cs.toFixed(2));
+    el.style.setProperty('--rot', (d.rot || '0') + 'deg');
+
+    let w = Math.min(W * parseFloat(d.w) / 100, parseFloat(d.max) || 300) * fit;
+    // 按实际高度反复校正：宽度收窄后图注可能换行变高，直到相纸底边不越过屏内安全线
+    for (let i = 0; i < 6; i++){
+      el.style.width = w.toFixed(1) + 'px';
+      const bottom = top + el.offsetHeight;
+      if (bottom <= bottomLimit || w <= 78) break;
+      w = Math.max(78, w - (bottom - bottomLimit) * 0.94 - 1);
+    }
+    el.style.width = w.toFixed(1) + 'px';
+  });
+
+  buildRopes();
+  updateBg();
+  if (archVisible) layoutArchiveVisual();
+  update();
+}
+
+/* ───────── 背景视差：不拉伸、不循环，沿长卷缓慢横移 ───────── */
+function updateBg(){
+  if (!bg) return;
+  bgW = bg.clientWidth || (H * 1.3 * 5.0067);
+  const max = vp.scrollWidth - vp.clientWidth;
+  const stageW = stage.offsetWidth || W;
+  const minK = max > 0 ? Math.max(0, (stageW - bgW) / max) : 0;
+  const k = Math.min(1, minK);
+  bg.style.transform = 'translate3d(' + (vp.scrollLeft * k).toFixed(2) + 'px,0,0)';
+}
+
+/* ───────── 进度与年份提示（从照片挂件的年份标签 + 尾声生成） ───────── */
+const chapterMarks = $$('.hang').map(el => ({
+  x: parseFloat(el.dataset.ax) - 25,      // 照片中心行至视口约 55% 处时切换年份
+  year: el.querySelector('.p-year').textContent.split('·')[0].trim()
+})).concat([{ x: 565, year: '尾声' }]);
+const railEl = $('#rail');
+let railDrop = null;
+/* 底栏冰轨：结霜轨道（带冰凌小凸起、裂纹与星芒）+ 会被融开的蓝色水路 + 一滴融水标记 */
+(function buildRail(){
+  if (!railEl) return;
+  let seed = 20261227;
+  const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const xs = [0];
+  while (xs[xs.length - 1] < 1000) xs.push(Math.min(1000, xs[xs.length - 1] + 9 + Math.round(rnd() * 10)));
+  const top = [];
+  xs.forEach((x, i) => {
+    top.push((i ? 'L' : 'M') + x + ' ' + (6.6 + Math.sin(x / 41 + 0.6) * 0.8 + (rnd() - 0.5) * 1.4).toFixed(1));
+  });
+  const bot = [];
+  for (let i = xs.length - 1; i >= 0; i--){
+    const x = xs[i], y = 20 + Math.sin(x / 37 + 1.9) * 0.8 + (rnd() - 0.5) * 1.2;
+    bot.push('L' + x + ' ' + y.toFixed(1));
+    if (rnd() < 0.3 && x > 8 && x < 992){   // 朝下的冰凌小尖
+      bot.push('L' + (x + 2.4).toFixed(1) + ' ' + y.toFixed(1) + ' L' + (x + 4.2).toFixed(1) + ' ' + (y + 2.6 + rnd() * 1.6).toFixed(1) + ' L' + (x + 6).toFixed(1) + ' ' + y.toFixed(1));
+    }
+  }
+  const icePath = top.join(' ') + ' L1000 19.6 ' + bot.join(' ') + ' Z';
+  let cracks = '', sparks = '';
+  for (let i = 0; i < 26; i++){
+    const x = 14 + rnd() * 972, y = 9.2 + rnd() * 8.2, dx = (rnd() - 0.5) * 18, dy = (rnd() - 0.5) * 4.6;
+    cracks += '<path d="M' + x.toFixed(1) + ' ' + y.toFixed(1) + ' l' + (dx * 0.55).toFixed(1) + ' ' + dy.toFixed(1) + ' l' + (dx * 0.45).toFixed(1) + ' ' + (-dy * 0.45).toFixed(1) + '" fill="none" stroke="' + (i % 3 ? 'rgba(255,255,255,.58)' : 'rgba(54,100,122,.32)') + '" stroke-width=".9" stroke-linecap="round" vector-effect="non-scaling-stroke"/>';
+  }
+  [[84, 9.4, -0.6], [276, 19.4, -1.9], [536, 9.2, -3.1], [742, 19.2, -0.9], [928, 9.6, -2.5]].forEach(a => {
+    const x = a[0], y = a[1];
+    sparks += '<path class="rail-spark" style="animation-delay:' + a[2] + 's" d="M' + x + ' ' + (y - 3.3) + ' Q' + (x + 0.5) + ' ' + (y - 0.5) + ' ' + (x + 3.3) + ' ' + y + ' Q' + (x + 0.5) + ' ' + (y + 0.5) + ' ' + x + ' ' + (y + 3.3) + ' Q' + (x - 0.5) + ' ' + (y + 0.5) + ' ' + (x - 3.3) + ' ' + y + ' Q' + (x - 0.5) + ' ' + (y - 0.5) + ' ' + x + ' ' + (y - 3.3) + ' Z" fill="#fff"/>';
+  });
+  const ice = '<svg class="rail-ice" viewBox="0 0 1000 28" preserveAspectRatio="none" aria-hidden="true"><defs>'
+    + '<linearGradient id="iceGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".16" stop-color="#effaff"/><stop offset=".46" stop-color="#c3e0ec"/><stop offset=".8" stop-color="#93bfd2"/><stop offset="1" stop-color="#d6ecf5"/></linearGradient></defs>'
+    + '<path d="' + icePath + '" fill="url(#iceGrad)" stroke="rgba(44,86,106,.45)" stroke-width="1.1" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'
+    + cracks + sparks + '</svg>';
+  const mt = [], mb = [], mid = [];
+  for (let x = 0; x <= 1000; x += 20){
+    mt.push((x ? 'L' : 'M') + x + ' ' + (10.5 + Math.sin(x / 58 + 1.2) * 0.7 + Math.sin(x / 23) * 0.32).toFixed(1));
+    mid.push((x ? 'L' : 'M') + x + ' ' + (13.7 + Math.sin(x / 52 + 0.8) * 0.55).toFixed(1));
+  }
+  for (let x = 1000; x >= 0; x -= 20) mb.push('L' + x + ' ' + (17.6 + Math.sin(x / 47 + 0.4) * 0.65 + Math.sin(x / 19) * 0.3).toFixed(1));
+  const melt = '<svg class="rail-melt" viewBox="0 0 1000 28" preserveAspectRatio="none" aria-hidden="true"><defs>'
+    + '<linearGradient id="meltGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8f0ff"/><stop offset=".3" stop-color="#62b5e6"/><stop offset=".72" stop-color="#2a7ab5"/><stop offset="1" stop-color="#14497a"/></linearGradient></defs>'
+    + '<path d="' + mt.join(' ') + ' ' + mb.join(' ') + ' Z" fill="url(#meltGrad)"/>'
+    + '<path class="rail-flow" d="' + mid.join(' ') + '" fill="none" stroke="rgba(230,247,255,.88)" stroke-width="1.3" stroke-dasharray="7 11" stroke-linecap="round" vector-effect="non-scaling-stroke"/>'
+    + '</svg>';
+  const drop = '<span class="rail-drop" id="railDot" aria-hidden="true"><svg viewBox="0 0 20 26"><defs>'
+    + '<linearGradient id="dropGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9e4ff"/><stop offset=".45" stop-color="#3b93cf"/><stop offset="1" stop-color="#164e7e"/></linearGradient></defs>'
+    + '<path d="M10 1.8 C10 7.4 2.9 11.6 2.9 17.3 A7.1 7.1 0 0 0 17.1 17.3 C17.1 11.6 10 7.4 10 1.8 Z" fill="url(#dropGrad)" stroke="rgba(226,246,255,.78)" stroke-width=".8"/>'
+    + '<ellipse cx="7.1" cy="15.7" rx="1.45" ry="2.7" transform="rotate(-24 7.1 15.7)" fill="#fff" opacity=".72"/></svg></span>';
+  railEl.innerHTML = ice + melt + drop;
+  railDrop = $('#railDot');
+})();
+const counter = $('#counter');
+
+function update(){
+  const max = vp.scrollWidth - vp.clientWidth;
+  if (max <= 0) return;
+  const p = Math.min(1, Math.max(0, vp.scrollLeft / max));
+  const pct = (p * 100).toFixed(1) + '%';
+  if (railEl) railEl.style.setProperty('--p', pct);
+  if (railDrop) railDrop.style.left = pct;
+  const centerVw = vp.scrollLeft / W * 100 + 28;
+  let label = '序章';
+  for (const m of chapterMarks){ if (centerVw >= m.x - 2) label = m.year; }
+  counter.textContent = label + ' · ' + Math.round(p * 100) + '%';
+  document.body.classList.toggle('topbar-hidden', vp.scrollLeft > W * 0.075);
+  updateBg();
+}
+
+/* ───────── 拖拽（鼠标）与惯性 ───────── */
+let dragging = false, dragMoved = false, captured = false, pointerId = 0, startX = 0, startScroll = 0, lastX = 0, lastT = 0, velocity = 0, inertiaRaf = 0;
+function stopInertia(){ if (inertiaRaf){ cancelAnimationFrame(inertiaRaf); inertiaRaf = 0; } }
+vp.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'mouse' || e.button !== 0) return;
+  if (archVisible) return;
+  dragging = true; dragMoved = false; captured = false; pointerId = e.pointerId;
+  startX = e.clientX; lastX = e.clientX; lastT = performance.now();
+  startScroll = vp.scrollLeft; velocity = 0;
+  stopInertia();
+});
+vp.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  const dx = e.clientX - startX;
+  if (!dragMoved && Math.abs(dx) > 4){
+    dragMoved = true;
+    vp.classList.add('dragging');
+  }
+  if (!dragMoved) return;
+  // 确认是拖拽后再捕获指针；未移动时保留原生点击目标（照片按钮、链接）
+  if (!captured){
+    captured = true;
+    try { vp.setPointerCapture(pointerId); } catch (_) {}
+  }
+  vp.scrollLeft = startScroll - dx;
+  const now = performance.now(), dt = now - lastT;
+  if (dt > 0){
+    velocity = (lastX - e.clientX) / dt;   // px / ms
+    lastX = e.clientX; lastT = now;
+  }
+});
+function endDrag(){
+  if (!dragging) return;
+  dragging = false;
+  vp.classList.remove('dragging');
+  if (!dragMoved) return;
+  // 拖拽后抑制随之而来的 click，避免误开档案
+  suppressClick = true;
+  setTimeout(() => { suppressClick = false; }, 90);
+  if (reduceMotion) return;
+  let v = Math.max(-3.4, Math.min(3.4, velocity));
+  if (Math.abs(v) < 0.06) return;
+  let last = performance.now();
+  const step = now => {
+    const dt = Math.min(34, now - last); last = now;
+    vp.scrollLeft += v * dt * 0.95;
+    v *= Math.pow(0.93, dt / 16.7);
+    if (Math.abs(v) > 0.025){
+      inertiaRaf = requestAnimationFrame(step);
+    } else inertiaRaf = 0;
+  };
+  inertiaRaf = requestAnimationFrame(step);
+}
+vp.addEventListener('pointerup', endDrag);
+vp.addEventListener('pointercancel', endDrag);
+window.addEventListener('blur', endDrag);
+
+// 鼠标滚轮：纵向滚动转成横向探索
+vp.addEventListener('wheel', e => {
+  if (Math.abs(e.deltaY) > Math.abs(e.deltaX)){
+    e.preventDefault();
+    vp.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 32 : 1.05);
+  }
+}, { passive: false });
+
+/* ───────── 影像档案数据（全部来自已核对报道） ───────── */
+const ARCHIVE = {
+  p2008: {
+    year: '2008', label: '历史影像', title: '冰雪山脊上的火焰',
+    brief: '2008年冰灾。那是人靠着双手和简单工具，和冰硬碰硬的年代。',
+    img: '图片/2008_南方电网历史抗冰照片_待核画面.jpg',
+    alt: '2008年历史照片：电力人员在覆冰山脊上操作火焰设备除冰',
+    ar: 750 / 499,
+    paras: [
+      '画面里，十来个电力人员聚在覆冰的山脊上，围着火焰设备，给冰层加热；头顶，输电线路横跨山脊伸向远处。',
+      '那一年，冰灾前前后后持续了40多天。南方五省区不少输电线路上的覆冰厚到十几厘米，甚至几十厘米。线路被压弯、压断，全网倾倒损坏的杆塔超过27万基，断线22万余处；7500多条10千伏以上线路、859座变电站停运。受灾最重的贵州，77%的输电线路受损，70%的变电站停运。',
+      '冰封住的不只是铁塔和导线。有的地方连续十余天停电、断水、封路，日子一下子停了下来。2008年1月25日10点58分，500千伏福施线是都匀唯一的“生命线”，它一停运，都匀电网完全瘫痪，所辖10县市全黑。1月23日，1000多人从广东、广西、云南、海南和超高压公司赶来，抢在冰雪封路前集结贵州；到抗冰保电胜利，先后有6000余人从五省区赶来，踩着冰雪走进崇山峻岭和田间巷陌，把线一点点修回来。',
+      '那时候还没有直流融冰装置，除冰靠的是人，爬上塔敲冰，在雪地里架起设备加热。'
+    ],
+    sources: [{ name: '农村电气化信息网《回答南网风雪十年路——十年点灯的背后光影》（2018-02-02）', url: 'https://ncdqh.com.cn/character/201802/187143.html' }],
+    credit: '赵万波 摄'
+  },
+  p2011: {
+    year: '2011', label: '现场影像', title: '不惧冰雪的电网人',
+    brief: '2011年，冰灾过去三年。电网还在一点点补上当年的缺口，冬天却已经又来了。',
+    img: '图片/2011_电网人员冰雪现场作业.jpg',
+    alt: '2011年现场影像：一名电网员工在覆冰设备上作业',
+    ar: 750 / 500,
+    paras: [
+      '照片里，一名作业人员戴着蓝色安全帽、系着安全绳，整个人俯在裹满冰壳的设备上，一只手往前探；身下、手边，全是厚厚的雾凇和冰挂。这张照片叫“不惧冰雪”。',
+      '那些年，南方电网针对2008年冰灾大面积倒塔的薄弱区段做防冰加固，前后投入140多亿元，改造了2098条输配电线路，到2012年基本完成。线路一条条改着，还没改到的区段，登高巡护、观测冰情，仍旧只能靠人一趟趟走、一处处看。',
+      '那时候，直流融冰装置刚在南方电网投用不久。无人机喷火、除冰机器人，都还是多年以后的事。这段空档里，没有哪台机器能替他们守这一班。'
+    ],
+    sources: [{ name: '农村电气化信息网《回答南网风雪十年路——十年点灯的背后光影》（2018-02-02）', url: 'https://ncdqh.com.cn/character/201802/187143.html' }],
+    credit: '王林 摄'
+  },
+  p2012: {
+    year: '2012', label: '现场影像', title: '输电线路三相短接',
+    brief: '2012年，三名作业人员攀在铁塔的绝缘子串和导线上，做三相短接。这是直流融冰前必须迈过的一道工序。得先把线路短接好，电流才能形成回路，把冰融掉。',
+    img: '图片/2012_输电线路三相短接作业.jpg',
+    alt: '2012年现场影像：作业人员在输电导线上开展三相短接作业（竖幅）',
+    ar: 487 / 795,
+    paras: [
+      '竖幅照片里，三个人分立在高处的绝缘子串和导线上，身上挂着红色保险绳，正低头做三相短接；背景只有一片蓝天。',
+      '早在2009年1月9日，离梅花山10公里外的六盘水供电局水城变电站，南网科研院领衔研发的固定式直流融冰装置第一次上阵时，最耗时的也正是这道短接。前后准备了10多个小时，装置与覆冰线路才终于短接完毕。电流一点点升上去，裹在导线上的冰凌顷刻间成片落地，发出巨响。',
+      '后来，固定式直流融冰装置几经改进，能在1小时内融化350公里长、500千伏交流线路上10厘米厚的覆冰。可回到照片里的2012年，让电流上冰线之前的那道短接，还得由人爬上导线，亲手完成。'
+    ],
+    sources: [{ name: '农村电气化信息网《回答南网风雪十年路——十年点灯的背后光影》（2018-02-02）', url: 'https://ncdqh.com.cn/character/201802/187143.html' }],
+    credit: '杨彬 摄'
+  },
+  p2013: {
+    year: '2013', label: '现场影像', title: '观冰员在四格峰顶巡视',
+    brief: '2013年，冰情有多厚，多半还得靠观冰员一步步走上山脊，亲眼去看。',
+    img: '图片/2013_观冰员山顶巡视.jpg',
+    alt: '2013年现场影像：观冰员在四格峰顶巡视输电线路',
+    ar: 750 / 498,
+    paras: [
+      '那一年，四格峰顶，三名观冰员踩着积雪走上山脊。有人蹲下身细看，有人拿着工具站在旁边；头顶是横过天空的导线，远处山脊上立着几台风机。',
+      '那时候，冰情主要靠一双脚去量。走到观冰点，看看覆冰有多厚，再把数字报回调度。一组人忙一天，有时候只能看一条线路。',
+      '另一边，覆冰监测系统也在一点点铺开。2009年底，第一套系统在贵州投入试运行；到2012年底，“网省两级部署、网省地三级应用”基本建成，坐在屏幕前就能看到部分线路的覆冰。只是系统刚起步，装置在线率只有30%左右。也是在这一年，南网科研院建成国内首个覆冰监测装置检测实验室，开始做入网检测和运行抽检。屏幕照不到的点，仍旧得有人走到跟前。'
+    ],
+    sources: [
+      { name: '农村电气化信息网《回答南网风雪十年路——十年点灯的背后光影》（2018-02-02）', url: 'https://ncdqh.com.cn/character/201802/187143.html' },
+      { name: '南方电网报《南方电网公司科技防冰抗冰系列报道之监测篇：从被动到主动》（2022-02-22，记者黄勇华 通讯员陈钦荣）', url: 'https://csg.cn/xwzx/2022/gsyw/202202/t20220222_325775.html' }
+    ],
+    credit: '李泵 摄'
+  },
+  p2018a: {
+    year: '2018', label: '技术突破', title: '喷火无人机首上阵',
+    brief: '2018年，六盘水供电局第一次把火用在了冰线上。飞过去的，是一架无人机。',
+    img: '图片/2018_六盘水无人机喷火融冰_李泵摄.jpg',
+    alt: '2018年现场影像：无人机悬停在覆冰线路旁喷出火焰，六盘水供电局首次无人机喷火融冰作业',
+    ar: 750 / 498,
+    paras: [
+      '照片里雾很大，远处的天和山连成一片白，只剩几根导线横在半空。一架多旋翼无人机悬在导线旁，喷口吐出一小簇火，对着裹冰的地线加热。',
+      '地线不带电，通不了电流，常规的直流融冰拿它没办法。地线结了冰，过去只能靠人爬塔上去敲，效率不高，人也危险。让无人机喷火，就是想换一个不贴着冰线也能化冰的办法。',
+      '同年2月1日，广东韶关220千伏关通线上，S1000喷火无人机5分钟内喷了8次火，帮着化开了地线重冰区的冰层。东莞供电局到韶关支援的杨挺说，这类不用贴上去的融冰办法，能少让人在恶劣天气里登高冒险。六盘水和韶关这两次，都是头一回试，也都还只是一小步。'
+    ],
+    sources: [
+      { name: '农村电气化信息网《回答南网风雪十年路——十年点灯的背后光影》（2018-02-02）', url: 'https://ncdqh.com.cn/character/201802/187143.html' },
+      { name: '国资委网站《南方电网：采用科技利器 破解融冰难题》（2018-02-02）', url: 'https://news.sina.com.cn/c/2018-02-02/doc-ifyreuzn1707568.shtml' }
+    ],
+    credit: '李泵 摄'
+  },
+  p2018b: {
+    year: '2018', label: '技术突破', title: '“激光大炮”远程断冰',
+    brief: '韶关110千伏大梅线上，冰裹住了线路。一台激光清障仪远远地照过去，把冰切开了。',
+    img: '图片/2018_激光清障仪现场融冰.jpg',
+    alt: '2018年现场影像：两名工作人员在冰雪中操作第五代激光清障仪',
+    ar: 800 / 450,
+    paras: [
+      '2018年2月1日，两名从东莞供电局赶来支援的应急人员把第五代激光清障仪架好，对准半空的覆冰线路。',
+      '这台设备的外号叫“激光大炮”，是南方电网广东公司东莞供电局自己研发的。激光功率260瓦，有效作用范围有50米。它原本用来清除线路上的飘挂物，这一次，头一回被用来融冰。',
+      '远远地照过去，5到8分钟，12厘米厚的冰层被切断。过去线路覆冰，人得上塔去敲，慢，也危险。能隔着距离把冰切开，至少让人不用再靠得那么近。'
+    ],
+    sources: [
+      { name: '国资委网站《南方电网：采用科技利器 破解融冰难题》（2018-02-02）', url: 'https://news.sina.com.cn/c/2018-02-02/doc-ifyreuzn1707568.shtml' }
+    ],
+    credit: '报道配图。原报道未单独署名摄影者'
+  },
+  p2022: {
+    year: '2022', label: '数字观冰', title: '冰情，提前三天看见',
+    brief: '“在线监测为主、人工观冰为辅”。装置和模型上了线，冰情不必等到人爬上山才知道，防冰也从被动应付，变成了提前预警。',
+    img: '图片/2022_耐张塔覆冰监测装置安装_资料图片.jpg',
+    alt: '2022年资料图片：两名电力人员在耐张塔的绝缘子串上安装导线覆冰监测装置',
+    ar: 750 / 562,
+    paras: [
+      '冰雾里，两名电力人员蹲在耐张塔的绝缘子串上，安装导线覆冰监测装置。这是《南方电网报》2022年2月的资料图片，由南网科研院南方电网防灾减灾中心提供。',
+      '看冰的方式，是从这样一座座塔上一点点变过来的。更早的时候，观测几乎全靠人工翻山；2009年底，第一套覆冰监测系统在贵州投入试运行；2012年底，“网省两级部署、网省地三级应用”基本建成。',
+      '起步并不轻松，装置在线率只有<b>30%</b>左右。2013年，南网科研院建成国内首个覆冰监测装置检测实验室，此后装置数量一路上升，可用率保持在<b>99%</b>以上。到2022年，系统接入装置<b>1130套</b>，<b>753条</b>重要线路实现冰情实时监测，重点线路未来<b>3天</b>的覆冰可提前预测。',
+      '微地形、微气象，让冰情隔几公里就天差地别，装置得装到覆冰最重的那基塔上。2022年1月至2月，南方电网融除冰119次，主网“零跳闸、零受损”；人工观冰退到了“辅”位，也仍替屏幕补着那些看不见的盲区。'
+    ],
+    sources: [
+      { name: '南方电网报《南方电网公司科技防冰抗冰系列报道之监测篇：从被动到主动》（2022-02-22，记者黄勇华 通讯员陈钦荣）', url: 'https://csg.cn/xwzx/2022/gsyw/202202/t20220222_325775.html' },
+      { name: '科技日报《“数字观冰”助电网从容应对冰雪来袭》（2022-02-28，记者叶青 通讯员宿雪晶 杨彬）', url: 'https://www.nea.gov.cn/2022-02/28/c_1310491732.htm' }
+    ],
+    credit: '资料图片｜南网科研院南方电网防灾减灾中心 供图'
+  },
+  p2024: {
+    year: '2024', label: '机器人上线', title: '自动除冰机器人“上线”',
+    brief: '韶关乳源10千伏红云线上，一台自动除冰机器人转动机械臂，一下一下击碎覆冰。那是当地第一次让它上线路。',
+    img: '图片/2024_自动除冰机器人作业.jpg',
+    alt: '2024年现场影像：自动除冰机器人夹在覆冰导线上作业',
+    ar: 900 / 506,
+    paras: [
+      '2024年1月24日，韶关乳源瑶族自治县大桥镇红云片区，10千伏红云线。南方电网韶关乳源供电局第一次把自动除冰机器人送上线路，帮着除冰。',
+      '为了稳妥，这次特意挑了一条不带电的10千伏线路来试。机器人夹在导线上缓缓往前挪，转动机械臂，一点一点把覆冰击碎；现场还加了一项测试，给大于35度倾斜角度的拉线除冰。',
+      '“大大超出预期。”该局生产计划部副经理李颂阳这样评价。按计划，接下来还会有更多自动除冰机器人，被送到覆冰较重的10千伏线路上试一试。'
+    ],
+    sources: [
+      { name: '广州日报·新花城《广东电网出动机器人“上线”除冰》（2024-01-25）', url: 'https://huacheng.gz-cmc.com/pages/2024/01/25/SF114449277aedcf9a8b0441f68d65b8.html' }
+    ],
+    credit: '图/广州日报·新花城记者李天研 通讯员吴世韶、陈佳洛'
+  },
+  p2026: {
+    year: '2026', label: '智能协同', title: '无人机吊运，履带破冰',
+    brief: '海拔2259米的35千伏云金线上，无人机把机器人吊上覆冰导线；人在两公里外盯着实时画面，遥控它一点点破冰。这一次，不用停电。',
+    img: '图片/2026_无人机吊运除冰机器人.jpg',
+    alt: '2026年现场影像：雪山线路上，除冰机器人悬在覆冰导线旁作业',
+    ar: 1200 / 675,
+    paras: [
+      '2026年12月，云南昭通，海拔2259米的35千伏云金线。工作人员操控无人机，把一台智能除冰机器人稳稳地吊到覆冰导线上。',
+      '机器人自动夹紧导线，沿着线路往前走，靠履带把冰层碾碎、清掉；干完活，再由无人机把它安全地接回来。人在2公里外，看着实时画面就能远程操控，除冰速度达到每分钟10米，能清掉单边最厚20毫米的覆冰，而且不用停电。',
+      '这是昭通供电局这个冬天第一次采用“无人机+除冰机器人”协同除冰，同时还用上了程序化一键式顺控融冰技术。对那些直流融冰难以覆盖的特殊地形、小范围线路覆冰，这多了一个新办法。',
+      '这份“新办法”，是从一次格外谨慎的试用走过来的。2024年1月，韶关乳源第一次把自动除冰机器人送上线路时，为了稳妥，特意挑了一条不带电的10千伏线路，先在最保险的地方试一试。从2018年无人机对着地线喷火，到履带机器人骑在导线上碾冰，换的不只是一台设备，还有人与冰线之间的距离。从前得有人走上去，现在可以远远守着。'
+    ],
+    sources: [
+      { name: '云南日报《昭通：智能装备协同开展线路除冰保电》（2026-12-18）', url: 'https://www.yndaily.com/html/2026/zhoushi_1218/147399.html' }
+    ],
+    credit: '云南日报记者段晓瑞 通讯员吴学迁 摄影报道'
+  }
+};
+const ORDER = ['p2008', 'p2011', 'p2012', 'p2013', 'p2018a', 'p2018b', 'p2022', 'p2024', 'p2026'];
+
+/* ───────── 照片加载与失败占位 ───────── */
+$$('.photo img').forEach(img => {
+  const wrap = img.closest('.photo');
+  const ok = () => { wrap.classList.remove('load-fail'); img.classList.add('loaded'); };
+  const bad = () => { wrap.classList.add('load-fail'); };
+  img.addEventListener('load', ok);
+  img.addEventListener('error', bad);
+  if (img.complete){ (img.naturalWidth > 0) ? ok() : bad(); }
+});
+
+/* ───────── 影像档案页：进入、切换、返回 ───────── */
+const archEl = $('#archive'), archGhost = $('#archGhost'), archCount = $('#archCount'), archBack = $('#archBack');
+const archVisual = $('#archVisual'), archPrint = $('#archPrint'), archImg = $('#archImg'), archPlate = $('#archPlate');
+const archCap = $('#archCap'), archText = $('#archText'), archInner = $('#archInner'), fog = $('#fog');
+let archId = null, archVisible = false, fogBusy = false, storyBusy = false, switchTimer = 0, savedScroll = 0, lastOpener = null;
+
+archImg.addEventListener('load', () => { archPrint.classList.remove('load-fail'); archImg.classList.add('loaded'); });
+archImg.addEventListener('error', () => { archPrint.classList.add('load-fail'); });
+archBack.addEventListener('click', () => closeArchive());
+
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+
+function layoutArchiveVisual(){
+  const rec = ARCHIVE[archId];
+  // 注意：过场进入（storyEnter）时 archVisible 还是 false，但档案页已经显示出来、需要先把相纸尺寸量好，
+  // 否则飞入的落点和落位后的相纸都会停在图片原始大小（竖幅 2012 会撑出屏幕）。这里只以“档案页是否隐藏”为准。
+  if (!rec || archEl.hidden) return;
+  const style = getComputedStyle(archVisual);
+  const cs = parseFloat(style.getPropertyValue('--cs')) || 1;
+  const ropeH = parseFloat(style.getPropertyValue('--ropeH')) || 96;
+  const topBlock = ropeH * 0.5729 + 58 * cs;
+  const capH = 44;
+  const availW = Math.max(160, archVisual.clientWidth - 8);
+  const availH = Math.max(160, archVisual.clientHeight - topBlock - capH - 6);
+  if (rec.img){
+    const w = Math.max(120, Math.min(availW - 24, (availH - 24) * rec.ar));
+    archPrint.style.width = Math.round(w + 24) + 'px';
+  } else {
+    const w = Math.max(230, Math.min(availW, 440, availH * 1.02));
+    archPlate.style.width = Math.round(w) + 'px';
+  }
+}
+
+function renderArchive(id){
+  const rec = ARCHIVE[id];
+  if (!rec) return;
+  const idx = ORDER.indexOf(id);
+  archEl.dataset.id = id;
+  archEl.scrollTop = 0;
+  archEl.setAttribute('aria-label', rec.year + '年影像档案：' + rec.title);
+  archGhost.textContent = rec.year;
+  archCount.textContent = pad2(idx + 1) + ' / ' + pad2(ORDER.length);
+
+  // 左栏：照片或数据牌
+  if (rec.img){
+    archPrint.hidden = false; archPlate.hidden = true;
+    archImg.classList.remove('loaded');
+    archPrint.classList.remove('load-fail');
+    archImg.alt = rec.alt;
+    if (archImg.getAttribute('src') !== rec.img) archImg.src = rec.img;
+    else if (archImg.complete && archImg.naturalWidth > 0) archImg.classList.add('loaded');
+    archCap.textContent = '摄影 / 署名：' + rec.credit;
+  } else {
+    archPrint.hidden = true; archPlate.hidden = false;
+    archCap.textContent = rec.credit;
+  }
+
+  // 右栏：标题、导语、故事正文（自然段）、来源、前后切换
+  const paras = rec.paras.map((t, i) => '<p class="arch-p" style="--i:' + (3 + i) + '">' + t + '</p>').join('');
+  const pn = rec.paras.length;
+  const srcs = rec.sources.map(s => '<a href="' + s.url + '" target="_blank" rel="noopener"><b>↗</b><span>' + s.name + '</span></a>').join('');
+  const prev = ARCHIVE[ORDER[(idx - 1 + ORDER.length) % ORDER.length]];
+  const next = ARCHIVE[ORDER[(idx + 1) % ORDER.length]];
+  archInner.innerHTML =
+      '<div class="arch-kicker" style="--i:0">影像档案 · ' + rec.year + ' · ' + rec.label + '</div>'
+    + '<h1 class="arch-title" style="--i:1">' + rec.title + '</h1>'
+    + '<p class="arch-sum" style="--i:2">' + rec.brief + '</p>'
+    + paras
+    + '<div class="arch-src" style="--i:' + (3 + pn) + '"><h4>影像与报道来源</h4>' + srcs + '</div>'
+    + '<div class="arch-nav" style="--i:' + (4 + pn) + '">'
+      + '<button type="button" class="nav-prev" id="archPrev" aria-label="上一张：' + prev.year + ' ' + prev.title + '"><span>← 上一张</span><small>' + prev.year + ' · ' + prev.title + '</small></button>'
+      + '<button type="button" class="nav-next" id="archNext" aria-label="下一张：' + next.year + ' ' + next.title + '"><span>下一张 →</span><small>' + next.year + ' · ' + next.title + '</small></button>'
+    + '</div>'
+    + '<div class="arch-hint" style="--i:' + (5 + pn) + '">← → 翻看别的年份 · Esc 回到长卷</div>';
+  archText.scrollTop = 0;
+  $('#archPrev').addEventListener('click', () => stepArchive(-1));
+  $('#archNext').addEventListener('click', () => stepArchive(1));
+  layoutArchiveVisual();
+}
+
+function switchArchive(id){
+  if (!ARCHIVE[id] || id === archId || switchTimer) return;
+  archId = id;
+  try { history.replaceState({ arch: id }, '', '#arch=' + id); } catch (e) {}
+  if (reduceMotion){ renderArchive(id); return; }
+  archEl.classList.add('switching');
+  switchTimer = setTimeout(() => {
+    switchTimer = 0;
+    renderArchive(id);
+    requestAnimationFrame(() => archEl.classList.remove('switching'));
+  }, 170);
+}
+
+function stepArchive(dir){
+  if (!archVisible || fogBusy || switchTimer) return;
+  const idx = ORDER.indexOf(archId);
+  if (idx < 0) return;
+  switchArchive(ORDER[(idx + dir + ORDER.length) % ORDER.length]);
+}
+
+/* 开屏雾：浓雾合拢 → 幕间切换 → 雾散、画面由虚到实 */
+function fogPass(mid){
+  if (fogBusy) return;
+  fogBusy = true;
+  fog.className = 'fog';
+  void fog.offsetWidth;
+  fog.className = 'fog on';
+  setTimeout(() => {
+    mid();
+    void fog.offsetWidth;
+    fog.className = 'fog on reveal';
+    setTimeout(() => {
+      fog.className = 'fog';
+      fogBusy = false;
+    }, reduceMotion ? 160 : 1800);
+  }, reduceMotion ? 40 : 360);
+}
+
+/* ───────── 「取下 · 落位」故事过场（方案甲） ─────────
+   进入：照片从绳上被取下 → 长卷后退模糊 → 照片沿弧线飞入档案页左栏落位 → 夹子咬住 → 正文逐段浮现
+   返回：正文收拢 → 大图离开档案页飞回长卷 → 长卷从暗处转亮 → 照片挂回原位轻晃 */
+function storyPad(){ return shortMode ? 8 : 12; }
+
+function makeFlyPrint(src, w, h){
+  const el = document.createElement('div');
+  el.className = 'fly-print';
+  el.style.padding = storyPad() + 'px';
+  el.style.width = w.toFixed(1) + 'px';
+  el.style.height = h.toFixed(1) + 'px';
+  const img = document.createElement('img');
+  img.src = src; img.alt = ''; img.draggable = false;
+  el.appendChild(img);
+  document.body.appendChild(el);
+  return el;
+}
+
+function clearStoryMarks(){
+  $$('.hang.picked, .hang.picking, .hang.away, .hang.just-hung').forEach(el => el.classList.remove('picked', 'picking', 'away', 'just-hung'));
+}
+
+let prepId = null;
+/* 在暗处把档案页内容建好、相纸尺寸量好（archEl.hidden=false + visibility:hidden），进场过场直接接管 */
+function prepArchive(id){
+  if (!ARCHIVE[id]) return;
+  archEl.hidden = false;
+  archEl.classList.add('prep');
+  renderArchive(id);
+  layoutArchiveVisual();
+  prepId = id;
+}
+/* 取消进场（Esc / 后退 / 减弱动效等）时把预排版收回去 */
+function dropPrep(){
+  if (prepId === null) return;
+  archEl.hidden = true;
+  archEl.classList.remove('prep');
+  prepId = null;
+}
+
+function showArchiveDirect(id){
+  clearStoryMarks();
+  if (prepId !== null){ archEl.classList.remove('prep'); prepId = null; }
+  archVisible = true;
+  archEl.hidden = false;
+  archEl.classList.remove('entering', 'bg-in', 'story-pre', 'landed', 'back-flying', 'leaving-back', 'switching');
+  document.body.classList.remove('leaving', 'returning', 'flying');
+  document.body.classList.add('arch-open');
+  renderArchive(id);
+  layoutArchiveVisual();
+  archEl.classList.add('open');
+  try { archBack.focus({ preventScroll: true }); } catch (e) {}
+}
+
+function finishStoryBack(opener){
+  archEl.hidden = true;
+  archEl.classList.remove('open', 'switching', 'landed', 'story-pre', 'entering', 'bg-in', 'back-flying', 'leaving-back', 'prep');
+  prepId = null;
+  document.body.classList.remove('arch-open', 'leaving', 'returning', 'flying');
+  clearStoryMarks();                // 注意：just-hung 的晃动在清理后再触发，这里先清掉旧的
+  archVisible = false;
+  storyBusy = false;
+  vp.scrollLeft = savedScroll;
+  update();
+  const f = opener && opener.isConnected ? (opener.matches && opener.matches('button, a, [tabindex]') ? opener : opener.querySelector && opener.querySelector('button, a, [tabindex]')) : null;
+  if (f){ try { f.focus({ preventScroll: true }); } catch (e) {} }
+}
+
+function storyEnter(id, opener){
+  const rec = ARCHIVE[id];
+  const card = opener && opener.closest ? opener.closest('.hang') : null;
+  const btn = card ? card.querySelector('.photo') : null;
+  const img = btn ? btn.querySelector('img') : null;
+  // 刚挂回绳上的晃动若还没停，先停掉再量尺寸，免得量到的是晃动中的斜框
+  if (card) card.classList.remove('just-hung');
+  const r = btn ? btn.getBoundingClientRect() : null;
+  const onScreen = r && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+  if (!rec || !card || !btn || !img || !onScreen){ showArchiveDirect(id); return; }
+
+  storyBusy = true;
+  const pad = storyPad();
+  const rot = parseFloat(card.dataset.rot || '0');
+
+  // 1) 相纸从夹子上取下：卡片相纸让位，夹子留在绳上弹一下
+  card.classList.add('picked', 'picking');
+  setTimeout(() => card.classList.remove('picking'), 380);
+  // 2) 长卷后退、顶底栏退场
+  document.body.classList.add('leaving', 'flying');
+
+  // 3) 先把档案页摆好（隐形），量出照片的落点；点照片进来时内容早已在暗处预排版好，这里不再重建 DOM
+  const prepped = prepId === id && archEl.classList.contains('prep');
+  archEl.hidden = false;
+  archEl.classList.add('entering', 'story-pre');
+  archEl.classList.remove('prep');
+  prepId = null;
+  if (!prepped) renderArchive(id);
+  layoutArchiveVisual();
+  const pr = archPrint.getBoundingClientRect();
+  const tw = pr.width, th = pr.height;
+
+  // 4) 飞行相纸：含白边，起点外框 = 原照片矩形外扩一圈白边，终点 = 档案页相纸
+  const w0 = r.width + pad * 2, h0 = r.height + pad * 2;
+  const cx0 = r.left + r.width / 2, cy0 = r.top + r.height / 2;
+  const fly = makeFlyPrint(img.currentSrc || rec.img, tw, th);
+  const sx0 = w0 / tw, sy0 = h0 / th;
+  const a0 = cx0 - tw / 2, b0 = cy0 - th / 2;
+  const tx = pr.left, ty = pr.top;
+  const msx = ((sx0 + 1) / 2) * 1.025, msy = ((sy0 + 1) / 2) * 1.025;
+  const kf = [
+    { transform: 'translate3d(' + a0.toFixed(1) + 'px,' + b0.toFixed(1) + 'px,0) rotate(' + rot + 'deg) scale(' + sx0.toFixed(4) + ',' + sy0.toFixed(4) + ')', offset: 0 },
+    { transform: 'translate3d(' + ((a0 + tx) / 2).toFixed(1) + 'px,' + ((b0 + ty) / 2 - 16).toFixed(1) + 'px,0) rotate(' + (rot * 0.45).toFixed(2) + 'deg) scale(' + msx.toFixed(4) + ',' + msy.toFixed(4) + ')', offset: 0.5 },
+    { transform: 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0) rotate(0deg) scale(1,1)', offset: 1 }
+  ];
+
+  // 5) 档案页底色随照片飞行渐显；过半时把长卷收起（此时已被档案页盖住）
+  requestAnimationFrame(() => {
+    archEl.classList.remove('entering');
+    archEl.classList.add('bg-in');
+  });
+  const halfTimer = setTimeout(() => document.body.classList.add('arch-open'), 400);
+
+  const land = () => {
+    clearTimeout(halfTimer);
+    document.body.classList.add('arch-open');
+    // 注意：body.leaving 保留到返回时再撤，返回瞬间长卷仍是被压暗模糊的，再随相纸飞回慢慢转亮
+    card.classList.remove('picked', 'picking');    // 相纸已在档案页落位，卡片不必再让位（返回时再取下）
+    document.body.classList.remove('flying');      // 落位后恢复飘雪
+    fly.remove();
+    archEl.classList.remove('story-pre');
+    archEl.classList.add('landed', 'open');
+    archVisible = true;
+    storyBusy = false;
+    try { archBack.focus({ preventScroll: true }); } catch (e) {}
+  };
+  fly.animate(kf, { duration: 860, easing: 'cubic-bezier(.22,.68,.2,1)', fill: 'both' }).finished
+    .then(land)
+    .catch(() => { fly.remove(); document.body.classList.remove('leaving', 'flying'); showArchiveDirect(id); });
+}
+
+function storyExit(){
+  const opener = lastOpener;
+  const card = opener && opener.closest ? opener.closest('.hang') : null;
+  const rec = ARCHIVE[archEl.dataset.id];
+  const btn = card ? card.querySelector('.photo') : null;
+  const t = btn ? btn.getBoundingClientRect() : null;
+  // 档案页里切换过其它年份时，当前大图已不属于当初点开的那张卡片：直接切换，不飞回错位
+  if (!rec || !card || !btn || !t || archEl.dataset.id !== card.dataset.id){ finishStoryBack(opener); return; }
+
+  storyBusy = true;
+  const pad = storyPad();
+  const rot = parseFloat(card.dataset.rot || '0');
+
+  // 先把尺寸量完，再改类名（避免改完样式又立刻读布局触发同步重排）
+  const pr = archPrint.getBoundingClientRect();
+  const w1 = t.width + pad * 2, h1 = t.height + pad * 2;
+  const cxP = pr.left + pr.width / 2, cyP = pr.top + pr.height / 2;
+  const sx0 = pr.width / w1, sy0 = pr.height / h1;
+  const a0 = cxP - w1 / 2, b0 = cyP - h1 / 2;
+  const tx = t.left - pad, ty = t.top - pad;
+  const msx = ((sx0 + 1) / 2) * 1.025, msy = ((sy0 + 1) / 2) * 1.025;
+  const kf = [
+    { transform: 'translate3d(' + a0.toFixed(1) + 'px,' + b0.toFixed(1) + 'px,0) rotate(0deg) scale(' + sx0.toFixed(4) + ',' + sy0.toFixed(4) + ')', offset: 0 },
+    { transform: 'translate3d(' + ((a0 + tx) / 2).toFixed(1) + 'px,' + ((b0 + ty) / 2 - 10).toFixed(1) + 'px,0) rotate(' + (rot * 0.5).toFixed(2) + 'deg) scale(' + msx.toFixed(4) + ',' + msy.toFixed(4) + ')', offset: 0.55 },
+    { transform: 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0) rotate(' + rot + 'deg) scale(1,1)', offset: 1 }
+  ];
+
+  document.body.classList.add('flying');     // 飞行期间隐藏并冻住飘雪画布
+
+  // 1) 长卷从暗处回到画面（垫在渐隐的档案页之下）
+  document.body.classList.remove('leaving', 'arch-open');
+  document.body.classList.add('returning');
+  void vp.offsetWidth;
+  requestAnimationFrame(() => document.body.classList.remove('returning'));
+
+  // 2) 档案页：正文收拢、大图离位、整页快速淡出；长卷上那张卡片只把照片抽走，
+  //    相纸框和图注一开始就留在绳上，照片飞回来直接落进框里，不再出现“先有照片、框和字慢一步”的断层
+  archEl.classList.remove('bg-in');
+  archEl.classList.add('back-flying', 'leaving-back');
+  card.classList.add('away');
+
+  // 3) 相纸飞回长卷原位并转回原来的倾角
+  const fly = makeFlyPrint(rec.img, w1, h1);
+
+  const landed = () => {
+    fly.remove();
+    finishStoryBack(opener);                   // 内部 clearStoryMarks 会同时撤掉 away，照片直接落在框里
+    card.classList.add('just-hung');           // 挂回绳上轻轻一晃
+    setTimeout(() => card.classList.remove('just-hung'), 1250);
+  };
+  fly.animate(kf, { duration: 640, easing: 'cubic-bezier(.24,.7,.24,1)', fill: 'both' }).finished
+    .then(landed)
+    .catch(() => { fly.remove(); finishStoryBack(opener); });
+}
+
+/* ───────── 入场前的小简笔动画（方案 1：内联 SVG 简笔线稿 + CSS 关键帧）─────────
+   点照片后先在画面正中一小块播一段约 1.7 秒的动画，每张照片对应一种除冰方式，像加载动画；
+   点一下或按任意键可跳过；系统开启“减弱动态效果”时不播放，直接进档案页 */
+const methodGate = (function(){
+  const el = $('#method');
+  const INK = '#1f4152', ICE = '#5b96b0', ICEL = '#dcecf4', ICEF = '#f3fafc',
+        WARM = '#dd8138', WARML = '#f8cf9a', PAPER = '#fcfdfd', RED = '#c2523a', TREE = '#6f97a9';
+
+  /* 雪点 */
+  function snow(pts){
+    return pts.map(p => '<circle class="m-snow" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (p[2] || 1.25)
+      + '" fill="#b4d6e6" style="animation-delay:' + (p[3] || 0) + 's"/>').join('');
+  }
+  /* 水滴 / 融水 */
+  function drop(x, y, delay){
+    return '<g transform="translate(' + x + ' ' + y + ')"><path class="m-drop" style="animation-delay:' + delay
+      + 's" d="M0 0 C3 4 3.3 6.4 0 8 C-3.3 6.4 -3 4 0 0Z" fill="#8fc6dd"/></g>';
+  }
+  /* 冰屑 */
+  function chip(x, y, delay){
+    return '<g transform="translate(' + x + ' ' + y + ')"><path class="m-spark" style="animation-delay:' + delay
+      + 's" d="M0 -4.6 L1.9 0 L0 4 L-1.9 0 Z" fill="#c4e4f0" stroke="' + ICE + '" stroke-width=".8"/></g>';
+  }
+  /* 简笔小人：脚底在原点，面朝右；lean 为上身以髋部为轴前倾的度数 */
+  function person(o){
+    o = o || {};
+    const hat = o.hat || '#7fb2c7';
+    const torso = '<rect x="-8.5" y="-17" width="17" height="19" rx="8" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="2.2"/>'
+      + '<circle cx="0" cy="-25" r="8" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="2.2"/>'
+      + '<path d="M-8.2 -26.4 A8.2 8.2 0 0 1 8.2 -26.4 Z" fill="' + hat + '" stroke="' + INK + '" stroke-width="2"/>'
+      + '<path d="M-11.5 -26.4 H11.5" fill="none" stroke="' + INK + '" stroke-width="2.4"/>'
+      + '<circle cx="2.6" cy="-22.6" r="1" fill="' + INK + '"/><circle cx="6.4" cy="-22.6" r="1" fill="' + INK + '"/>'
+      + '<path d="M3.4 -20.2 Q5 -18.7 6.6 -20.2" fill="none" stroke="' + INK + '" stroke-width="1.2"/>'
+      + (o.arm || '');
+    const legs = '<path d="M-4 -13 V0 M4 -13 V0 M-7 0 H-1.7 M1.7 0 H7" fill="none" stroke="' + INK + '" stroke-width="2.4"/>';
+    const body = '<g transform="translate(0 -13)' + (o.lean ? ' rotate(' + o.lean + ')' : '') + '">' + torso + '</g>';
+    return '<g class="m-bob"' + (o.delay ? ' style="animation-delay:' + o.delay + 's"' : '') + '>' + legs + body + '</g>';
+  }
+  function stand(x, y, s, o, mirror){
+    const k = s || 1;
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + (mirror ? -k : k) + ',' + k + ')">' + person(o) + '</g>';
+  }
+  /* 简笔无人机（含螺旋桨、眼睛、天线、底部挂点） */
+  function droneArt(){
+    return '<line class="m-rotor" x1="-28" y1="-6" x2="-8" y2="-6" stroke="#7fa7b9" stroke-width="2.4"/>'
+      + '<line class="m-rotor" style="animation-delay:.06s" x1="8" y1="-6" x2="28" y2="-6" stroke="#7fa7b9" stroke-width="2.4"/>'
+      + '<circle cx="-18" cy="-2" r="2.4" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="1.5"/>'
+      + '<circle cx="18" cy="-2" r="2.4" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="1.5"/>'
+      + '<path d="M-18 -2 H-5 M5 -2 H18" fill="none" stroke="' + INK + '" stroke-width="2.2"/>'
+      + '<rect x="-11" y="-4" width="22" height="14" rx="6.5" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="2.2"/>'
+      + '<circle cx="-3.4" cy="2.6" r="1.2" fill="' + INK + '"/><circle cx="3.4" cy="2.6" r="1.2" fill="' + INK + '"/>'
+      + '<path d="M-2 5.6 Q0 7.4 2 5.6" fill="none" stroke="' + INK + '" stroke-width="1.2"/>'
+      + '<path d="M0 -4 V-10" fill="none" stroke="' + INK + '" stroke-width="1.6"/>'
+      + '<circle class="m-blink" cx="0" cy="-11.6" r="1.9" fill="' + WARM + '"/>';
+  }
+
+  const SCENES = {
+
+    /* 2008：山脊上，火烤裹满冰挂的绝缘子，两个人拿长杆拨火 */
+    p2008: { dur: 1750, svg: (function(){
+      const armStick = '<path d="M8 -12 L17 -9" fill="none" stroke="' + INK + '" stroke-width="2.4"/>'
+        + '<g transform="translate(17 -9)"><g class="m-tap" style="animation-delay:.55s">'
+        + '<path d="M0 0 L21 9" fill="none" stroke="#9a7648" stroke-width="2.6"/></g></g>';
+      const insul = '<g transform="translate(80 20)"><g class="m-sway" style="transform-box:fill-box;transform-origin:50% 0%;animation-duration:1.7s">'
+        + '<path d="M0 0 V37" fill="none" stroke="' + INK + '" stroke-width="1.5"/>'
+        + '<ellipse cx="0" cy="13" rx="8.5" ry="3.2" fill="' + ICEF + '" stroke="' + ICE + '" stroke-width="1.8"/>'
+        + '<ellipse cx="0" cy="20" rx="8.5" ry="3.2" fill="' + ICEF + '" stroke="' + ICE + '" stroke-width="1.8"/>'
+        + '<ellipse cx="0" cy="27" rx="8.5" ry="3.2" fill="' + ICEF + '" stroke="' + ICE + '" stroke-width="1.8"/>'
+        + '<ellipse cx="-6.6" cy="16" rx="4.6" ry="3" fill="' + ICEL + '" stroke="' + ICE + '" stroke-width="1.2"/>'
+        + '<ellipse cx="6.6" cy="16" rx="4.6" ry="3" fill="' + ICEL + '" stroke="' + ICE + '" stroke-width="1.2"/>'
+        + '<ellipse cx="-7.4" cy="24" rx="4.4" ry="3" fill="' + ICEL + '" stroke="' + ICE + '" stroke-width="1.2"/>'
+        + '<ellipse cx="7.4" cy="24" rx="4.4" ry="3" fill="' + ICEL + '" stroke="' + ICE + '" stroke-width="1.2"/>'
+        + '<path d="M-7 35 L-8.3 40.4 H-5.7 Z" fill="' + ICEL + '" stroke="' + ICE + '" stroke-width="1"/>'
+        + '<path d="M7 34 L8.2 38.4 H5.8 Z" fill="' + ICEL + '" stroke="' + ICE + '" stroke-width="1"/>'
+        + '<path d="M0 34 L-1 38.4 H1 Z" fill="' + ICEL + '" stroke="' + ICE + '" stroke-width="1"/>'
+        + '</g></g>';
+      return '<g class="m-in">'
+        + '<ellipse cx="80" cy="64" rx="27" ry="15" fill="' + WARML + '" opacity=".32" class="m-bob"/>'
+        + '<path d="M6 20 H154" fill="none" stroke="' + INK + '" stroke-width="2.2"/>'
+        + insul
+        + '<path d="M66 76 H94 L88 90 H72 Z" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="2.4"/>'
+        + '<path d="M61 76 H99" fill="none" stroke="' + INK + '" stroke-width="2.8"/>'
+        + '<g class="m-flame"><path d="M80 76 C70 69 72 61 80 53 C88 61 90 69 80 76 Z" fill="' + WARM + '"/>'
+        + '<path d="M80 76 C75.2 70 76.6 65.6 80 61.6 C83.4 65.6 84.8 70 80 76 Z" fill="' + WARML + '"/></g>'
+        + drop(73, 57, .05) + drop(88, 56, .28) + drop(77, 60, .5) + drop(85, 61, .72) + drop(80, 59, .92)
+        + '<path d="M4 90 H156" fill="none" stroke="#c5e0ea" stroke-width="1.8"/>'
+        + stand(26, 90, 1, { hat: '#7fb2c7', arm: armStick })
+        + stand(134, 90, 1, { hat: '#e2a15c', arm: armStick }, true)
+        + snow([[20, 12, 1.2, 0], [110, 8, 1.3, .3], [64, 6, 1.1, .55], [142, 18, 1.1, .8], [44, 10, 1, .4]])
+        + '</g>';
+    })() },
+
+    /* 2011：系着安全绳，俯身在裹满冰壳的设备上敲冰 */
+    p2011: { dur: 1750, svg: (function(){
+      const iced = '<g transform="translate(112 50)"><g class="m-sway" style="transform-box:fill-box;transform-origin:50% 0%;animation-duration:2s">'
+        + '<path d="M0 0 V22" fill="none" stroke="' + INK + '" stroke-width="1.8"/>'
+        + '<circle cx="0" cy="8" r="6.6" fill="' + ICEF + '" stroke="' + ICE + '" stroke-width="1.8"/>'
+        + '<circle cx="-5.6" cy="12.6" r="5.2" fill="' + ICEF + '" stroke="' + ICE + '" stroke-width="1.8"/>'
+        + '<circle cx="5.6" cy="12.6" r="5.2" fill="' + ICEF + '" stroke="' + ICE + '" stroke-width="1.8"/>'
+        + '<circle cx="0" cy="17" r="5.8" fill="' + ICEF + '" stroke="' + ICE + '" stroke-width="1.8"/>'
+        + '<circle cx="-3.8" cy="20.2" r="3.8" fill="' + ICEF + '" stroke="' + ICE + '" stroke-width="1.6"/>'
+        + '<circle cx="3.8" cy="20.2" r="3.8" fill="' + ICEF + '" stroke="' + ICE + '" stroke-width="1.6"/>'
+        + '<path d="M-5 23.4 L-6 28.4 H-3.8 Z" fill="' + ICEL + '" stroke="' + ICE + '" stroke-width="1"/>'
+        + '<path d="M0 22.6 L-1 27.6 H1 Z" fill="' + ICEL + '" stroke="' + ICE + '" stroke-width="1"/>'
+        + '<path d="M5 23 L6 27 H4 Z" fill="' + ICEL + '" stroke="' + ICE + '" stroke-width="1"/>'
+        + '</g></g>';
+      return '<g class="m-in">'
+        + '<path d="M126 40 V92 M94 50 H140 M44 80 H126" fill="none" stroke="' + INK + '" stroke-width="2.8"/>'
+        + iced
+        + '<path d="M60 64 Q84 20 125 42" fill="none" stroke="' + RED + '" stroke-width="1.8"/>'
+        + '<circle cx="125" cy="42" r="1.8" fill="none" stroke="' + RED + '" stroke-width="1.6"/>'
+        + '<g transform="translate(64 80)">' + person({ hat: '#7fb2c7', lean: 38, delay: .1 }) + '</g>'
+        + '<path d="M78 63 L82 71" fill="none" stroke="' + INK + '" stroke-width="2.4"/>'
+        + '<g transform="translate(82 71)"><g class="m-tap" style="animation-delay:.3s">'
+        + '<path d="M0 0 L17 -3.6" fill="none" stroke="' + INK + '" stroke-width="2.4"/>'
+        + '<path d="M13 -6.6 L21 -1.2" fill="none" stroke="' + INK + '" stroke-width="2.4"/></g></g>'
+        + chip(101, 63, .42) + chip(105, 59, .5) + chip(105, 70, .58) + chip(96, 61, .46)
+        + drop(108, 72, .85) + drop(117, 70, .98)
+        + snow([[26, 16, 1.2, 0], [64, 10, 1.1, .35], [148, 22, 1.2, .6], [40, 44, 1, .8]])
+        + '</g>';
+    })() },
+
+    /* 2012：三人在绝缘子串和导线上攀着，系红保险绳，做三相短接 */
+    p2012: { dur: 1750, svg: (function(){
+      const armFwd = '<path d="M8 -12 L15 -8" fill="none" stroke="' + INK + '" stroke-width="2.4"/>';
+      return '<g class="m-in">'
+        + '<path d="M12 6 V94 M12 24 H54" fill="none" stroke="' + INK + '" stroke-width="3"/>'
+        + '<path d="M54 24 V48" fill="none" stroke="' + INK + '" stroke-width="1.8"/>'
+        + '<ellipse cx="54" cy="29" rx="5" ry="2.2" fill="' + ICEF + '" stroke="' + ICE + '" stroke-width="1.6"/>'
+        + '<ellipse cx="54" cy="35" rx="5" ry="2.2" fill="' + ICEF + '" stroke="' + ICE + '" stroke-width="1.6"/>'
+        + '<ellipse cx="54" cy="41" rx="5" ry="2.2" fill="' + ICEF + '" stroke="' + ICE + '" stroke-width="1.6"/>'
+        + '<path d="M12 22 Q84 30 154 20" fill="none" stroke="' + INK + '" stroke-width="2.2"/>'
+        + '<path d="M54 48 Q104 53 154 47" fill="none" stroke="' + INK + '" stroke-width="2.8"/>'
+        + '<ellipse cx="130" cy="49" rx="6" ry="4" fill="' + ICEL + '" stroke="' + ICE + '" stroke-width="1.5"/>'
+        + '<path d="M130 53 v4.4" fill="none" stroke="' + ICE + '" stroke-width="1.8"/>'
+        + drop(130, 60, .8)
+        + '<g transform="translate(70 49.3) scale(.62,.62)">' + person({ hat: '#7fb2c7', arm: armFwd }) + '</g>'
+        + '<g transform="translate(88 50.2) scale(.62,.62)">' + person({ hat: '#e2a15c', lean: 10, arm: armFwd }) + '</g>'
+        + '<g transform="translate(108 50.3) scale(.62,.62)">' + person({ hat: '#7fb2c7', arm: armFwd }) + '</g>'
+        + '<path d="M67 41.5 Q58 30 74 25.4 M87 42 Q78 30 94 25.8 M107 42.2 Q98 30 114 25.2" fill="none" stroke="' + RED + '" stroke-width="1.6"/>'
+        + '<circle cx="74" cy="25.4" r="1.5" fill="' + RED + '"/><circle cx="94" cy="25.8" r="1.5" fill="' + RED + '"/><circle cx="114" cy="25.2" r="1.5" fill="' + RED + '"/>'
+        + '<path class="m-draw" d="M78 51 Q89 66 100 51.5" fill="none" stroke="' + RED + '" stroke-width="2.6" stroke-dasharray="60" stroke-dashoffset="60"/>'
+        + snow([[24, 62, 1.2, 0], [64, 74, 1.1, .35], [118, 14, 1.2, .5], [146, 68, 1.1, .75]])
+        + '</g>';
+    })() },
+
+    /* 2013：雪脊上，三名观冰员上山量冰；远处风机在转，头顶是导线 */
+    p2013: { dur: 1850, svg: (function(){
+      const rod = '<path d="M8 -12 L14 -6" fill="none" stroke="' + INK + '" stroke-width="2.4"/>'
+        + '<path d="M14 -6 V-49 M11 -34 H17 M11 -26 H17 M11 -18 H17" fill="none" stroke="' + INK + '" stroke-width="1.8"/>';
+      const turbine = '<g transform="translate(136 53) scale(1.25)">'
+        + '<path d="M0 0 V20" fill="none" stroke="' + TREE + '" stroke-width="2"/>'
+        + '<g class="m-spin" style="animation-duration:5.5s"><circle r="12" fill="none" stroke="none"/>'
+        + '<path d="M0 0 L0 -11 M0 0 L9.5 5.6 M0 0 L-9.5 5.6" fill="none" stroke="' + TREE + '" stroke-width="1.8"/></g>'
+        + '<circle r="2" fill="' + PAPER + '" stroke="' + TREE + '" stroke-width="1.4"/></g>';
+      const walker = (x, y, o) => '<g class="m-walk"><g transform="translate(' + x + ' ' + y + ') scale(.78,.78)">' + person(o) + '</g></g>';
+      return '<g class="m-in">'
+        + '<path d="M6 20 Q84 32 154 16" fill="none" stroke="' + INK + '" stroke-width="2.2"/>'
+        + turbine
+        + '<path d="M2 90 Q30 80 60 76 Q102 71 140 80 Q152 83 158 88 V96 H2 Z" fill="#f4fafc" stroke="#b6d7e4" stroke-width="1.6"/>'
+        + walker(46, 77.3, { hat: '#7fb2c7' })
+        + walker(68, 75.1, { hat: '#7fb2c7', delay: .1 })
+        + walker(88, 73.4, { hat: '#e2a15c', arm: rod, delay: .2 })
+        + snow([[18, 14, 1.3, 0], [52, 8, 1.1, .3], [90, 12, 1.2, .5], [118, 22, 1.1, .7], [146, 10, 1.2, .9], [30, 50, 1, .45]])
+        + '</g>';
+    })() },
+
+    /* 2018a：雾里，无人机悬在导线旁，喷口吐火烤地线，冰壳化开 */
+    p2018a: { dur: 1800, svg: (function(){
+      const ice = '<g class="m-melt" style="animation-delay:.55s;animation-duration:.85s">'
+        + '<rect x="78" y="29.6" width="44" height="8.8" rx="4.4" fill="' + ICEL + '" stroke="' + ICE + '" stroke-width="1.6"/>'
+        + '<path d="M86 38 v4.6 M97 38 v5.6 M108 38 v4.2 M117 38 v5" fill="none" stroke="' + ICE + '" stroke-width="1.8"/></g>';
+      return '<g class="m-in">'
+        + '<path d="M6 34 H154" fill="none" stroke="' + INK + '" stroke-width="2.4"/>'
+        + ice
+        + '<path d="M8 24 q10 -4 20 0 t20 0 t20 0" fill="none" stroke="#d6e8ef" stroke-width="2.2"/>'
+        + '<path d="M86 50 q10 -4 20 0 t20 0 t20 0" fill="none" stroke="#d6e8ef" stroke-width="2.2"/>'
+        + '<g transform="translate(44 60)"><g class="m-bob">' + droneArt()
+        + '<path d="M10 3 L16 5.5 L15 9 L9.5 6.5 Z" fill="#5d8ea4" stroke="' + INK + '" stroke-width="1.5"/></g></g>'
+        + '<ellipse cx="80" cy="43" rx="16" ry="11" fill="' + WARML + '" opacity=".38" class="m-bob"/>'
+        + '<g transform="translate(57 66)"><g class="m-flame" style="animation-duration:.22s;transform-box:fill-box;transform-origin:8% 88%">'
+        + '<path d="M0 0 C8 3 16 -2 25 -29 C16 -12 6 -4 0 0 Z" fill="' + WARM + '"/>'
+        + '<path d="M1 0 C6 1 11 -2 17 -17 C10 -8 4 -3 1 0 Z" fill="' + WARML + '"/></g></g>'
+        + drop(88, 42, .95) + drop(102, 41, 1.08) + drop(114, 42, 1.18)
+        + '<g transform="translate(96 25)"><circle class="m-puff" style="animation-delay:1.08s" r="4.6" fill="#fbfdfe" stroke="#bcdbe7" stroke-width="1.4"/></g>'
+        + '<g transform="translate(108 23)"><circle class="m-puff" style="animation-delay:1.22s" r="4" fill="#fbfdfe" stroke="#bcdbe7" stroke-width="1.4"/></g>'
+        + snow([[24, 12, 1.2, 0], [132, 14, 1.2, .4], [70, 14, 1.1, .7]])
+        + '</g>';
+    })() },
+
+    /* 2018b：激光大炮架在三脚架上，隔着距离把冰层切开 */
+    p2018b: { dur: 1750, svg: (function(){
+      const device = '<g class="m-recoil">'
+        + '<path d="M32 72 L22 88 M32 72 L42 88 M32 72 V88" fill="none" stroke="' + INK + '" stroke-width="2.4"/>'
+        + '<g transform="rotate(-16 36 68)">'
+        + '<rect x="20" y="60" width="30" height="16" rx="5" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="2.4"/>'
+        + '<rect x="50" y="62.5" width="11" height="11" rx="3.5" fill="#5d8ea4" stroke="' + INK + '" stroke-width="2"/>'
+        + '<circle cx="58.4" cy="68" r="2.3" fill="' + WARML + '" stroke="' + WARM + '" stroke-width="1.2"/>'
+        + '<circle cx="30" cy="67" r="1.6" fill="' + INK + '"/>'
+        + '<path d="M27.4 71.6 Q30.6 73.6 33.6 71.2" fill="none" stroke="' + INK + '" stroke-width="1.3"/>'
+        + '<path d="M30 60 q3 -5 6 0" fill="none" stroke="' + INK + '" stroke-width="2"/>'
+        + '</g></g>';
+      return '<g class="m-in">'
+        + '<path d="M6 32 H154" fill="none" stroke="' + INK + '" stroke-width="2.4"/>'
+        + '<path class="m-cutL" d="M112 25 H103 A7 7 0 0 0 103 39 H112 Z" fill="' + ICEL + '" stroke="' + ICE + '" stroke-width="1.6"/>'
+        + '<path class="m-cutR" d="M112 25 H121 A7 7 0 0 1 121 39 H112 Z" fill="' + ICEL + '" stroke="' + ICE + '" stroke-width="1.6"/>'
+        + device
+        + '<line class="m-glow" x1="58" y1="61" x2="112" y2="32" stroke="#f6c48c" stroke-width="6"/>'
+        + '<line class="m-beam" x1="58" y1="61" x2="112" y2="32" stroke="' + WARM + '" stroke-width="2.2"/>'
+        + '<g transform="translate(112 32)"><path class="m-spark" style="animation-delay:.95s" d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2 Z" fill="' + WARML + '" stroke="' + WARM + '" stroke-width="1"/></g>'
+        + '<g transform="translate(101 21)"><circle class="m-puff" style="animation-delay:1.02s" r="4.4" fill="#fbfdfe" stroke="#bcdbe7" stroke-width="1.4"/></g>'
+        + '<g transform="translate(122 21)"><circle class="m-puff" style="animation-delay:1.12s" r="3.8" fill="#fbfdfe" stroke="#bcdbe7" stroke-width="1.4"/></g>'
+        + '<path d="M6 89 H154" fill="none" stroke="#c5e0ea" stroke-width="1.8"/>'
+        + snow([[20, 12, 1.2, 0], [140, 12, 1.2, .35], [78, 10, 1.1, .65]])
+        + '</g>';
+    })() },
+
+    /* 2022：铁塔上装覆冰监测装置，信号一圈圈发出来，旁边的小屏上画出冰情曲线 */
+    p2022: { dur: 1800, svg: (function(){
+      return '<g class="m-in">'
+        + '<path d="M58 90 L72 24 M102 90 L88 24" fill="none" stroke="' + INK + '" stroke-width="2.6"/>'
+        + '<path d="M62 72 H98 M65.6 54 H94.4 M69 38 H91" fill="none" stroke="' + INK + '" stroke-width="1.8"/>'
+        + '<path d="M62 72 L94.4 54 M98 72 L65.6 54 M65.6 54 L91 38 M94.4 54 L69 38" fill="none" stroke="' + INK + '" stroke-width="1.6"/>'
+        + '<path d="M72 24 L80 14 L88 24" fill="none" stroke="' + INK + '" stroke-width="2.2"/>'
+        + '<path d="M52 31 H108" fill="none" stroke="' + INK + '" stroke-width="2.4"/>'
+        + '<path d="M40 32 Q46 30 52 31 M108 31 Q132 29 154 32" fill="none" stroke="' + INK + '" stroke-width="2.2"/>'
+        + '<path d="M80 31 V45" fill="none" stroke="' + INK + '" stroke-width="1.8"/>'
+        + '<ellipse cx="80" cy="35" rx="5" ry="2.2" fill="' + ICEF + '" stroke="' + ICE + '" stroke-width="1.6"/>'
+        + '<ellipse cx="80" cy="40" rx="5" ry="2.2" fill="' + ICEF + '" stroke="' + ICE + '" stroke-width="1.6"/>'
+        + '<circle class="m-ping" cx="80" cy="36.5" r="6.5" fill="none" stroke="' + WARM + '" stroke-width="1.6"/>'
+        + '<circle class="m-ping" style="animation-delay:.55s" cx="80" cy="36.5" r="6.5" fill="none" stroke="' + WARM + '" stroke-width="1.6"/>'
+        + '<rect x="71" y="45" width="18" height="13" rx="5" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="2.2"/>'
+        + '<circle cx="76.5" cy="50.5" r="1.2" fill="' + INK + '"/><circle cx="83.5" cy="50.5" r="1.2" fill="' + INK + '"/>'
+        + '<path d="M77.5 53.5 Q80 55.5 82.5 53.5" fill="none" stroke="' + INK + '" stroke-width="1.2"/>'
+        + '<path d="M80 45 V38" fill="none" stroke="' + INK + '" stroke-width="1.6"/>'
+        + '<circle class="m-blink" cx="80" cy="36.5" r="2.2" fill="' + WARM + '"/>'
+        + '<rect x="112" y="48" width="34" height="24" rx="4" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="2.2"/>'
+        + '<rect x="116" y="52" width="26" height="13" rx="2" fill="#e4f1f6" stroke="' + ICE + '" stroke-width="1.2"/>'
+        + '<path class="m-draw" d="M118 62 L123 58 L127 60 L132 55 L137 57" fill="none" stroke="' + WARM + '" stroke-width="2" stroke-dasharray="40" stroke-dashoffset="40"/>'
+        + '<path d="M129 72 V82 M120 86 H138" fill="none" stroke="' + INK + '" stroke-width="2.2"/>'
+        + '<path d="M4 90 H156" fill="none" stroke="#c5e0ea" stroke-width="1.8"/>'
+        + snow([[26, 14, 1.2, 0], [150, 16, 1.2, .4], [106, 12, 1.1, .7]])
+        + '</g>';
+    })() },
+
+    /* 2024：自动除冰机器人夹在覆冰导线上往前挪，转动机械臂把冰击碎 */
+    p2024: { dur: 1900, svg: (function(){
+      const seg = (x, w, del, dur) => '<g class="m-melt" style="animation-delay:' + del + 's;animation-duration:' + dur + 's">'
+        + '<rect x="' + x + '" y="45" width="' + w + '" height="10" rx="5" fill="' + ICEL + '" stroke="' + ICE + '" stroke-width="1.6"/>'
+        + '<path d="M' + (x + w * .3) + ' 55 v4 M' + (x + w * .68) + ' 55 v5" fill="none" stroke="' + ICE + '" stroke-width="1.8"/></g>';
+      const robot = '<g transform="translate(56 50)"><g class="m-slide">'
+        + '<circle cx="-8" cy="-2.8" r="3.4" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="1.8"/>'
+        + '<circle cx="8" cy="-2.8" r="3.4" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="1.8"/>'
+        + '<rect x="-12" y="-24" width="24" height="19" rx="8" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="2.2"/>'
+        + '<circle cx="-3.6" cy="-16.4" r="1.3" fill="' + INK + '"/><circle cx="3.6" cy="-16.4" r="1.3" fill="' + INK + '"/>'
+        + '<path d="M-3 -12.4 Q0 -9.8 3 -12.4" fill="none" stroke="' + INK + '" stroke-width="1.3"/>'
+        + '<path d="M0 -24 V-30" fill="none" stroke="' + INK + '" stroke-width="1.6"/>'
+        + '<circle class="m-blink" cx="0" cy="-31.6" r="2" fill="' + WARM + '"/>'
+        + '<path d="M11 -16 L24 -8" fill="none" stroke="' + INK + '" stroke-width="2.6"/>'
+        + '<g transform="translate(24 -8)"><g class="m-spin" style="animation-duration:.42s">'
+        + '<circle r="9.5" fill="none" stroke="none"/>'
+        + '<path d="M0 0 L9.5 0 M0 0 L-4.75 8.2 M0 0 L-4.75 -8.2" fill="none" stroke="' + INK + '" stroke-width="2.4"/>'
+        + '<circle cx="9.5" cy="0" r="2.2" fill="' + WARML + '" stroke="' + WARM + '" stroke-width="1.2"/>'
+        + '<circle cx="-4.75" cy="8.2" r="2.2" fill="' + WARML + '" stroke="' + WARM + '" stroke-width="1.2"/>'
+        + '<circle cx="-4.75" cy="-8.2" r="2.2" fill="' + WARML + '" stroke="' + WARM + '" stroke-width="1.2"/>'
+        + '</g><circle r="2.2" fill="' + INK + '"/></g>'
+        + '</g></g>';
+      return '<g class="m-in">'
+        + '<path d="M6 50 H154" fill="none" stroke="' + INK + '" stroke-width="2.6"/>'
+        + seg(84, 21, 1.15, .42) + seg(104, 21, 1.32, .4) + seg(124, 21, 1.46, .36)
+        + robot
+        + chip(86, 42, .98) + chip(97, 38, 1.1) + chip(109, 44, 1.2) + chip(119, 40, 1.32)
+        + '<g transform="translate(90 60)"><rect class="m-drop" style="animation-delay:.96s" x="-3" y="0" width="6" height="5" rx="2" fill="' + ICEL + '" stroke="' + ICE + '" stroke-width="1.2"/></g>'
+        + '<g transform="translate(106 62)"><rect class="m-drop" style="animation-delay:1.14s" x="-3" y="0" width="6" height="5" rx="2" fill="' + ICEL + '" stroke="' + ICE + '" stroke-width="1.2"/></g>'
+        + '<g transform="translate(122 60)"><rect class="m-drop" style="animation-delay:1.3s" x="-3" y="0" width="6" height="5" rx="2" fill="' + ICEL + '" stroke="' + ICE + '" stroke-width="1.2"/></g>'
+        + snow([[24, 16, 1.2, 0], [66, 12, 1.1, .35], [144, 16, 1.2, .6]])
+        + '</g>';
+    })() },
+
+    /* 2026：无人机吊着除冰机器人落到覆冰导线上，机器人松开吊绳、骑着导线碾冰，无人机飞走 */
+    p2026: { dur: 2000, svg: (function(){
+      const seg = (x, w, del, dur) => '<g class="m-melt" style="animation-delay:' + del + 's;animation-duration:' + dur + 's">'
+        + '<rect x="' + x + '" y="61" width="' + w + '" height="10" rx="5" fill="' + ICEL + '" stroke="' + ICE + '" stroke-width="1.6"/>'
+        + '<path d="M' + (x + w * .3) + ' 71 v4 M' + (x + w * .68) + ' 71 v5" fill="none" stroke="' + ICE + '" stroke-width="1.8"/></g>';
+      const robot = '<g transform="translate(56 66)"><g class="m-roll">'
+        + '<circle cx="-7.5" cy="-3.4" r="3.4" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="1.8"/>'
+        + '<circle cx="7.5" cy="-3.4" r="3.4" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="1.8"/>'
+        + '<rect x="-13" y="-21" width="26" height="14" rx="7" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="2.2"/>'
+        + '<path d="M-10 -10.6 H10" fill="none" stroke="' + ICE + '" stroke-width="1.4" stroke-dasharray="2 2.6"/>'
+        + '<circle cx="-4" cy="-15.6" r="1.3" fill="' + INK + '"/><circle cx="4" cy="-15.6" r="1.3" fill="' + INK + '"/>'
+        + '<path d="M-3 -12.2 Q0 -9.8 3 -12.2" fill="none" stroke="' + INK + '" stroke-width="1.3"/>'
+        + '<path d="M0 -21 V-25" fill="none" stroke="' + INK + '" stroke-width="1.6"/>'
+        + '<circle class="m-blink" cx="0" cy="-26.4" r="1.9" fill="' + WARM + '"/>'
+        + '</g></g>';
+      return '<g class="m-in">'
+        + '<path d="M6 66 H154" fill="none" stroke="' + INK + '" stroke-width="2.4"/>'
+        + seg(86, 20, 1.3, .45) + seg(106, 20, 1.44, .45) + seg(126, 20, 1.55, .42)
+        + '<g transform="translate(56 12)"><g class="m-drone2">' + droneArt()
+        + '<path d="M0 10 V14" fill="none" stroke="' + INK + '" stroke-width="2"/><circle cx="0" cy="15.6" r="2" fill="none" stroke="' + INK + '" stroke-width="1.8"/></g></g>'
+        + '<g class="m-load">'
+        + '<line class="m-cable-out" x1="56" y1="27" x2="56" y2="38" stroke="' + INK + '" stroke-width="1.8"/>'
+        + robot
+        + '</g>'
+        + '<g transform="translate(100 68)"><rect class="m-drop" style="animation-delay:1.32s" x="-3" y="0" width="6" height="5" rx="2" fill="' + ICEL + '" stroke="' + ICE + '" stroke-width="1.2"/></g>'
+        + '<g transform="translate(116 68)"><rect class="m-drop" style="animation-delay:1.48s" x="-3" y="0" width="6" height="5" rx="2" fill="' + ICEL + '" stroke="' + ICE + '" stroke-width="1.2"/></g>'
+        + snow([[22, 14, 1.2, 0], [136, 12, 1.2, .35], [80, 8, 1.1, .65], [148, 34, 1.1, .8]])
+        + '</g>';
+    })() }
+  };
+
+  let skipFn = null, cancelFn = null;
+
+  function play(id){
+    return new Promise(resolve => {
+      const sc = SCENES[id];
+      if (!el || reduceMotion || !sc){ resolve(true); return; }
+      el.innerHTML = '<div class="method-core"><svg class="method-svg" viewBox="0 0 160 100" aria-hidden="true" focusable="false">'
+        + sc.svg + '</svg><div class="method-dots"><i></i><i></i><i></i></div></div>';
+      el.hidden = false;
+      void el.offsetWidth;
+      el.classList.add('on');
+      let done = false, tGo = 0, tHide = 0;
+      const finish = ok => {
+        if (done) return;
+        done = true; skipFn = null; cancelFn = null;
+        clearTimeout(tGo);
+        el.classList.remove('on');
+        tHide = setTimeout(() => { el.hidden = true; el.innerHTML = ''; }, 190);
+        resolve(ok);
+      };
+      skipFn = () => finish(true);
+      cancelFn = () => finish(false);
+      tGo = setTimeout(() => finish(true), sc.dur);
+    });
+  }
+
+  if (el) el.addEventListener('click', () => { if (skipFn) skipFn(); });
+
+  return {
+    ready: !!el,
+    get active(){ return !!skipFn; },
+    play: play,
+    skip(){ if (skipFn) skipFn(); },
+    cancel(){ if (cancelFn) cancelFn(); }
+  };
+})();
+
+function openArchive(id, opener, fromPop){
+  if (!ARCHIVE[id] || storyBusy || switchTimer || methodGate.active) return;
+  if (archVisible){ if (id !== archId) switchArchive(id); return; }
+  lastOpener = opener || document.activeElement || null;
+  savedScroll = vp.scrollLeft;
+  archId = id;
+  if (!fromPop){ try { history.pushState({ arch: id }, '', '#arch=' + id); } catch (e) {} }
+  if (reduceMotion){ showArchiveDirect(id); return; }
+  if (fromPop || !opener){ showArchiveDirect(id); return; }
+  // 点照片进入：先把档案页在暗处排好版，再在画面正中播一小段简笔动画，
+  // 播完（或点一下跳过）直接走「取下 · 落位」过场，交接时不卡
+  prepArchive(id);
+  methodGate.play(id).then(ok => {
+    if (ok && archId === id && !archVisible) storyEnter(id, opener);
+    else dropPrep();
+  });
+}
+
+function closeArchive(opts){
+  const fromPop = !!(opts && opts.pop);
+  if (methodGate.active){ methodGate.cancel(); archId = null; return; }
+  if (!archVisible || storyBusy || switchTimer) return;
+  archId = null;
+  if (!fromPop){
+    if (history.state && history.state.arch){
+      history.back();          // archId 已置空，随后触发的 popstate 会成为空操作
+    } else {
+      try { history.replaceState(null, '', location.href.split('#')[0]); } catch (e) {}
+    }
+  }
+  if (reduceMotion || fromPop){ finishStoryBack(lastOpener); return; }
+  storyExit();
+}
+
+function targetFromHash(){
+  const m = /^#arch=(p\d+[a-z]?)$/.exec(location.hash);
+  return (m && ARCHIVE[m[1]]) ? m[1] : null;
+}
+window.addEventListener('popstate', () => {
+  const id = targetFromHash();
+  if (id === archId) return;
+  if (id) openArchive(id, lastOpener, true);
+  else closeArchive({ pop: true });
+});
+
+// 点击照片 / 数据吊牌 → 进入档案页（拖拽后的误触被抑制）
+stage.addEventListener('click', e => {
+  if (suppressClick) return;
+  const opener = e.target.closest('[data-open]');
+  if (opener){ openArchive(opener.dataset.open, opener); return; }
+  // 2012 竖幅照片两侧的白边属于相纸留白，点白边同样进入影像档案
+  const paper = e.target.closest('.hang[data-id="p2012"] .paper');
+  if (paper && e.target === paper){
+    const btn = paper.querySelector('.photo');
+    const r = btn.getBoundingClientRect();
+    if (e.clientY >= r.top && e.clientY <= r.bottom) btn.click();
+  }
+});
+vp.addEventListener('click', e => {
+  if (!suppressClick) return;
+  e.preventDefault();
+  e.stopPropagation();
+}, true);
+
+function trapFocus(e){
+  const f = $$('#archive button, #archive a[href], #archive [tabindex="0"]').filter(el => el.offsetParent !== null);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1], cur = document.activeElement;
+  if (e.shiftKey && (cur === first || cur === archText)){ e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && cur === last){ e.preventDefault(); first.focus(); }
+}
+
+/* ───────── 键盘 ───────── */
+document.addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input, textarea')) return;
+  if (methodGate.active){
+    e.preventDefault();
+    if (e.key === 'Escape'){
+      methodGate.cancel(); archId = null;
+      if (history.state && history.state.arch) history.back();
+      else { try { history.replaceState(null, '', location.href.split('#')[0]); } catch (err) {} }
+    } else methodGate.skip();
+    return;
+  }
+  if (archVisible){
+    if (e.key === 'Escape'){ e.preventDefault(); closeArchive(); }
+    else if (e.key === 'ArrowRight'){ e.preventDefault(); stepArchive(1); }
+    else if (e.key === 'ArrowLeft'){ e.preventDefault(); stepArchive(-1); }
+    else if (e.key === 'Tab'){ trapFocus(e); }
+    return;
+  }
+  if (fogBusy || storyBusy || e.key === 'Escape') return;
+  if (e.key === 'ArrowRight'){ vp.scrollBy({ left: W * 0.55, behavior: reduceMotion ? 'auto' : 'smooth' }); }
+  else if (e.key === 'ArrowLeft'){ vp.scrollBy({ left: -W * 0.55, behavior: reduceMotion ? 'auto' : 'smooth' }); }
+  else if (e.key === 'Home'){ vp.scrollTo({ left: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); }
+  else if (e.key === 'End'){ vp.scrollTo({ left: vp.scrollWidth, behavior: reduceMotion ? 'auto' : 'smooth' }); }
+});
+
+$('#arrowLeft').addEventListener('click', () => vp.scrollBy({ left: -W * 0.62, behavior: reduceMotion ? 'auto' : 'smooth' }));
+$('#arrowRight').addEventListener('click', () => vp.scrollBy({ left: W * 0.62, behavior: reduceMotion ? 'auto' : 'smooth' }));
+$('#backStart').addEventListener('click', () => {
+  vp.scrollTo({ left: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+});
+
+/* ───────── 飘雪 ───────── */
+(function snow(){
+  if (reduceMotion) return;
+  const cv = $('#snow'), ctx = cv.getContext('2d');
+  let cw = 0, ch = 0, dpr = 1, flakes = [], crystals = [], running = true, lastSnow = -1;
+  function resize(){
+    dpr = Math.min(1.5, window.devicePixelRatio || 1);   // 雪点是虚化小点，1.5x 足够，降低整屏重绘量
+    cw = window.innerWidth; ch = window.innerHeight;
+    cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
+    cv.style.width = cw + 'px'; cv.style.height = ch + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(54, Math.max(18, cw * ch / 26000)));
+    flakes = Array.from({ length: n }, () => ({
+      x: Math.random() * cw, y: Math.random() * ch,
+      r: 0.6 + Math.random() * 1.8,
+      k: 0.5 + Math.pow(Math.random(), 1.8) * 2.7,   // 档案页里的大小系数：小的多、大的少
+      vy: 58,   // px/s：所有雪点同一匀速下落
+      drift: 0.18 + Math.random() * 0.35,
+      phase: Math.random() * Math.PI * 2,
+      a: 0.22 + Math.random() * 0.5
+    }));
+    // 档案页雪点预渲染成小精灵（冷色柔边 + 白色雪芯只画一次），之后每帧只 drawImage，避免逐帧创建径向渐变
+    flakes.forEach(f => {
+      const R = Math.min(6.4, Math.max(0.9, f.r * f.k));
+      const rad = R * 1.95;
+      const size = Math.ceil(rad * 2 + 2);
+      const c = document.createElement('canvas');
+      c.width = c.height = Math.ceil(size * dpr);
+      const g = c.getContext('2d');
+      g.scale(dpr, dpr);
+      const cx = size / 2, cy = size / 2;
+      const halo = g.createRadialGradient(cx, cy, R * 0.1, cx, cy, rad);
+      halo.addColorStop(0, 'rgba(120,160,186,' + (f.a * 0.36).toFixed(3) + ')');
+      halo.addColorStop(0.6, 'rgba(126,165,190,' + (f.a * 0.16).toFixed(3) + ')');
+      halo.addColorStop(1, 'rgba(130,168,192,0)');
+      g.fillStyle = halo;
+      g.beginPath(); g.arc(cx, cy, rad, 0, Math.PI * 2); g.fill();
+      const core = g.createRadialGradient(cx - R * 0.12, cy - R * 0.16, 0, cx, cy, R * 1.15);
+      core.addColorStop(0, 'rgba(255,255,255,' + Math.min(0.97, f.a + 0.5).toFixed(3) + ')');
+      core.addColorStop(0.45, 'rgba(255,255,255,' + Math.min(0.9, f.a + 0.16).toFixed(3) + ')');
+      core.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = core;
+      g.beginPath(); g.arc(cx, cy, R * 1.15, 0, Math.PI * 2); g.fill();
+      f.spr = c; f.sprSize = size;
+    });
+    const cn = Math.min(9, Math.max(3, Math.round(n * 0.18)));
+    crystals = Array.from({ length: cn }, () => ({
+      x: Math.random() * cw, y: Math.random() * ch,
+      R: 3 + Math.random() * 2.8,
+      lw: 0.68 + Math.random() * 0.26,
+      vy: 36,   // px/s：匀速
+      drift: 0.1 + Math.random() * 0.22,
+      vr: (Math.random() - 0.5) * 0.006,
+      rot: Math.random() * Math.PI,
+      phase: Math.random() * Math.PI * 2,
+      a: 0.56 + Math.random() * 0.26
+    }));
+  }
+  // 六枝雪花：先铺一层冷色柔光（浅底可见），再画白色枝杈与雪芯
+  function drawCrystal(c, t){
+    const tw = 0.8 + 0.2 * Math.sin(t / 1500 + c.phase);
+    ctx.save();
+    ctx.translate(c.x, c.y);
+    const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, c.R * 2.1);
+    halo.addColorStop(0, 'rgba(255,255,255,' + (c.a * tw * 0.4).toFixed(3) + ')');
+    halo.addColorStop(0.45, 'rgba(122,162,188,' + (c.a * 0.17).toFixed(3) + ')');
+    halo.addColorStop(1, 'rgba(126,165,190,0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath(); ctx.arc(0, 0, c.R * 2.1, 0, Math.PI * 2); ctx.fill();
+    ctx.rotate(c.rot);
+    ctx.lineCap = 'round';
+    for (let pass = 0; pass < 2; pass++){
+      ctx.strokeStyle = pass ? 'rgba(255,255,255,' + (c.a * tw).toFixed(3) + ')' : 'rgba(96,142,172,' + (c.a * 0.3).toFixed(3) + ')';
+      ctx.lineWidth = pass ? c.lw : c.lw + 1.2;
+      for (let i = 0; i < 6; i++){
+        ctx.save();
+        ctx.rotate(i * Math.PI / 3);
+        const b1 = c.R * 0.52, b2 = c.R * 0.78, bl = c.R * 0.34;
+        ctx.beginPath();
+        ctx.moveTo(0, 0); ctx.lineTo(0, -c.R);
+        ctx.moveTo(0, -b1); ctx.lineTo(bl, -b1 - bl * 0.85);
+        ctx.moveTo(0, -b1); ctx.lineTo(-bl, -b1 - bl * 0.85);
+        ctx.moveTo(0, -b2); ctx.lineTo(bl * 0.68, -b2 - bl * 0.68 * 0.85);
+        ctx.moveTo(0, -b2); ctx.lineTo(-bl * 0.68, -b2 - bl * 0.68 * 0.85);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+    ctx.beginPath();
+    ctx.fillStyle = 'rgba(255,255,255,' + Math.min(0.96, c.a * tw + 0.16).toFixed(3) + ')';
+    ctx.arc(0, 0, Math.max(0.9, c.lw * 0.95), 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+  function tick(t){
+    if (!running) return;
+    // 过场飞行中冻结雪层（不重绘、不上传画布），落位后继续；平时限到约 30fps（雪点很慢，肉眼无差）
+    if (storyBusy || (lastSnow >= 0 && t - lastSnow < 30)){ requestAnimationFrame(tick); return; }
+    const dt = lastSnow >= 0 ? Math.min(0.08, (t - lastSnow) / 1000) : 0.033;
+    lastSnow = t;
+    ctx.clearRect(0, 0, cw, ch);
+    const cool = document.body.classList.contains('arch-open');
+    for (let fi = 0; fi < flakes.length; fi++){
+      const f = flakes[fi];
+      if (cool && (fi & 1)) continue;   // 档案页里只留一半，更稀疏
+      f.y += f.vy * dt;   // 按真实时间匀速下落（px/s），不再靠帧数堆慢
+      f.x += (Math.sin(t / (cool ? 3800 : 2400) + f.phase) * f.drift * (cool ? 0.46 : 0.6) - (cool ? 0.02 : 0.06)) * dt * 30;
+      if (f.y > ch + 8){ f.y = -8; f.x = Math.random() * cw; }
+      if (f.x < -8) f.x = cw + 8; else if (f.x > cw + 8) f.x = -8;
+      if (cool){
+        // 大小不一的虚化雪点：直接贴预渲染好的「冷色柔边 + 白色雪芯」小精灵
+        const hs = f.sprSize / 2;
+        ctx.drawImage(f.spr, f.x - hs, f.y - hs, f.sprSize, f.sprSize);
+      } else {
+        ctx.beginPath();
+        ctx.fillStyle = 'rgba(255,255,255,' + f.a + ')';
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    if (cool){
+      // 掺一点点六枝雪花，同样缓慢散落、缓缓自转
+      for (const c of crystals){
+        c.y += c.vy * dt;
+        c.x += (Math.sin(t / 4200 + c.phase) * c.drift - 0.012) * dt * 30;
+        c.rot += c.vr * dt * 30;
+        if (c.y > ch + 12){ c.y = -12; c.x = Math.random() * cw; }
+        if (c.x < -12) c.x = cw + 12; else if (c.x > cw + 12) c.x = -12;
+        drawCrystal(c, t);
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', () => {
+    running = !document.hidden;
+    if (running) requestAnimationFrame(tick);
+  });
+  requestAnimationFrame(tick);
+})();
+
+/* ───────── 启动与自适应 ───────── */
+vp.addEventListener('scroll', update, { passive: true });
+window.addEventListener('resize', () => {
+  cancelAnimationFrame(rafLayout);
+  rafLayout = requestAnimationFrame(() => {
+    layout();
+    if (archVisible) layoutArchiveVisual();
+  });
+});
+if (bg){
+  if (bg.complete && bg.naturalWidth > 0) { bgW = bg.clientWidth; }
+  else bg.addEventListener('load', () => { bgW = bg.clientWidth; updateBg(); });
+}
+layout();
+
+// 支持直接以 #arch=p2018a 打开某一张档案
+const initArch = targetFromHash();
+if (initArch) openArchive(initArch, null, true);
+})();
+</script>
+</body>
+</html>
