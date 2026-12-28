@@ -13,7 +13,7 @@
   --paper:#f8f5ee; --ice:#dbe7eb;
   --serif:"Source Han Serif SC Heavy","Source Han Serif SC","Noto Serif SC","Songti SC","STSong","SimSun",serif;
   --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
-  --stage-w:736;
+  --stage-w:680;
   --topbar:52px; --bottombar:42px;
 }
 *{box-sizing:border-box}
@@ -100,8 +100,9 @@ button.photo{display:block;width:100%;padding:0;margin:0;border:0;color:inherit;
 .hang[data-id="p2012"] figcaption{cursor:default}
 
 /* ── 结尾 ───────────────────────────────── */
-.ending{position:absolute;left:calc(var(--stage-w) * 1vw - 95.6vw);top:50%;transform:translateY(-50%);width:36vw;max-width:510px;z-index:6}
-.ending::before{content:"";position:absolute;z-index:-1;inset:-11vh -12vw -13vh -12vw;pointer-events:none;background:radial-gradient(ellipse 48% 48% at 50% 50%,rgba(245,249,250,.86) 0%,rgba(244,249,250,.72) 34%,rgba(243,248,249,.46) 58%,rgba(242,248,248,.2) 78%,rgba(241,247,248,0) 100%)}
+.ending{position:absolute;left:calc(var(--end-left, 590) * 1vw);top:50%;transform:translateY(-50%);width:36vw;max-width:510px;z-index:6}
+.ending::before{content:"";position:absolute;z-index:-1;inset:-130px -70px -140px -90px;pointer-events:none;
+  background:radial-gradient(ellipse 48% 46% at 50% 50%,rgba(249,252,252,.99) 0%,rgba(248,251,251,.975) 36%,rgba(247,251,251,.93) 56%,rgba(246,250,250,.84) 74%,rgba(245,249,249,.62) 87%,rgba(245,249,249,.3) 95%,rgba(244,249,249,0) 100%)}
 .ending h2{font-family:var(--serif);font-weight:700;font-size:min(3vw,43px);line-height:1.2;letter-spacing:.04em;color:#0d2838;margin:0 0 12px;text-shadow:0 2px 26px rgba(255,255,255,.7);white-space:nowrap}
 .ending>p{font-size:clamp(12px,.95vw,13.5px);line-height:1.9;color:#2d4c5c;margin:0 0 9px;font-weight:450;text-align:justify}
 .credits{border-top:1px solid rgba(17,44,60,.3);padding-top:8px;margin-top:2px}
@@ -426,7 +427,8 @@ body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,bod
   .intro .lead + .lead{margin-top:5px}
   .scroll-tip{margin-top:10px;font-size:9px}
   .scroll-tip .line{width:34px}
-  .ending{left:calc(var(--stage-w) * 1vw - 95.8vw);width:40vw}
+  .ending{width:40vw}
+  .ending::before{inset:-56px -48px -62px -48px;background:radial-gradient(ellipse 48% 46% at 50% 50%,rgba(249,252,252,.985) 0%,rgba(248,251,251,.97) 38%,rgba(247,251,251,.92) 58%,rgba(246,250,250,.82) 78%,rgba(245,249,249,.56) 90%,rgba(245,249,249,.26) 96%,rgba(244,249,249,0) 100%)}
   .ending h2{font-size:min(26px,3.8vw);line-height:1.16;margin-bottom:5px}
   .ending>p{font-size:10px;line-height:1.72;margin-bottom:4px}
   .credits{display:none}
@@ -485,7 +487,8 @@ body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,bod
   .intro .lead{font-size:9.8px;line-height:1.64;max-width:330px}
   .intro .lead + .lead{margin-top:4px}
   .scroll-tip{margin-top:6px;font-size:8.5px}
-  .ending{left:calc(var(--stage-w) * 1vw - 96vw);width:46vw}
+  .ending{width:46vw}
+  .ending::before{inset:-48px -48px -52px -48px}
   .ending h2{font-size:min(25px,4.3vw)}
   .ending>p{font-size:9.8px;line-height:1.64;margin-bottom:3px}
 }
@@ -893,10 +896,15 @@ if (document.documentElement.classList.contains('shell')) return;   // 竖屏外
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const vp = $('#viewport'), stage = $('#stage'), bg = $('#bg'), svg = $('#ropes');
+const endingEl = document.querySelector('.ending');
 if (bg && !bg.getAttribute('src') && bg.dataset.src) bg.src = bg.dataset.src;   // 图片延迟到真正显示的页面再加载
-const STAGE_VW = 736;          // 与 CSS --stage-w 保持一致（前 636vw 为长卷，末 100vw 为结尾屏）
 const ROPE_START = 41;         // 绳索起点（vw）
-const ROPE_END = 630;          // 绳索终点（vw）：在结尾屏（636vw 起）之前收束
+let ropeEnd = 600;             // 绳索终点（vw）：最后一张照片右缘向后一小段即截断
+let endLeftXv = 610;           // 结尾块左缘（vw）
+let stageVw = 680;             // 舞台总宽（vw）：结尾块 + 右侧留白构成最后一屏（与 CSS --stage-w 同步）
+const ROPE_TAIL_MIN = 24, ROPE_TAIL_MAX = 48;   // 绳尾伸出最后一张照片右缘的长度（px，随屏宽 3% 夹在 24—48px）
+const END_TRAIL_VW = 8;        // 结语右侧仅留 8vw 空余（结尾已是最后一屏，不再拖长空白）
+const END_GAP_MIN = 26, END_GAP_MIN_SHORT = 17, END_GAP_MAX = 38;   // 绳尾到结语的间隔（vw）：末屏左侧留给最后一张照片约 3vw
 const SHORT_MAX_H = 600;
 const LOOP_R = 14;             // 夹子挂环中心到夹子顶部的距离（与 clipSym 对应）
 const CLIP_SHORT = 0.76;       // 短屏夹子缩放（长卷与档案页共用同一比例）
@@ -920,20 +928,20 @@ function ropeY(xv){
 
 function ropePath(){
   const pxPerVw = W / 100, pts = [];
-  const startPx = ROPE_START * pxPerVw, endPx = ROPE_END * pxPerVw;
+  const startPx = ROPE_START * pxPerVw, endPx = ropeEnd * pxPerVw;
   const step = Math.max(10, Math.round(16 * pxPerVw) / 8);
   for (let x = startPx; x <= endPx + 0.5; x += step){
     pts.push([x, ropeY(x / pxPerVw)]);
   }
-  pts.push([endPx, ropeY(ROPE_END)]);
+  pts.push([endPx, ropeY(ropeEnd)]);
   let d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
   for (let i = 1; i < pts.length; i++) d += ' L' + pts[i][0].toFixed(1) + ' ' + pts[i][1].toFixed(1);
   return d;
 }
 
 function buildRopes(){
-  // 以舞台实际像素为坐标系（636vw 宽），与 CSS 尺寸 1:1 对应，避免 SVG 默认等比居中导致绳索只画在中段
-  const stagePx = STAGE_VW * W / 100;
+  // 以舞台实际像素为坐标系（stageVw 宽），与 CSS 尺寸 1:1 对应，避免 SVG 默认等比居中导致绳索只画在中段
+  const stagePx = stageVw * W / 100;
   svg.setAttribute('viewBox', '0 0 ' + stagePx.toFixed(2) + ' ' + H);
   svg.removeAttribute('width');
   svg.removeAttribute('height');
@@ -942,7 +950,7 @@ function buildRopes(){
   ['rope-shadow', 'rope-outline', 'rope-main', 'rope-fiber'].forEach(cls => {
     html += '<path class="' + cls + '" d="' + d + '"/>';
   });
-  [ROPE_START, ROPE_END].forEach(xv => {
+  [ROPE_START, ropeEnd].forEach(xv => {
     html += '<circle class="rope-end" cx="' + (xv * W / 100).toFixed(1) + '" cy="' + ropeY(xv).toFixed(1) + '" r="6"/>';
   });
   svg.innerHTML = html;
@@ -958,7 +966,8 @@ function layout(){
   const fit = shortMode ? Math.min(1, H / 400) : Math.max(0.78, Math.min(1, H / 760));
   const bottomLimit = H - (shortMode ? 38 : 50);   // 相纸下沿必须留在底栏之上
 
-  $$('.hang').forEach(el => {
+  const hangs = $$('.hang');
+  hangs.forEach(el => {
     const d = el.dataset;
     const ax = parseFloat(d.ax);
     const y = ropeY(ax);
@@ -979,6 +988,25 @@ function layout(){
     el.style.width = w.toFixed(1) + 'px';
   });
 
+  // 绳尾只从最后一张照片右缘向后伸出一小段即截断；结尾屏紧跟其后（最后一屏仍为 100vw）
+  const lastHang = hangs[hangs.length - 1];
+  if (lastHang){
+    const lastAx = parseFloat(lastHang.dataset.ax);
+    const lastRightPx = lastAx * W / 100 + lastHang.offsetWidth / 2;
+    const tailPx = Math.max(ROPE_TAIL_MIN, Math.min(ROPE_TAIL_MAX, W * 0.03));
+    ropeEnd = Math.round((lastRightPx + tailPx) * 10000 / W) / 100;
+    const photoWvw = lastHang.offsetWidth * 100 / W;
+    const tailVw = ropeEnd - lastRightPx * 100 / W;
+    const blockWvw = endingEl ? endingEl.offsetWidth * 100 / W : 36;
+    // 末屏构图：左侧留约 3vw → 最后一张照片 → 绳尾 → 间隔 → 结语 → 右侧 8vw；屏幕富余时把间隔撑开（上限 38vw），窄屏保底 26vw / 17vw
+    let gap = 100 - END_TRAIL_VW - 3 - photoWvw - tailVw - blockWvw;
+    gap = Math.max(shortMode ? END_GAP_MIN_SHORT : END_GAP_MIN, Math.min(END_GAP_MAX, gap));
+    endLeftXv = Math.round((ropeEnd + gap) * 100) / 100;
+    stageVw = Math.round((endLeftXv + blockWvw + END_TRAIL_VW) * 100) / 100;
+    document.documentElement.style.setProperty('--end-left', String(endLeftXv));
+    document.documentElement.style.setProperty('--stage-w', String(stageVw));
+    if (chapterMarks.length) chapterMarks[chapterMarks.length - 1].x = endLeftXv - 35;
+  }
   buildRopes();
   updateBg();
   if (archVisible) layoutArchiveVisual();
@@ -1001,7 +1029,7 @@ function updateBg(){
 const chapterMarks = $$('.hang').map(el => ({
   x: parseFloat(el.dataset.ax) - 25,      // 照片中心行至视口约 55% 处时切换年份
   year: el.querySelector('.p-year').textContent.split('·')[0].trim()
-})).concat([{ x: STAGE_VW - 100 + 4.4 - 20, year: '尾声' }]);
+})).concat([{ x: 600, year: '尾声' }]);   // x 在 layout() 中按结尾块实际位置更新
 const railEl = $('#rail');
 let railDrop = null, railW = 0, dropW = 0;
 /* 底栏冰轨：结霜轨道（带冰凌小凸起、裂纹与星芒）+ 会被融开的蓝色水路 + 一滴融水标记 */
