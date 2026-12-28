@@ -1675,27 +1675,44 @@ const methodGate = (function(){
     })() },
 
     /* 2012：三人在绝缘子串和导线上攀着，系红保险绳，做三相短接 */
+    /* 2012：三层导线从杆塔上从上到下挂开，三名作业人员一人站一根导线，红色短接线把三相逐层接起来 */
     p2012: { dur: 1750, svg: (function(){
       const armFwd = '<path d="M8 -12 L15 -8" fill="none" stroke="' + INK + '" stroke-width="2.4"/>';
-      return '<g class="m-in">'
-        + '<path d="M12 6 V94 M12 24 H54" fill="none" stroke="' + INK + '" stroke-width="3"/>'
-        + '<path d="M54 24 V48" fill="none" stroke="' + INK + '" stroke-width="1.8"/>'
-        + '<ellipse cx="54" cy="29" rx="5" ry="2.2" fill="' + ICEF + '" stroke="' + ICE + '" stroke-width="1.6"/>'
-        + '<ellipse cx="54" cy="35" rx="5" ry="2.2" fill="' + ICEF + '" stroke="' + ICE + '" stroke-width="1.6"/>'
-        + '<ellipse cx="54" cy="41" rx="5" ry="2.2" fill="' + ICEF + '" stroke="' + ICE + '" stroke-width="1.6"/>'
-        + '<path d="M12 22 Q84 30 154 20" fill="none" stroke="' + INK + '" stroke-width="2.2"/>'
-        + '<path d="M54 48 Q104 53 154 47" fill="none" stroke="' + INK + '" stroke-width="2.8"/>'
-        + '<ellipse cx="130" cy="49" rx="6" ry="4" fill="' + ICEL + '" stroke="' + ICE + '" stroke-width="1.5"/>'
-        + '<path d="M130 53 v4.4" fill="none" stroke="' + ICE + '" stroke-width="1.8"/>'
-        + drop(130, 60, .8)
-        + '<g transform="translate(70 49.3) scale(.62,.62)">' + person({ hat: '#7fb2c7', arm: armFwd }) + '</g>'
-        + '<g transform="translate(88 50.2) scale(.62,.62)">' + person({ hat: '#e2a15c', lean: 10, arm: armFwd }) + '</g>'
-        + '<g transform="translate(108 50.3) scale(.62,.62)">' + person({ hat: '#7fb2c7', arm: armFwd }) + '</g>'
-        + '<path d="M67 41.5 Q58 30 74 25.4 M87 42 Q78 30 94 25.8 M107 42.2 Q98 30 114 25.2" fill="none" stroke="' + RED + '" stroke-width="1.6"/>'
-        + '<circle cx="74" cy="25.4" r="1.5" fill="' + RED + '"/><circle cx="94" cy="25.8" r="1.5" fill="' + RED + '"/><circle cx="114" cy="25.2" r="1.5" fill="' + RED + '"/>'
-        + '<path class="m-draw" d="M78 51 Q89 66 100 51.5" fill="none" stroke="' + RED + '" stroke-width="2.6" stroke-dasharray="60" stroke-dashoffset="60"/>'
-        + snow([[24, 62, 1.2, 0], [64, 74, 1.1, .35], [118, 14, 1.2, .5], [146, 68, 1.1, .75]])
-        + '</g>';
+      const ys = [26, 53, 80];
+      let g = '<g class="m-in">';
+      // 左侧杆塔立柱
+      g += '<path d="M10 3 V97" fill="none" stroke="' + INK + '" stroke-width="2.8"/>';
+      // 每层一片绝缘子串（4 只瓷瓶）加一根导线
+      ys.forEach(function(y){
+        g += '<g transform="translate(10 ' + (y - 3.6) + ') rotate(8)">'
+          + '<path d="M0 0 H26" fill="none" stroke="' + INK + '" stroke-width="1.5"/>'
+          + '<ellipse cx="5" cy="0" rx="4.4" ry="2.6" fill="' + ICEF + '" stroke="' + ICE + '" stroke-width="1.5"/>'
+          + '<ellipse cx="11.5" cy="0" rx="4.4" ry="2.6" fill="' + ICEF + '" stroke="' + ICE + '" stroke-width="1.5"/>'
+          + '<ellipse cx="18" cy="0" rx="4.4" ry="2.6" fill="' + ICEF + '" stroke="' + ICE + '" stroke-width="1.5"/>'
+          + '<ellipse cx="24.5" cy="0" rx="4.4" ry="2.6" fill="' + ICEF + '" stroke="' + ICE + '" stroke-width="1.5"/>'
+          + '</g>'
+          + '<path d="M36 ' + (y + 0.2) + ' Q96 ' + (y + 2.4) + ' 154 ' + (y - 0.6) + '" fill="none" stroke="' + INK + '" stroke-width="2.4"/>';
+      });
+      // 三名作业人员：从上到下各站一根导线，横向略错开
+      g += '<g transform="translate(68 27) scale(.48)">' + person({ hat: '#7fb2c7', lean: 9, arm: armFwd }) + '</g>';
+      g += '<g transform="translate(86 54.1) scale(.48)">' + person({ hat: '#e2a15c', lean: 7, arm: armFwd, delay: .2 }) + '</g>';
+      g += '<g transform="translate(64 81) scale(.48)">' + person({ hat: '#7fb2c7', lean: 10, arm: armFwd, delay: .36 }) + '</g>';
+      // 每人身上的红色安全绳：绕过脚下导线，垂下一截
+      [[68, 27], [86, 54.1], [64, 81]].forEach(function(q){
+        const px = q[0], py = q[1];
+        g += '<path d="M' + (px + 1) + ' ' + (py - 6) + ' Q' + (px + 6) + ' ' + (py - 3.5) + ' ' + (px + 3.5) + ' ' + (py + .3)
+          + ' M' + (px + 3.5) + ' ' + (py + .3) + ' Q' + (px + 2.2) + ' ' + (py + 7) + ' ' + (px + 4.4) + ' ' + (py + 13)
+          + '" fill="none" stroke="' + RED + '" stroke-width="1.4" stroke-linecap="round"/>';
+      });
+      // 三相短接线：红色导线从上层钳到中层再钳到下层（虚线画出）
+      g += '<path class="m-draw" style="animation-delay:.4s;animation-duration:.9s" d="M118 26.8 C122 34 114 44 118 53.8 C122 62 114 72 118 80.8" fill="none" stroke="' + RED + '" stroke-width="2.4" stroke-dasharray="72" stroke-dashoffset="72"/>';
+      g += '<circle cx="118" cy="26.8" r="2" fill="' + RED + '" stroke="' + PAPER + '" stroke-width=".8"/>'
+        + '<circle cx="118" cy="53.8" r="2" fill="' + RED + '" stroke="' + PAPER + '" stroke-width=".8"/>'
+        + '<circle cx="118" cy="80.8" r="2" fill="' + RED + '" stroke="' + PAPER + '" stroke-width=".8"/>';
+      g += '<circle class="m-ping" cx="118" cy="53.8" r="5" fill="none" stroke="' + WARM + '" stroke-width="1.5" style="animation-delay:.95s;animation-duration:.65s"/>';
+      g += '<circle class="m-ping" cx="118" cy="80.8" r="5" fill="none" stroke="' + WARM + '" stroke-width="1.5" style="animation-delay:1.25s;animation-duration:.5s"/>';
+      g += snow([[24, 64, 1.2, 0], [58, 14, 1.1, .35], [140, 16, 1.2, .55], [148, 66, 1.1, .8]]);
+      return g + '</g>';
     })() },
 
     /* 2013：雪脊上，三名观冰员上山量冰；远处风机在转，头顶是导线 */
