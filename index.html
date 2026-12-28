@@ -46,7 +46,7 @@ body.arch-open #snow{z-index:66}
 .rope-end{fill:#dcd5c4;stroke:#394644;stroke-width:1.8}
 
 /* ── 开篇 ───────────────────────────────── */
-.intro{position:absolute;left:4.4vw;top:12.5vh;width:36vw;max-width:510px;z-index:6}
+.intro{position:absolute;left:4.4vw;top:50%;transform:translateY(-50%);width:36vw;max-width:510px;z-index:6}
 /* 光晕统一用 radial-gradient(ellipse 48% 48% at 50% 50%)：在盒子边缘之前就已渐变到全透明，不会出现任何矩形硬边 */
 .intro::before{content:"";position:absolute;z-index:-1;inset:-11vh -12vw -13vh -12vw;pointer-events:none;background:radial-gradient(ellipse 48% 48% at 50% 50%,rgba(245,249,250,.86) 0%,rgba(244,249,250,.72) 34%,rgba(243,248,249,.46) 58%,rgba(242,248,248,.2) 78%,rgba(241,247,248,0) 100%)}
 .intro h1{font-family:var(--serif);font-weight:700;font-size:clamp(58px,7.2vw,114px);line-height:1;letter-spacing:.07em;color:#0d2838;margin:0 0 22px -5px;text-shadow:0 2px 26px rgba(255,255,255,.7)}
@@ -385,7 +385,7 @@ body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,bod
   .rail{height:20px;margin:0 8px}
   .rail-drop{width:17px;height:22px;margin:-12px 0 0 -8.5px}
   .rail-drop::before{width:52px;height:38px;margin:-19px 0 0 -26px}
-  .intro{left:4.2vw;top:8.5vh;width:35vw}
+  .intro{left:4.2vw;top:50%;width:35vw}
   .intro h1{font-size:clamp(44px,6.2vw,66px);margin-bottom:14px}
   .intro .sub{font-size:13.5px;line-height:1.5;margin-bottom:7px}
   .intro .lead{font-size:10.5px;line-height:1.78;max-width:300px}
