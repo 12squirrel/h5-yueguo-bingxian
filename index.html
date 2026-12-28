@@ -49,11 +49,7 @@ body.arch-open #snow{z-index:66}
 .intro{position:absolute;left:4.4vw;top:12.5vh;width:36vw;max-width:510px;z-index:6}
 /* 光晕统一用 radial-gradient(ellipse 48% 48% at 50% 50%)：在盒子边缘之前就已渐变到全透明，不会出现任何矩形硬边 */
 .intro::before{content:"";position:absolute;z-index:-1;inset:-11vh -12vw -13vh -12vw;pointer-events:none;background:radial-gradient(ellipse 48% 48% at 50% 50%,rgba(245,249,250,.86) 0%,rgba(244,249,250,.72) 34%,rgba(243,248,249,.46) 58%,rgba(242,248,248,.2) 78%,rgba(241,247,248,0) 100%)}
-.eyebrow{display:flex;align-items:center;gap:9px;font-size:10px;font-weight:800;letter-spacing:.2em;color:#3d5f70;margin-bottom:16px;text-shadow:0 1px 10px rgba(255,255,255,.8)}
-.eyebrow::before{content:"";width:24px;height:1px;background:#3d5f70}
-.intro h1{font-family:var(--serif);font-weight:700;font-size:clamp(58px,7.2vw,114px);line-height:1;letter-spacing:.07em;color:#0d2838;margin:0 0 12px -5px;text-shadow:0 2px 26px rgba(255,255,255,.7)}
-.intro .en{font-size:10px;font-weight:800;letter-spacing:.36em;color:#4c6b7b;margin-bottom:20px}
-.intro .rule{width:42px;height:2px;background:var(--rust);margin-bottom:15px}
+.intro h1{font-family:var(--serif);font-weight:700;font-size:clamp(58px,7.2vw,114px);line-height:1;letter-spacing:.07em;color:#0d2838;margin:0 0 22px -5px;text-shadow:0 2px 26px rgba(255,255,255,.7)}
 .intro .sub{font-family:var(--serif);font-size:clamp(16px,1.5vw,21px);line-height:1.55;color:#17384a;margin:0 0 11px;letter-spacing:.01em}
 .intro .lead{font-size:clamp(12px,.95vw,13.5px);line-height:1.95;color:#2d4c5c;margin:0;max-width:418px;font-weight:450}
 .scroll-tip{display:inline-flex;align-items:center;gap:11px;margin-top:26px;font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#1d4052}
@@ -127,9 +123,6 @@ body.topbar-hidden .topbar{opacity:0;transform:translateY(-10px)}
 body.arch-open .topbar{transition:none}
 .brand{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.13em;text-shadow:0 1px 8px rgba(255,255,255,.8)}
 .brand svg{width:14px;height:17px;flex:none}
-.top-hint{display:flex;align-items:center;gap:16px;font-size:9.5px;font-weight:600;letter-spacing:.11em;color:#315463;text-shadow:0 1px 8px rgba(255,255,255,.85)}
-.top-hint span{display:inline-flex;align-items:center;gap:8px}
-.top-hint span+span::before{content:"";width:1px;height:9px;background:rgba(49,84,99,.4)}
 
 .bottom{position:fixed;left:0;right:0;bottom:0;height:var(--bottombar);z-index:40;display:flex;align-items:center;gap:16px;padding:0 4.3vw;pointer-events:none;
   background:linear-gradient(0deg,rgba(222,238,246,.96) 0%,rgba(227,241,247,.74) 58%,rgba(228,241,247,0) 100%);color:#17394a}
@@ -385,8 +378,6 @@ body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,bod
 @media (max-height:600px){
   :root{--topbar:38px;--bottombar:32px}
   .topbar{padding:0 3.4vw}
-  .top-hint{font-size:8.5px;letter-spacing:.08em;gap:10px}
-  .top-hint span:first-child{display:none}
   .brand{font-size:9.5px;letter-spacing:.1em}
   .bottom{padding:0 3.4vw;gap:10px}
   .b-left{font-size:8.5px;letter-spacing:.1em}
@@ -395,10 +386,7 @@ body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,bod
   .rail-drop{width:17px;height:22px;margin:-12px 0 0 -8.5px}
   .rail-drop::before{width:52px;height:38px;margin:-19px 0 0 -26px}
   .intro{left:4.2vw;top:8.5vh;width:35vw}
-  .intro .eyebrow{font-size:8.5px;margin-bottom:9px;letter-spacing:.16em}
-  .intro h1{font-size:clamp(44px,6.2vw,66px);margin-bottom:8px}
-  .intro .en{font-size:8.5px;letter-spacing:.26em;margin-bottom:11px}
-  .intro .rule{margin-bottom:9px;width:32px}
+  .intro h1{font-size:clamp(44px,6.2vw,66px);margin-bottom:14px}
   .intro .sub{font-size:13.5px;line-height:1.5;margin-bottom:7px}
   .intro .lead{font-size:10.5px;line-height:1.78;max-width:300px}
   .scroll-tip{margin-top:12px;font-size:9px}
@@ -509,10 +497,6 @@ body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,bod
     </svg>
     <span>越过冰线</span>
   </div>
-  <div class="top-hint">
-    <span>2008 至 2026 防冰抗冰影像长卷</span>
-    <span>横向拖动 · 点击照片查看影像档案</span>
-  </div>
 </header>
 
 <div id="viewport" tabindex="0" aria-label="横向影像长卷，可拖动浏览">
@@ -525,10 +509,7 @@ body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,bod
 
   <!-- 开篇 -->
   <section class="intro">
-    <div class="eyebrow">南方电网防冰抗冰 · 融合新闻长卷</div>
     <h1>越过冰线</h1>
-    <div class="en">CROSSING THE ICE LINE · 2008—2026</div>
-    <div class="rule"></div>
     <p class="sub">从人围着火焰设备除冰，到无人机把机器人吊上导线</p>
     <p class="lead">沿着一条穿过雪山的线路往前走。绳子上的每一张照片，都是有人在冰天雪地里待过的现场，从2008年山脊上的火焰，到2026年无人机吊上导线的机器人，都在里头。点开任意一张，看看那年冰天雪地里发生过什么。</p>
     <div class="scroll-tip"><span>横向拖动，沿线前行</span><span class="line"></span></div>
