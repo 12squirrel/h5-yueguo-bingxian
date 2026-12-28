@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#d9e5e9">
 <title>一根电线上的冰雪攻防战｜南方电网防冰抗冰影像长卷</title>
-<script>if(window.top===window&&window.matchMedia&&matchMedia('(orientation:portrait) and (max-width:900px)').matches)document.documentElement.classList.add('shell');</script>
+<script>if(window.top===window){if(window.matchMedia&&matchMedia('(orientation:portrait) and (max-width:900px)').matches)document.documentElement.classList.add('shell');}else{document.documentElement.classList.add('inframe');}</script>
 <style>
 :root{
   --ink:#112c3c; --ink-2:#254454; --ink-3:#47616f;
@@ -512,6 +512,7 @@ body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,bod
 }
 /* 手机竖屏且浏览器不让页面跟着横过来时（微信、夸克等内置浏览器），由页尾脚本用横屏尺寸的同页 iframe 当画布再旋转，里面的布局仍是横屏 */
 html.shell,html.shell body{overflow:hidden;background:#dce7ea}
+html.inframe #viewport,html.inframe .arch-text{touch-action:none}
 html.shell body>*{display:none!important}
 html.shell body>#rotFrame{display:block!important;position:fixed;left:0;top:0;width:100vw;height:100vh;border:0;margin:0;padding:0;background:#dce7ea;transform-origin:0 0;z-index:2147483647}
 html.shell body>#rotHint{display:flex!important;position:fixed;left:50%;bottom:8.5vh;transform:translateX(-50%);z-index:2147483648;align-items:center;gap:9px;padding:10px 18px 10px 14px;border-radius:999px;background:rgba(255,255,255,.93);color:#173b4d;font-family:var(--sans);font-size:13px;letter-spacing:.04em;white-space:nowrap;box-shadow:0 8px 26px rgba(15,42,58,.22);pointer-events:none;opacity:0;animation:rotHint 4.2s ease forwards}
@@ -896,6 +897,7 @@ const SHORT_MAX_H = 600;
 const LOOP_R = 14;             // 夹子挂环中心到夹子顶部的距离（与 clipSym 对应）
 const CLIP_SHORT = 0.76;       // 短屏夹子缩放（长卷与档案页共用同一比例）
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const inFrame = window.top !== window.self;   // 在竖屏外壳的旋转 iframe 里：原生触摸滚动不生效，改由脚本接管拖动
 let W = 0, H = 0, shortMode = false, rafLayout = 0, bgW = 4096, suppressClick = false;
 
 /* ───────── 绳索数学：一根绳贯穿全程，自然下垂 ───────── */
@@ -1066,20 +1068,24 @@ function update(){
 }
 
 /* ───────── 拖拽（鼠标）与惯性 ───────── */
-let dragging = false, dragMoved = false, captured = false, pointerId = 0, startX = 0, startScroll = 0, lastX = 0, lastT = 0, velocity = 0, inertiaRaf = 0;
+let dragging = false, dragMoved = false, captured = false, pointerId = 0, startX = 0, startScroll = 0, lastX = 0, lastT = 0, velocity = 0, inertiaRaf = 0, dragTouch = false, dragSlop = 4;
 function stopInertia(){ if (inertiaRaf){ cancelAnimationFrame(inertiaRaf); inertiaRaf = 0; } }
 vp.addEventListener('pointerdown', e => {
-  if (e.pointerType !== 'mouse' || e.button !== 0) return;
   if (archVisible) return;
+  if (e.pointerType === 'touch'){
+    // 普通页面里触摸交给浏览器原生惯性滚动；只有竖屏外壳的旋转 iframe 里原生触摸滚动失效，才由脚本接管
+    if (!inFrame || !e.isPrimary) return;
+  } else if (e.pointerType !== 'mouse' || e.button !== 0) return;
   dragging = true; dragMoved = false; captured = false; pointerId = e.pointerId;
+  dragTouch = e.pointerType === 'touch'; dragSlop = dragTouch ? 8 : 4;
   startX = e.clientX; lastX = e.clientX; lastT = performance.now();
   startScroll = vp.scrollLeft; velocity = 0;
   stopInertia();
 });
 vp.addEventListener('pointermove', e => {
-  if (!dragging) return;
+  if (!dragging || e.pointerId !== pointerId) return;
   const dx = e.clientX - startX;
-  if (!dragMoved && Math.abs(dx) > 4){
+  if (!dragMoved && Math.abs(dx) > dragSlop){
     dragMoved = true;
     vp.classList.add('dragging');
   }
@@ -1096,14 +1102,15 @@ vp.addEventListener('pointermove', e => {
     lastX = e.clientX; lastT = now;
   }
 });
-function endDrag(){
+function endDrag(e){
   if (!dragging) return;
+  if (e && e.pointerId !== pointerId) return;
   dragging = false;
   vp.classList.remove('dragging');
   if (!dragMoved) return;
   // 拖拽后抑制随之而来的 click，避免误开档案
   suppressClick = true;
-  setTimeout(() => { suppressClick = false; }, 90);
+  setTimeout(() => { suppressClick = false; }, dragTouch ? 360 : 90);
   if (reduceMotion) return;
   let v = Math.max(-3.4, Math.min(3.4, velocity));
   if (Math.abs(v) < 0.06) return;
@@ -1294,6 +1301,60 @@ $$('.photo img').forEach(img => {
 const archEl = $('#archive'), archGhost = $('#archGhost'), archCount = $('#archCount'), archBack = $('#archBack');
 const archVisual = $('#archVisual'), archPrint = $('#archPrint'), archImg = $('#archImg'), archPlate = $('#archPlate');
 const archCap = $('#archCap'), archText = $('#archText'), archInner = $('#archInner'), fog = $('#fog');
+
+// 竖屏外壳的旋转 iframe 里，档案正文（.arch-text）的上下滑动也由脚本接管（touch-action:none 已关闭原生手势）
+(function touchScrollText(){
+  if (!inFrame || !archText) return;
+  let id = 0, down = false, moved = false, sy = 0, st = 0, ly = 0, lt = 0, v = 0, raf = 0, lockClick = false, lockTimer = 0;
+  const stop = () => { if (raf){ cancelAnimationFrame(raf); raf = 0; } };
+  archText.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'touch' || !e.isPrimary) return;
+    id = e.pointerId; down = true; moved = false;
+    sy = e.clientY; ly = e.clientY; lt = performance.now(); st = archText.scrollTop; v = 0;
+    stop();
+  });
+  archText.addEventListener('pointermove', e => {
+    if (!down || e.pointerId !== id) return;
+    const dy = e.clientY - sy;
+    if (!moved){
+      if (Math.abs(dy) < 8) return;
+      moved = true;
+      try { archText.setPointerCapture(id); } catch (_) {}
+    }
+    if (e.cancelable) e.preventDefault();
+    archText.scrollTop = st - dy;
+    const now = performance.now(), dt = now - lt;
+    if (dt > 0){ v = (ly - e.clientY) / dt; ly = e.clientY; lt = now; }
+  });
+  const end = e => {
+    if (!down || (e && e.pointerId !== id)) return;
+    down = false;
+    if (!moved) return;
+    lockClick = true;
+    clearTimeout(lockTimer);
+    lockTimer = setTimeout(() => { lockClick = false; }, 360);
+    if (reduceMotion) return;
+    let sp = Math.max(-3, Math.min(3, v));
+    if (Math.abs(sp) < 0.06) return;
+    let last = performance.now();
+    const step = now => {
+      const dt = Math.min(34, now - last); last = now;
+      archText.scrollTop += sp * dt * 0.95;
+      sp *= Math.pow(0.93, dt / 16.7);
+      if (Math.abs(sp) > 0.025) raf = requestAnimationFrame(step); else raf = 0;
+    };
+    raf = requestAnimationFrame(step);
+  };
+  archText.addEventListener('pointerup', end);
+  archText.addEventListener('pointercancel', end);
+  window.addEventListener('blur', () => end());
+  archText.addEventListener('click', e => {
+    if (!lockClick) return;
+    lockClick = false;
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
+})();
 let archId = null, archVisible = false, fogBusy = false, storyBusy = false, switchTimer = 0, savedScroll = 0, lastOpener = null;
 
 archImg.addEventListener('load', () => { archPrint.classList.remove('load-fail'); archImg.classList.add('loaded'); });
