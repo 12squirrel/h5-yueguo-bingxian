@@ -100,19 +100,19 @@ button.photo{display:block;width:100%;padding:0;margin:0;border:0;color:inherit;
 .hang[data-id="p2012"] figcaption{cursor:default}
 
 /* ── 结尾 ───────────────────────────────── */
-.ending{position:absolute;left:590vw;top:9.5vh;width:min(28vw,400px);z-index:6}
+.ending{position:absolute;left:590vw;top:28vh;width:min(38vw,460px);z-index:6}
 .ending::before{content:"";position:absolute;z-index:-1;inset:-130px -190px -140px -190px;pointer-events:none;
   background:radial-gradient(ellipse 48% 46% at 50% 50%,rgba(248,251,251,.975) 0%,rgba(247,250,250,.94) 36%,rgba(246,250,250,.8) 56%,rgba(245,249,249,.55) 74%,rgba(245,249,249,.28) 88%,rgba(244,249,249,0) 100%)}
-.ending h2{font-family:var(--serif);font-weight:700;font-size:clamp(32px,3.3vw,52px);line-height:1.22;letter-spacing:.04em;color:#0d2837;margin:0 0 15px;text-shadow:0 1px 14px rgba(255,255,255,.55)}
-.ending>p{font-size:clamp(12px,.92vw,13px);line-height:1.95;color:#2a4757;margin:0 0 16px;font-weight:450;text-align:justify}
-.credits{border-top:1px solid rgba(17,44,60,.3);padding-top:10px;margin-top:4px}
-.credits h4{font-size:9px;font-weight:800;letter-spacing:.17em;color:var(--rust-deep);margin:0 0 7px}
-.credits ol{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:src}
+.ending h2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,3vw,46px);line-height:1.2;letter-spacing:.04em;color:#0d2837;margin:0 0 10px;text-shadow:0 1px 14px rgba(255,255,255,.55)}
+.ending>p{font-size:clamp(11.5px,.9vw,13px);line-height:1.78;color:#2a4757;margin:0 0 8px;font-weight:450;text-align:justify}
+.credits{border-top:1px solid rgba(17,44,60,.3);padding-top:8px;margin-top:2px}
+.credits h4{font-size:9px;font-weight:800;letter-spacing:.17em;color:var(--rust-deep);margin:0 0 5px}
+.credits ol{list-style:none;margin:0;padding:0;display:grid;gap:3px;counter-reset:src}
 .credits li{position:relative;padding-left:17px;font-size:9.8px;line-height:1.62;color:#203f50;counter-increment:src}
 .credits li::before{content:counter(src,decimal-leading-zero);position:absolute;left:0;top:1px;color:var(--rust-deep);font-weight:800;font-size:8.5px;letter-spacing:.02em}
 .credits a{color:#1c3c4d;text-decoration:underline;text-decoration-color:rgba(28,60,77,.4);text-underline-offset:2px}
 .credits a:hover{color:var(--rust-deep)}
-.back-start{display:inline-flex;align-items:center;gap:8px;margin-top:13px;padding:7px 13px;background:rgba(250,250,246,.55);border:1px solid rgba(17,44,60,.42);color:#17384a;font-size:10px;font-weight:700;letter-spacing:.1em;cursor:pointer;border-radius:2px;transition:background .2s}
+.back-start{display:inline-flex;align-items:center;gap:8px;margin-top:9px;padding:5px 11px;background:rgba(250,250,246,.55);border:1px solid rgba(17,44,60,.42);color:#17384a;font-size:9.5px;font-weight:700;letter-spacing:.1em;cursor:pointer;border-radius:2px;transition:background .2s}
 .back-start:hover{background:rgba(255,255,255,.85)}
 
 /* ── 固定界面 ───────────────────────────── */
@@ -423,12 +423,12 @@ body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,bod
   .intro .lead + .lead{margin-top:5px}
   .scroll-tip{margin-top:10px;font-size:9px}
   .scroll-tip .line{width:34px}
-  .ending{top:6.5vh;width:43vw}
+  .ending{width:43vw}
   .ending::before{inset:-56px -48px -62px -48px;background:radial-gradient(ellipse 48% 46% at 50% 50%,rgba(248,251,251,.97) 0%,rgba(247,250,250,.93) 38%,rgba(246,250,250,.78) 58%,rgba(245,249,249,.5) 78%,rgba(245,249,249,.2) 92%,rgba(244,249,249,0) 100%)}
-  .ending h2{font-size:30px;line-height:1.18;margin-bottom:8px}
-  .ending>p{font-size:10.5px;line-height:1.75;margin-bottom:8px}
+  .ending h2{font-size:26px;line-height:1.16;margin-bottom:5px}
+  .ending>p{font-size:9.6px;line-height:1.6;margin-bottom:4px}
   .credits{display:none}
-  .back-start{margin-top:9px;padding:5px 10px;font-size:9px}
+  .back-start{margin-top:6px;padding:4px 9px;font-size:8.5px}
   .p-title{font-size:13px;margin:4px 0 3px;line-height:1.28}
   .p-brief{font-size:9.6px;line-height:1.56;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
   .p-credit{font-size:8px;margin-top:3px;line-height:1.35}
@@ -483,6 +483,9 @@ body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,bod
   .intro .lead{font-size:9.8px;line-height:1.64;max-width:330px}
   .intro .lead + .lead{margin-top:4px}
   .scroll-tip{margin-top:6px;font-size:8.5px}
+  .ending h2{font-size:25px}
+  .ending>p{font-size:9.4px;line-height:1.56;margin-bottom:3px}
+  .ending::before{inset:-48px -48px -52px -48px}
 }
 @media (max-height:340px){
   .intro{width:50vw}
@@ -491,6 +494,9 @@ body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,bod
   .intro .lead{font-size:9px;line-height:1.55;max-width:290px}
   .intro .lead + .lead{margin-top:3px}
   .scroll-tip{margin-top:5px;font-size:8px}
+  .ending h2{font-size:21px;margin-bottom:3px}
+  .ending>p{font-size:8.5px;line-height:1.46;margin-bottom:2px}
+  .back-start{margin-top:4px;padding:3px 8px;font-size:8px}
 }
 @media (prefers-reduced-motion:reduce){
   .scroll-tip .line::after,.rotate-icon{animation:none}
@@ -745,8 +751,11 @@ html.shell.rot-done body>#rotHint{display:none!important}
 
   <!-- 结尾 -->
   <section class="ending">
-    <h2>越过冰线，<br>守住灯火。</h2>
-    <p>冰雪还会再来，线路仍穿行于群山。2008年，人在覆冰的山脊上，围着火焰设备给冰层加热；2026年，人在两公里外，隔着实时画面遥控无人机把机器人吊上导线，不用停电。十八年过去，设备换了一代又一代，想做的事却一直没变。让冰情早一点被看见，让上去的人少一分危险，让山下的灯一直亮着。冰线还在那里，越过它的，从来不只是技术。</p>
+    <h2>越过冰雪，<br>守住灯火。</h2>
+    <p>冰雪还会再来，输电线路依然穿行在崇山峻岭之间。</p>
+    <p>从2008年，工作人员冒着严寒，围着火焰设备一点点融化导线上的冰层；到2026年，工作人员在两公里外远程操控，无人机将除冰机器人送上导线。十八年间，除冰的方式不断改变，人与冰雪较量的方式也从未停止。</p>
+    <p>从徒步巡线到智能观冰，从人工融冰到机器人自主除冰，每一次技术进步，都在让覆冰更早被发现，让除冰作业更加安全高效。</p>
+    <p>设备会更新，技术会进步，但守护万家灯火的初心始终如一。当冰雪再次落在线路上，总有人在想办法，让光明不因风雪而中断。</p>
     <div class="credits">
       <h4>影像与报道来源</h4>
       <ol>
@@ -881,6 +890,7 @@ if (document.documentElement.classList.contains('shell')) return;   // 竖屏外
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const vp = $('#viewport'), stage = $('#stage'), bg = $('#bg'), svg = $('#ropes');
+const endingEl = document.querySelector('.ending');
 if (bg && !bg.getAttribute('src') && bg.dataset.src) bg.src = bg.dataset.src;   // 图片延迟到真正显示的页面再加载
 const STAGE_VW = 636;          // 与 CSS --stage-w 保持一致
 const ROPE_START = 41;         // 绳索起点（vw）
@@ -968,6 +978,12 @@ function layout(){
   });
 
   buildRopes();
+  // 尾声整块文字放在绳索下方：取尾声横向范围（590vw 至绳尾）内绳索最高的位置，再留一段间距
+  if (endingEl){
+    let endRopeY = 0;
+    for (let xv = 590; xv <= ROPE_END; xv++) endRopeY = Math.max(endRopeY, ropeY(xv));
+    endingEl.style.top = Math.round(endRopeY + (shortMode ? 8 : 14)) + 'px';
+  }
   updateBg();
   if (archVisible) layoutArchiveVisual();
   update();
