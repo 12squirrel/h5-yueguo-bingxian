@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#d9e5e9">
-<title>越过冰线｜南方电网防冰抗冰影像长卷</title>
+<title>一根电线上的冰雪攻防战｜南方电网防冰抗冰影像长卷</title>
 <style>
 :root{
   --ink:#112c3c; --ink-2:#254454; --ink-3:#47616f;
@@ -49,10 +49,12 @@ body.arch-open #snow{z-index:66}
 .intro{position:absolute;left:4.4vw;top:50%;transform:translateY(-50%);width:36vw;max-width:510px;z-index:6}
 /* 光晕统一用 radial-gradient(ellipse 48% 48% at 50% 50%)：在盒子边缘之前就已渐变到全透明，不会出现任何矩形硬边 */
 .intro::before{content:"";position:absolute;z-index:-1;inset:-11vh -12vw -13vh -12vw;pointer-events:none;background:radial-gradient(ellipse 48% 48% at 50% 50%,rgba(245,249,250,.86) 0%,rgba(244,249,250,.72) 34%,rgba(243,248,249,.46) 58%,rgba(242,248,248,.2) 78%,rgba(241,247,248,0) 100%)}
-.intro h1{font-family:var(--serif);font-weight:700;font-size:clamp(58px,7.2vw,114px);line-height:1;letter-spacing:.07em;color:#0d2838;margin:0 0 22px -5px;text-shadow:0 2px 26px rgba(255,255,255,.7)}
-.intro .sub{font-family:var(--serif);font-size:clamp(16px,1.5vw,21px);line-height:1.55;color:#17384a;margin:0 0 11px;letter-spacing:.01em}
-.intro .lead{font-size:clamp(12px,.95vw,13.5px);line-height:1.95;color:#2d4c5c;margin:0;max-width:418px;font-weight:450}
-.scroll-tip{display:inline-flex;align-items:center;gap:11px;margin-top:26px;font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#1d4052}
+.intro h1{font-family:var(--serif);font-weight:700;font-size:clamp(38px,4.7vw,76px);line-height:1.14;letter-spacing:.05em;color:#0d2838;margin:0 0 18px -3px;text-shadow:0 2px 26px rgba(255,255,255,.7)}
+.intro h1 span{display:block;white-space:nowrap}
+.intro .sub{font-family:var(--serif);font-size:clamp(15px,1.36vw,19.5px);line-height:1.55;color:#17384a;margin:0 0 14px;letter-spacing:.01em}
+.intro .lead{font-size:clamp(12px,.95vw,13.5px);line-height:1.9;color:#2d4c5c;margin:0;max-width:418px;font-weight:450}
+.intro .lead + .lead{margin-top:9px}
+.scroll-tip{display:inline-flex;align-items:center;gap:11px;margin-top:20px;font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#1d4052}
 .scroll-tip .line{position:relative;display:block;width:46px;height:1px;background:rgba(29,64,82,.55);overflow:hidden}
 .scroll-tip .line::after{content:"";position:absolute;inset:0;background:var(--rust);animation:tipmove 2.6s cubic-bezier(.6,.05,.3,.95) infinite}
 @keyframes tipmove{0%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
@@ -416,11 +418,12 @@ body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,bod
   .rail{height:20px;margin:0 8px}
   .rail-drop{width:17px;height:22px;margin:-12px 0 0 -8.5px}
   .rail-drop::before{width:52px;height:38px;margin:-19px 0 0 -26px}
-  .intro{left:4.2vw;top:50%;width:35vw}
-  .intro h1{font-size:clamp(44px,6.2vw,66px);margin-bottom:14px}
-  .intro .sub{font-size:13.5px;line-height:1.5;margin-bottom:7px}
-  .intro .lead{font-size:10.5px;line-height:1.78;max-width:300px}
-  .scroll-tip{margin-top:12px;font-size:9px}
+  .intro{left:4.2vw;top:50%;width:40vw}
+  .intro h1{font-size:clamp(30px,4.8vw,48px);margin-bottom:10px;line-height:1.1}
+  .intro .sub{font-size:12px;line-height:1.45;margin-bottom:6px}
+  .intro .lead{font-size:10px;line-height:1.72;max-width:340px}
+  .intro .lead + .lead{margin-top:5px}
+  .scroll-tip{margin-top:10px;font-size:9px}
   .scroll-tip .line{width:34px}
   .ending{top:6.5vh;width:43vw}
   .ending::before{inset:-56px -48px -62px -48px;background:radial-gradient(ellipse 48% 46% at 50% 50%,rgba(248,251,251,.97) 0%,rgba(247,250,250,.93) 38%,rgba(246,250,250,.78) 58%,rgba(245,249,249,.5) 78%,rgba(245,249,249,.2) 92%,rgba(244,249,249,0) 100%)}
@@ -476,6 +479,23 @@ body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,bod
   .arch-nav button small{font-size:7.5px;max-width:110px}
   .arch-hint{display:none}
   .puff{display:none}
+}
+/* 矮横屏（手机横放，高 ≤410px）：四段导语也要能整块放进顶底栏之间 */
+@media (max-height:410px){
+  .intro{left:4vw;width:46vw;max-width:none}
+  .intro h1{font-size:clamp(26px,4.3vw,40px);margin-bottom:8px;line-height:1.08}
+  .intro .sub{font-size:11.5px;line-height:1.4;margin-bottom:5px}
+  .intro .lead{font-size:9.8px;line-height:1.64;max-width:330px}
+  .intro .lead + .lead{margin-top:4px}
+  .scroll-tip{margin-top:6px;font-size:8.5px}
+}
+@media (max-height:340px){
+  .intro{width:50vw}
+  .intro h1{font-size:24px;margin-bottom:6px}
+  .intro .sub{font-size:10.5px;margin-bottom:4px}
+  .intro .lead{font-size:9px;line-height:1.55;max-width:290px}
+  .intro .lead + .lead{margin-top:3px}
+  .scroll-tip{margin-top:5px;font-size:8px}
 }
 @media (prefers-reduced-motion:reduce){
   .scroll-tip .line::after,.rotate-icon{animation:none}
@@ -554,9 +574,12 @@ body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,bod
 
   <!-- 开篇 -->
   <section class="intro">
-    <h1>越过冰线</h1>
-    <p class="sub">从人围着火焰设备除冰，到无人机把机器人吊上导线</p>
-    <p class="lead">沿着一条穿过雪山的线路往前走。绳子上的每一张照片，都是有人在冰天雪地里待过的现场，从2008年山脊上的火焰，到2026年无人机吊上导线的机器人，都在里头。点开任意一张，看看那年冰天雪地里发生过什么。</p>
+    <h1><span>一根电线上的</span><span>冰雪攻防战</span></h1>
+    <p class="sub">从2008年冰灾到智能除冰，记录南方电网的技术进化</p>
+    <p class="lead">一场冰灾，让人们看见了冰雪之下的电力守护有多不容易。</p>
+    <p class="lead">2008年冬天，寒潮席卷南方，雨雪不断落在输电线路上，越积越厚的冰层给电网带来了严峻考验。为了让线路重新畅通，电力工作人员顶着严寒，翻山越岭、巡线除冰。那时，与冰雪较量，更多靠的是人的双脚、双手和经验。</p>
+    <p class="lead">十八年过去，面对覆冰，南方电网有了更多新办法：无人机升空、激光设备作业、智能机器人沿着导线破冰……曾经需要工作人员冒险完成的任务，正逐渐有了更安全、更高效的技术方案。</p>
+    <p class="lead">从一场冰灾开始，沿着一根输电线，看看这场持续多年的冰雪攻防战，究竟发生了怎样的变化。</p>
     <div class="scroll-tip"><span>横向拖动，沿线前行</span><span class="line"></span></div>
   </section>
 
