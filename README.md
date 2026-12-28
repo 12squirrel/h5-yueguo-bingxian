@@ -4,7 +4,8 @@
 
 **在线访问：https://12squirrel.github.io/h5-yueguo-bingxian/**
 
-- 页面为单文件 `index.html`（原生 HTML/CSS/JS + 内联 SVG，无外部库），图片放在 `图片/`。
+- 页面为单文件 `index.html`（原生 HTML/CSS/JS + 内联 SVG，无外部库），图片放在 `图片/`，背景音乐在 `音频/`。
+- 背景音乐 Dennis Kuo《Starry Winter》；右上角圆形音符按钮开关音乐，旁边滑杆调音量（会记住音量）。
 - 建议横屏观看；手机竖屏打开会提示把手机横过来。
 - 操作：左右拖动长卷；点击照片进入档案页；`Esc` 或「回到长卷」返回；档案页内 `←` `→` 翻看别的年份。
 
