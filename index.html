@@ -155,17 +155,21 @@ body.arch-open .music{transition:none}
   background:linear-gradient(0deg,rgba(222,238,246,.96) 0%,rgba(227,241,247,.74) 58%,rgba(228,241,247,0) 100%);color:#17394a}
 .b-left{font-size:9.5px;font-weight:800;letter-spacing:.15em;white-space:nowrap}
 /* 冰面融线：底栏是一段结着霜的冰轨，走过的地方被融开一道蓝色水路，位置标记是一滴融水 */
-.rail{position:relative;flex:1;height:24px;margin:0 11px;--p:0%}
+.rail{position:relative;flex:1;height:24px;margin:0 11px;--px:10px}
 .rail-ice,.rail-melt{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .rail-ice{filter:drop-shadow(0 1px 1.6px rgba(15,48,64,.3))}
-.rail-melt{clip-path:inset(-6px calc(100% - var(--p)) -6px -8px)}
+.rail-melt{clip-path:inset(-6px calc(100% - var(--px)) -6px -8px)}
 .rail-spark{animation:spark 3.8s ease-in-out infinite}
 @keyframes spark{0%,100%{opacity:.2}50%{opacity:.95}}
 .rail-flow{animation:flow 2.6s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-108}}
-.rail-drop{position:absolute;left:0;top:50%;width:20px;height:26px;margin:-14px 0 0 -10px;z-index:3;pointer-events:none;will-change:left}
+.rail-drop{position:absolute;left:10px;top:50%;width:20px;height:26px;margin:-14px 0 0 -10px;z-index:3;pointer-events:auto;cursor:grab;touch-action:none;will-change:left}
+.rail-drop.dragging{cursor:grabbing}
+.rail-drop:focus-visible{outline:2px solid #3f6a7e;outline-offset:3px;border-radius:8px}
+.rail-drop.dragging::before,.rail-drop:hover::before{background:radial-gradient(ellipse at 50% 50%,rgba(130,204,248,.62) 0%,rgba(62,146,212,.36) 42%,rgba(62,146,212,0) 72%)}
+body.rail-dragging{cursor:grabbing;user-select:none}
 .rail-drop svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 2px rgba(84,30,16,.36)) drop-shadow(0 0 7px rgba(76,158,224,.62))}
-.rail-drop::before{content:"";position:absolute;left:50%;top:62%;width:66px;height:46px;margin:-23px 0 0 -33px;border-radius:50%;z-index:-1;pointer-events:none;
+.rail-drop::before{content:"";position:absolute;left:50%;top:62%;width:66px;height:46px;margin:-23px 0 0 -33px;border-radius:50%;z-index:-1;pointer-events:auto;
   background:radial-gradient(ellipse at 50% 50%,rgba(120,196,242,.5) 0%,rgba(62,146,212,.3) 42%,rgba(62,146,212,0) 72%)}
 .rail-drop::after{content:"";position:absolute;left:50%;bottom:0;width:14px;height:5px;margin-left:-7px;border-radius:50%;border:1px solid rgba(46,128,190,.62);pointer-events:none;animation:drip 2.6s ease-out infinite}
 @keyframes drip{0%{transform:scale(.5);opacity:.85}70%{transform:scale(1.9);opacity:0}100%{transform:scale(1.9);opacity:0}}
@@ -829,7 +833,7 @@ html.shell.rot-done body>#rotHint{display:none!important}
 
 <div class="method" id="method" hidden aria-hidden="true"></div>
 
-<div class="bottom" aria-hidden="true">
+<div class="bottom">
   <span class="b-left">2008 至 2026</span>
   <div class="rail" id="rail"></div>
   <span class="b-count" id="counter">序章 · 0%</span>
@@ -986,6 +990,7 @@ function layout(){
   }
   updateBg();
   if (archVisible) layoutArchiveVisual();
+  if (railEl){ railW = railEl.getBoundingClientRect().width; dropW = railDrop ? railDrop.getBoundingClientRect().width : 0; }
   update();
 }
 
@@ -1006,7 +1011,7 @@ const chapterMarks = $$('.hang').map(el => ({
   year: el.querySelector('.p-year').textContent.split('·')[0].trim()
 })).concat([{ x: 565, year: '尾声' }]);
 const railEl = $('#rail');
-let railDrop = null;
+let railDrop = null, railW = 0, dropW = 0;
 /* 底栏冰轨：结霜轨道（带冰凌小凸起、裂纹与星芒）+ 会被融开的蓝色水路 + 一滴融水标记 */
 (function buildRail(){
   if (!railEl) return;
@@ -1051,7 +1056,7 @@ let railDrop = null;
     + '<path d="' + mt.join(' ') + ' ' + mb.join(' ') + ' Z" fill="url(#meltGrad)"/>'
     + '<path class="rail-flow" d="' + mid.join(' ') + '" fill="none" stroke="rgba(230,247,255,.88)" stroke-width="1.3" stroke-dasharray="7 11" stroke-linecap="round" vector-effect="non-scaling-stroke"/>'
     + '</svg>';
-  const drop = '<span class="rail-drop" id="railDot" aria-hidden="true"><svg viewBox="0 0 20 26"><defs>'
+  const drop = '<span class="rail-drop" id="railDot" role="slider" aria-label="长卷浏览进度，可拖动" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0" title="拖动水滴定位进度"><svg viewBox="0 0 20 26"><defs>'
     + '<linearGradient id="dropGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9e4ff"/><stop offset=".45" stop-color="#3b93cf"/><stop offset="1" stop-color="#164e7e"/></linearGradient></defs>'
     + '<path d="M10 1.8 C10 7.4 2.9 11.6 2.9 17.3 A7.1 7.1 0 0 0 17.1 17.3 C17.1 11.6 10 7.4 10 1.8 Z" fill="url(#dropGrad)" stroke="rgba(226,246,255,.78)" stroke-width=".8"/>'
     + '<ellipse cx="7.1" cy="15.7" rx="1.45" ry="2.7" transform="rotate(-24 7.1 15.7)" fill="#fff" opacity=".72"/></svg></span>';
@@ -1064,9 +1069,16 @@ function update(){
   const max = vp.scrollWidth - vp.clientWidth;
   if (max <= 0) return;
   const p = Math.min(1, Math.max(0, vp.scrollLeft / max));
-  const pct = (p * 100).toFixed(1) + '%';
-  if (railEl) railEl.style.setProperty('--p', pct);
-  if (railDrop) railDrop.style.left = pct;
+  if (railEl){
+    // 水滴中心在轨道内走完全程（两端各留半个水滴宽，不越出轨道）；融水末端始终对准水滴中心
+    const cx = dropW && railW > dropW ? dropW / 2 + p * (railW - dropW) : p * railW;
+    railEl.style.setProperty('--px', cx.toFixed(2) + 'px');
+    if (railDrop){
+      railDrop.style.left = cx.toFixed(2) + 'px';
+      const v = String(Math.round(p * 100));
+      if (railDrop.getAttribute('aria-valuenow') !== v) railDrop.setAttribute('aria-valuenow', v);
+    }
+  }
   const centerVw = vp.scrollLeft / W * 100 + 28;
   let label = '序章';
   for (const m of chapterMarks){ if (centerVw >= m.x - 2) label = m.year; }
@@ -1144,6 +1156,51 @@ vp.addEventListener('wheel', e => {
     vp.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 32 : 1.05);
   }
 }, { passive: false });
+
+/* ───────── 进度水滴：拖动水滴 = 直接设置长卷进度（与可滚动范围 1:1 对应） ───────── */
+let dropDragId = -1, dropRect = null, dropHalf = 0, dropTravel = 1, dropGrab = 0;
+function dropMoveTo(clientX){
+  if (!railEl || !dropRect) return;
+  // 水滴中心的可移动范围 = 轨道内 [dropHalf, 轨道宽 - dropHalf]，与 0—100% 进度一一对应
+  const ratio = Math.min(1, Math.max(0, (clientX - dropGrab - dropRect.left - dropHalf) / dropTravel));
+  stopInertia();
+  const max = vp.scrollWidth - vp.clientWidth;
+  vp.scrollLeft = Math.round(ratio * max);
+  update();   // 立即同步水滴、融水、年份进度与背景视差，不等 scroll 事件
+}
+if (railDrop && railEl){
+  railDrop.addEventListener('pointerdown', e => {
+    if (archVisible) return;
+    if (e.pointerType === 'mouse' ? e.button !== 0 : (e.pointerType === 'touch' && !e.isPrimary)) return;
+    e.preventDefault();
+    dropDragId = e.pointerId;
+    dropRect = railEl.getBoundingClientRect();
+    dropHalf = (dropW || railDrop.offsetWidth) / 2;
+    dropTravel = Math.max(1, dropRect.width - dropHalf * 2);
+    const curCenter = dropRect.left + (parseFloat(railDrop.style.left) || dropHalf);
+    dropGrab = e.clientX - curCenter;   // 保留抓住水滴时的相对位置，起拖不跳动
+    railDrop.classList.add('dragging');
+    document.body.classList.add('rail-dragging');
+    try { railDrop.setPointerCapture(dropDragId); } catch (_) {}
+    dropMoveTo(e.clientX);
+  });
+  window.addEventListener('pointermove', e => {
+    if (dropDragId < 0 || e.pointerId !== dropDragId) return;
+    if (e.cancelable) e.preventDefault();
+    dropMoveTo(e.clientX);
+  }, { passive: false });
+  const endDropDrag = e => {
+    if (dropDragId < 0 || (e && e.pointerId !== dropDragId)) return;
+    const id = dropDragId;
+    dropDragId = -1;
+    railDrop.classList.remove('dragging');
+    document.body.classList.remove('rail-dragging');
+    try { railDrop.releasePointerCapture(id); } catch (_) {}
+  };
+  window.addEventListener('pointerup', endDropDrag);
+  window.addEventListener('pointercancel', endDropDrag);
+  window.addEventListener('blur', () => endDropDrag());
+}
 
 /* ───────── 影像档案数据（全部来自已核对报道） ───────── */
 const ARCHIVE = {
