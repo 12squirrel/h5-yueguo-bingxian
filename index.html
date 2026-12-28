@@ -13,7 +13,7 @@
   --paper:#f8f5ee; --ice:#dbe7eb;
   --serif:"Source Han Serif SC Heavy","Source Han Serif SC","Noto Serif SC","Songti SC","STSong","SimSun",serif;
   --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
-  --stage-w:636;
+  --stage-w:736;
   --topbar:52px; --bottombar:42px;
 }
 *{box-sizing:border-box}
@@ -100,11 +100,10 @@ button.photo{display:block;width:100%;padding:0;margin:0;border:0;color:inherit;
 .hang[data-id="p2012"] figcaption{cursor:default}
 
 /* ── 结尾 ───────────────────────────────── */
-.ending{position:absolute;left:590vw;top:28vh;width:min(38vw,460px);z-index:6}
-.ending::before{content:"";position:absolute;z-index:-1;inset:-130px -190px -140px -190px;pointer-events:none;
-  background:radial-gradient(ellipse 48% 46% at 50% 50%,rgba(248,251,251,.975) 0%,rgba(247,250,250,.94) 36%,rgba(246,250,250,.8) 56%,rgba(245,249,249,.55) 74%,rgba(245,249,249,.28) 88%,rgba(244,249,249,0) 100%)}
-.ending h2{font-family:var(--serif);font-weight:700;font-size:min(3vw,43px);line-height:1.2;letter-spacing:.04em;color:#0d2837;margin:0 0 10px;text-shadow:0 1px 14px rgba(255,255,255,.55);white-space:nowrap}
-.ending>p{font-size:clamp(11.5px,.9vw,13px);line-height:1.78;color:#2a4757;margin:0 0 8px;font-weight:450;text-align:justify}
+.ending{position:absolute;left:calc(var(--stage-w) * 1vw - 95.6vw);top:50%;transform:translateY(-50%);width:36vw;max-width:510px;z-index:6}
+.ending::before{content:"";position:absolute;z-index:-1;inset:-11vh -12vw -13vh -12vw;pointer-events:none;background:radial-gradient(ellipse 48% 48% at 50% 50%,rgba(245,249,250,.86) 0%,rgba(244,249,250,.72) 34%,rgba(243,248,249,.46) 58%,rgba(242,248,248,.2) 78%,rgba(241,247,248,0) 100%)}
+.ending h2{font-family:var(--serif);font-weight:700;font-size:min(3vw,43px);line-height:1.2;letter-spacing:.04em;color:#0d2838;margin:0 0 12px;text-shadow:0 2px 26px rgba(255,255,255,.7);white-space:nowrap}
+.ending>p{font-size:clamp(12px,.95vw,13.5px);line-height:1.9;color:#2d4c5c;margin:0 0 9px;font-weight:450;text-align:justify}
 .credits{border-top:1px solid rgba(17,44,60,.3);padding-top:8px;margin-top:2px}
 .credits h4{font-size:9px;font-weight:800;letter-spacing:.17em;color:var(--rust-deep);margin:0 0 5px}
 .credits ol{list-style:none;margin:0;padding:0;display:grid;gap:3px;counter-reset:src}
@@ -427,10 +426,9 @@ body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,bod
   .intro .lead + .lead{margin-top:5px}
   .scroll-tip{margin-top:10px;font-size:9px}
   .scroll-tip .line{width:34px}
-  .ending{width:43vw}
-  .ending::before{inset:-56px -48px -62px -48px;background:radial-gradient(ellipse 48% 46% at 50% 50%,rgba(248,251,251,.97) 0%,rgba(247,250,250,.93) 38%,rgba(246,250,250,.78) 58%,rgba(245,249,249,.5) 78%,rgba(245,249,249,.2) 92%,rgba(244,249,249,0) 100%)}
-  .ending h2{font-size:min(26px,4.05vw);line-height:1.16;margin-bottom:5px}
-  .ending>p{font-size:9.6px;line-height:1.6;margin-bottom:4px}
+  .ending{left:calc(var(--stage-w) * 1vw - 95.8vw);width:40vw}
+  .ending h2{font-size:min(26px,3.8vw);line-height:1.16;margin-bottom:5px}
+  .ending>p{font-size:10px;line-height:1.72;margin-bottom:4px}
   .credits{display:none}
   .back-start{margin-top:6px;padding:4px 9px;font-size:8.5px}
   .p-title{font-size:13px;margin:4px 0 3px;line-height:1.28}
@@ -487,9 +485,9 @@ body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,bod
   .intro .lead{font-size:9.8px;line-height:1.64;max-width:330px}
   .intro .lead + .lead{margin-top:4px}
   .scroll-tip{margin-top:6px;font-size:8.5px}
-  .ending h2{font-size:min(25px,4.05vw)}
-  .ending>p{font-size:9.4px;line-height:1.56;margin-bottom:3px}
-  .ending::before{inset:-48px -48px -52px -48px}
+  .ending{left:calc(var(--stage-w) * 1vw - 96vw);width:46vw}
+  .ending h2{font-size:min(25px,4.3vw)}
+  .ending>p{font-size:9.8px;line-height:1.64;margin-bottom:3px}
 }
 @media (max-height:340px){
   .intro{width:50vw}
@@ -498,8 +496,9 @@ body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,bod
   .intro .lead{font-size:9px;line-height:1.55;max-width:290px}
   .intro .lead + .lead{margin-top:3px}
   .scroll-tip{margin-top:5px;font-size:8px}
+  .ending{width:50vw}
   .ending h2{font-size:min(21px,4.05vw);margin-bottom:3px}
-  .ending>p{font-size:8.5px;line-height:1.46;margin-bottom:2px}
+  .ending>p{font-size:9px;line-height:1.55;margin-bottom:2px}
   .back-start{margin-top:4px;padding:3px 8px;font-size:8px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -894,11 +893,10 @@ if (document.documentElement.classList.contains('shell')) return;   // 竖屏外
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const vp = $('#viewport'), stage = $('#stage'), bg = $('#bg'), svg = $('#ropes');
-const endingEl = document.querySelector('.ending');
 if (bg && !bg.getAttribute('src') && bg.dataset.src) bg.src = bg.dataset.src;   // 图片延迟到真正显示的页面再加载
-const STAGE_VW = 636;          // 与 CSS --stage-w 保持一致
+const STAGE_VW = 736;          // 与 CSS --stage-w 保持一致（前 636vw 为长卷，末 100vw 为结尾屏）
 const ROPE_START = 41;         // 绳索起点（vw）
-const ROPE_END = 600;          // 绳索终点（vw）
+const ROPE_END = 630;          // 绳索终点（vw）：在结尾屏（636vw 起）之前收束
 const SHORT_MAX_H = 600;
 const LOOP_R = 14;             // 夹子挂环中心到夹子顶部的距离（与 clipSym 对应）
 const CLIP_SHORT = 0.76;       // 短屏夹子缩放（长卷与档案页共用同一比例）
@@ -982,12 +980,6 @@ function layout(){
   });
 
   buildRopes();
-  // 尾声整块文字放在绳索下方：取尾声横向范围（590vw 至绳尾）内绳索最高的位置，再留一段间距
-  if (endingEl){
-    let endRopeY = 0;
-    for (let xv = 590; xv <= ROPE_END; xv++) endRopeY = Math.max(endRopeY, ropeY(xv));
-    endingEl.style.top = Math.round(endRopeY + (shortMode ? 8 : 14)) + 'px';
-  }
   updateBg();
   if (archVisible) layoutArchiveVisual();
   if (railEl){ railW = railEl.getBoundingClientRect().width; dropW = railDrop ? railDrop.getBoundingClientRect().width : 0; }
@@ -1009,7 +1001,7 @@ function updateBg(){
 const chapterMarks = $$('.hang').map(el => ({
   x: parseFloat(el.dataset.ax) - 25,      // 照片中心行至视口约 55% 处时切换年份
   year: el.querySelector('.p-year').textContent.split('·')[0].trim()
-})).concat([{ x: 565, year: '尾声' }]);
+})).concat([{ x: STAGE_VW - 100 + 4.4 - 20, year: '尾声' }]);
 const railEl = $('#rail');
 let railDrop = null, railW = 0, dropW = 0;
 /* 底栏冰轨：结霜轨道（带冰凌小凸起、裂纹与星芒）+ 会被融开的蓝色水路 + 一滴融水标记 */
