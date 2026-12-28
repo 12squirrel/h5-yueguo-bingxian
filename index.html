@@ -103,8 +103,6 @@ button.photo{display:block;width:100%;padding:0;margin:0;border:0;color:inherit;
 .ending{position:absolute;left:590vw;top:9.5vh;width:min(28vw,400px);z-index:6}
 .ending::before{content:"";position:absolute;z-index:-1;inset:-130px -190px -140px -190px;pointer-events:none;
   background:radial-gradient(ellipse 48% 46% at 50% 50%,rgba(248,251,251,.975) 0%,rgba(247,250,250,.94) 36%,rgba(246,250,250,.8) 56%,rgba(245,249,249,.55) 74%,rgba(245,249,249,.28) 88%,rgba(244,249,249,0) 100%)}
-.end-kicker{display:flex;align-items:center;gap:9px;font-size:10px;font-weight:800;letter-spacing:.2em;color:var(--rust-deep);margin-bottom:10px}
-.end-kicker::before{content:"";width:20px;height:1px;background:currentColor}
 .ending h2{font-family:var(--serif);font-weight:700;font-size:clamp(32px,3.3vw,52px);line-height:1.22;letter-spacing:.04em;color:#0d2837;margin:0 0 15px;text-shadow:0 1px 14px rgba(255,255,255,.55)}
 .ending>p{font-size:clamp(12px,.92vw,13px);line-height:1.95;color:#2a4757;margin:0 0 16px;font-weight:450;text-align:justify}
 .credits{border-top:1px solid rgba(17,44,60,.3);padding-top:10px;margin-top:4px}
@@ -114,7 +112,6 @@ button.photo{display:block;width:100%;padding:0;margin:0;border:0;color:inherit;
 .credits li::before{content:counter(src,decimal-leading-zero);position:absolute;left:0;top:1px;color:var(--rust-deep);font-weight:800;font-size:8.5px;letter-spacing:.02em}
 .credits a{color:#1c3c4d;text-decoration:underline;text-decoration-color:rgba(28,60,77,.4);text-underline-offset:2px}
 .credits a:hover{color:var(--rust-deep)}
-.rights-note{font-size:9px;line-height:1.72;color:#3e5866;margin:10px 0 0}
 .back-start{display:inline-flex;align-items:center;gap:8px;margin-top:13px;padding:7px 13px;background:rgba(250,250,246,.55);border:1px solid rgba(17,44,60,.42);color:#17384a;font-size:10px;font-weight:700;letter-spacing:.1em;cursor:pointer;border-radius:2px;transition:background .2s}
 .back-start:hover{background:rgba(255,255,255,.85)}
 
@@ -428,12 +425,9 @@ body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,bod
   .scroll-tip .line{width:34px}
   .ending{top:6.5vh;width:43vw}
   .ending::before{inset:-56px -48px -62px -48px;background:radial-gradient(ellipse 48% 46% at 50% 50%,rgba(248,251,251,.97) 0%,rgba(247,250,250,.93) 38%,rgba(246,250,250,.78) 58%,rgba(245,249,249,.5) 78%,rgba(245,249,249,.2) 92%,rgba(244,249,249,0) 100%)}
-  .end-kicker{font-size:8.5px;margin-bottom:6px}
   .ending h2{font-size:30px;line-height:1.18;margin-bottom:8px}
   .ending>p{font-size:10.5px;line-height:1.75;margin-bottom:8px}
-  .credits{display:block;border-top:0;padding-top:0;margin-top:2px}
-  .credits h4,.credits ol{display:none}
-  .rights-note{font-size:8px;line-height:1.55;margin-top:6px}
+  .credits{display:none}
   .back-start{margin-top:9px;padding:5px 10px;font-size:9px}
   .p-title{font-size:13px;margin:4px 0 3px;line-height:1.28}
   .p-brief{font-size:9.6px;line-height:1.56;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
@@ -751,7 +745,6 @@ html.shell.rot-done body>#rotHint{display:none!important}
 
   <!-- 结尾 -->
   <section class="ending">
-    <div class="end-kicker">尾声 · AFTER THE ICE</div>
     <h2>越过冰线，<br>守住灯火。</h2>
     <p>冰雪还会再来，线路仍穿行于群山。2008年，人在覆冰的山脊上，围着火焰设备给冰层加热；2026年，人在两公里外，隔着实时画面遥控无人机把机器人吊上导线，不用停电。十八年过去，设备换了一代又一代，想做的事却一直没变。让冰情早一点被看见，让上去的人少一分危险，让山下的灯一直亮着。冰线还在那里，越过它的，从来不只是技术。</p>
     <div class="credits">
@@ -763,7 +756,6 @@ html.shell.rot-done body>#rotHint{display:none!important}
         <li><a href="https://huacheng.gz-cmc.com/pages/2024/01/25/SF114449277aedcf9a8b0441f68d65b8.html" target="_blank" rel="noopener">广州日报·新花城《广东电网出动机器人“上线”除冰》</a>（2024-01-25）</li>
         <li><a href="https://www.yndaily.com/html/2026/zhoushi_1218/147399.html" target="_blank" rel="noopener">云南日报《智能装备协同开展线路除冰保电》</a>（2026-12-18）</li>
       </ol>
-      <p class="rights-note">背景全景为 AI 生成的示意场景，非新闻现场影像。</p>
     </div>
     <button class="back-start" type="button" id="backStart"><span>回到开场</span><span>↺</span></button>
   </section>
