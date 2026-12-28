@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#d9e5e9">
 <title>一根电线上的冰雪攻防战｜南方电网防冰抗冰影像长卷</title>
+<script>if(window.top===window&&window.matchMedia&&matchMedia('(orientation:portrait) and (max-width:900px)').matches)document.documentElement.classList.add('shell');</script>
 <style>
 :root{
   --ink:#112c3c; --ink-2:#254454; --ink-3:#47616f;
@@ -509,6 +510,17 @@ body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,bod
   .archive.open .arch-print,.archive.open .arch-plate,.archive.open .arch-cap,.archive.open .arch-inner>*{animation:none}
   .archive.switching .arch-print,.archive.switching .arch-plate,.archive.switching .arch-cap,.archive.switching .arch-inner{transform:none}
 }
+/* 手机竖屏且浏览器不让页面跟着横过来时（微信、夸克等内置浏览器），由页尾脚本用横屏尺寸的同页 iframe 当画布再旋转，里面的布局仍是横屏 */
+html.shell,html.shell body{overflow:hidden;background:#dce7ea}
+html.shell body>*{display:none!important}
+html.shell body>#rotFrame{display:block!important;position:fixed;left:0;top:0;width:100vw;height:100vh;border:0;margin:0;padding:0;background:#dce7ea;transform-origin:0 0;z-index:2147483647}
+html.shell body>#rotHint{display:flex!important;position:fixed;left:50%;bottom:8.5vh;transform:translateX(-50%);z-index:2147483648;align-items:center;gap:9px;padding:10px 18px 10px 14px;border-radius:999px;background:rgba(255,255,255,.93);color:#173b4d;font-family:var(--sans);font-size:13px;letter-spacing:.04em;white-space:nowrap;box-shadow:0 8px 26px rgba(15,42,58,.22);pointer-events:none;opacity:0;animation:rotHint 4.2s ease forwards}
+html.shell body>#rotHint i{display:block;width:17px;height:17px;border:1.6px solid #2e566a;border-radius:3px;position:relative;flex:none;animation:rotHintIcon 2.2s ease-in-out infinite}
+html.shell body>#rotHint i::after{content:"";position:absolute;width:3px;height:3px;border-radius:50%;background:#2e566a;left:50%;bottom:1.5px;margin-left:-1.5px}
+@keyframes rotHint{0%{opacity:0;transform:translateX(-50%) translateY(8px)}8%{opacity:1;transform:translateX(-50%) translateY(0)}78%{opacity:1}100%{opacity:0}}
+@keyframes rotHintIcon{0%,25%{transform:rotate(0)}65%,100%{transform:rotate(90deg)}}
+html.shell.rot-done body>#rotHint{display:none!important}
+@media (prefers-reduced-motion:reduce){html.shell body>#rotHint{display:none!important}}
 </style>
 </head>
 <body>
@@ -562,12 +574,12 @@ body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,bod
     <svg class="m-slash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5 L19.5 19.5"/></svg>
   </button>
 </div>
-<audio id="bgm" src="音频/starry-winter.mp3" loop preload="metadata"></audio>
+<audio id="bgm" data-src="音频/starry-winter.mp3" loop preload="metadata"></audio>
 
 <div id="viewport" tabindex="0" aria-label="横向影像长卷，可拖动浏览">
 <main id="stage">
 
-  <img id="bg" src="图片/00_背景_冰雪山地电网全景.jpg" alt="层叠雪山、森林与跨谷输电线路的冬季山地全景" draggable="false">
+  <img id="bg" data-src="图片/00_背景_冰雪山地电网全景.jpg" alt="层叠雪山、森林与跨谷输电线路的冬季山地全景" draggable="false">
   <div class="bg-tone" aria-hidden="true"></div>
 
   <svg id="ropes" aria-hidden="true"></svg>
@@ -587,7 +599,7 @@ body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,bod
     <svg class="clip" aria-hidden="true"><use href="#clipSym"/></svg>
     <div class="paper">
       <button class="photo" type="button" data-open="p2008" style="aspect-ratio:750/499" aria-label="打开2008年影像档案：冰雪山脊上的火焰">
-        <img src="图片/2008_南方电网历史抗冰照片_待核画面.jpg" alt="2008年历史照片：电力人员在覆冰山脊上操作火焰设备除冰" draggable="false">
+        <img data-src="图片/2008_南方电网历史抗冰照片_待核画面.jpg" alt="2008年历史照片：电力人员在覆冰山脊上操作火焰设备除冰" draggable="false">
         <span class="photo-fallback">照片未能载入<br>请检查“图片”文件夹</span>
         <span class="open-tag" aria-hidden="true"><span>影像档案</span><i>↗</i></span>
       </button>
@@ -604,7 +616,7 @@ body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,bod
     <svg class="clip" aria-hidden="true"><use href="#clipSym"/></svg>
     <div class="paper">
       <button class="photo" type="button" data-open="p2011" style="aspect-ratio:750/500" aria-label="打开2011年影像档案：不惧冰雪的电网人">
-        <img src="图片/2011_电网人员冰雪现场作业.jpg" alt="2011年现场影像：一名电网员工在覆冰设备上作业" draggable="false">
+        <img data-src="图片/2011_电网人员冰雪现场作业.jpg" alt="2011年现场影像：一名电网员工在覆冰设备上作业" draggable="false">
         <span class="photo-fallback">照片未能载入<br>请检查“图片”文件夹</span>
         <span class="open-tag" aria-hidden="true"><span>影像档案</span><i>↗</i></span>
       </button>
@@ -621,7 +633,7 @@ body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,bod
     <svg class="clip" aria-hidden="true"><use href="#clipSym"/></svg>
     <div class="paper">
       <button class="photo" type="button" data-open="p2012" style="aspect-ratio:487/795" aria-label="打开2012年影像档案：输电线路三相短接">
-        <img src="图片/2012_输电线路三相短接作业.jpg" alt="2012年现场影像：作业人员在输电导线上开展三相短接作业（竖幅）" draggable="false">
+        <img data-src="图片/2012_输电线路三相短接作业.jpg" alt="2012年现场影像：作业人员在输电导线上开展三相短接作业（竖幅）" draggable="false">
         <span class="photo-fallback">照片未能载入<br>请检查“图片”文件夹</span>
         <span class="open-tag" aria-hidden="true"><span>影像档案</span><i>↗</i></span>
       </button>
@@ -638,7 +650,7 @@ body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,bod
     <svg class="clip" aria-hidden="true"><use href="#clipSym"/></svg>
     <div class="paper">
       <button class="photo" type="button" data-open="p2013" style="aspect-ratio:750/498" aria-label="打开2013年影像档案：观冰员在四格峰顶巡视">
-        <img src="图片/2013_观冰员山顶巡视.jpg" alt="2013年现场影像：观冰员在四格峰顶巡视输电线路" draggable="false">
+        <img data-src="图片/2013_观冰员山顶巡视.jpg" alt="2013年现场影像：观冰员在四格峰顶巡视输电线路" draggable="false">
         <span class="photo-fallback">照片未能载入<br>请检查“图片”文件夹</span>
         <span class="open-tag" aria-hidden="true"><span>影像档案</span><i>↗</i></span>
       </button>
@@ -655,7 +667,7 @@ body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,bod
     <svg class="clip" aria-hidden="true"><use href="#clipSym"/></svg>
     <div class="paper">
       <button class="photo" type="button" data-open="p2018a" style="aspect-ratio:750/498" aria-label="打开2018年影像档案：喷火无人机首上阵">
-        <img src="图片/2018_六盘水无人机喷火融冰_李泵摄.jpg" alt="2018年现场影像：无人机悬停在覆冰线路旁喷出火焰，六盘水供电局首次无人机喷火融冰作业" draggable="false">
+        <img data-src="图片/2018_六盘水无人机喷火融冰_李泵摄.jpg" alt="2018年现场影像：无人机悬停在覆冰线路旁喷出火焰，六盘水供电局首次无人机喷火融冰作业" draggable="false">
         <span class="photo-fallback">照片未能载入<br>请检查“图片”文件夹</span>
         <span class="open-tag" aria-hidden="true"><span>影像档案</span><i>↗</i></span>
       </button>
@@ -672,7 +684,7 @@ body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,bod
     <svg class="clip" aria-hidden="true"><use href="#clipSym"/></svg>
     <div class="paper">
       <button class="photo" type="button" data-open="p2018b" style="aspect-ratio:800/450" aria-label="打开2018年影像档案：激光大炮远程断冰">
-        <img src="图片/2018_激光清障仪现场融冰.jpg" alt="2018年现场影像：两名工作人员在冰雪中操作第五代激光清障仪" draggable="false">
+        <img data-src="图片/2018_激光清障仪现场融冰.jpg" alt="2018年现场影像：两名工作人员在冰雪中操作第五代激光清障仪" draggable="false">
         <span class="photo-fallback">照片未能载入<br>请检查“图片”文件夹</span>
         <span class="open-tag" aria-hidden="true"><span>影像档案</span><i>↗</i></span>
       </button>
@@ -689,7 +701,7 @@ body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,bod
     <svg class="clip" aria-hidden="true"><use href="#clipSym"/></svg>
     <div class="paper">
       <button class="photo" type="button" data-open="p2022" style="aspect-ratio:750/562" aria-label="打开2022年影像档案：给铁塔装上冰情感知">
-        <img src="图片/2022_耐张塔覆冰监测装置安装_资料图片.jpg" alt="2022年资料图片：两名电力人员在耐张塔绝缘子串上安装导线覆冰监测装置" draggable="false">
+        <img data-src="图片/2022_耐张塔覆冰监测装置安装_资料图片.jpg" alt="2022年资料图片：两名电力人员在耐张塔绝缘子串上安装导线覆冰监测装置" draggable="false">
         <span class="photo-fallback">照片未能载入<br>请检查“图片”文件夹</span>
         <span class="open-tag" aria-hidden="true"><span>影像档案</span><i>↗</i></span>
       </button>
@@ -706,7 +718,7 @@ body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,bod
     <svg class="clip" aria-hidden="true"><use href="#clipSym"/></svg>
     <div class="paper">
       <button class="photo" type="button" data-open="p2024" style="aspect-ratio:900/506" aria-label="打开2024年影像档案：自动除冰机器人上线">
-        <img src="图片/2024_自动除冰机器人作业.jpg" alt="2024年现场影像：自动除冰机器人夹在覆冰导线上作业" draggable="false">
+        <img data-src="图片/2024_自动除冰机器人作业.jpg" alt="2024年现场影像：自动除冰机器人夹在覆冰导线上作业" draggable="false">
         <span class="photo-fallback">照片未能载入<br>请检查“图片”文件夹</span>
         <span class="open-tag" aria-hidden="true"><span>影像档案</span><i>↗</i></span>
       </button>
@@ -723,7 +735,7 @@ body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,bod
     <svg class="clip" aria-hidden="true"><use href="#clipSym"/></svg>
     <div class="paper">
       <button class="photo" type="button" data-open="p2026" style="aspect-ratio:1200/675" aria-label="打开2026年影像档案：无人机吊运，履带破冰">
-        <img src="图片/2026_无人机吊运除冰机器人.jpg" alt="2026年现场影像：雪山线路上，除冰机器人悬在覆冰导线旁作业" draggable="false">
+        <img data-src="图片/2026_无人机吊运除冰机器人.jpg" alt="2026年现场影像：雪山线路上，除冰机器人悬在覆冰导线旁作业" draggable="false">
         <span class="photo-fallback">照片未能载入<br>请检查“图片”文件夹</span>
         <span class="open-tag" aria-hidden="true"><span>影像档案</span><i>↗</i></span>
       </button>
@@ -835,11 +847,48 @@ body.flying .rail-flow,body.flying .rail-spark,body.flying .rail-drop::after,bod
 </div>
 
 <script>
+/* 手机竖屏、浏览器又不跟着横过来时（微信、夸克等内置浏览器），把同页装进一个横屏尺寸的 iframe 再转 90°：
+   里面的 vw/vh、媒体查询、布局全是横屏的，把手机横过来就是正的；浏览器自己转成横屏后把旋转撤掉即可，页面不重载、状态不丢。 */
+(function(){
+  var doc = document.documentElement;
+  if (window.top !== window.self || !doc.classList.contains('shell')) return;
+  var f = document.createElement('iframe');
+  f.id = 'rotFrame';
+  f.title = '一根电线上的冰雪攻防战';
+  f.setAttribute('allow', 'autoplay; fullscreen');
+  f.src = location.href;
+  document.body.appendChild(f);
+  var coarse = window.matchMedia && matchMedia('(pointer:coarse)').matches;
+  if (coarse){
+    var hint = document.createElement('div');
+    hint.id = 'rotHint';
+    hint.setAttribute('aria-hidden', 'true');
+    hint.innerHTML = '<i></i><span>把手机横过来观看</span>';
+    document.body.appendChild(hint);
+  }
+  function fit(){
+    var vw = window.innerWidth, vh = window.innerHeight;
+    if (vw >= vh){
+      doc.classList.add('rot-done');
+      f.style.width = vw + 'px'; f.style.height = vh + 'px'; f.style.transform = 'none';
+    } else {
+      f.style.width = vh + 'px'; f.style.height = vw + 'px';
+      f.style.transform = 'translateX(' + vw + 'px) rotate(90deg)';
+    }
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function(){ setTimeout(fit, 60); setTimeout(fit, 260); });
+})();
+</script>
+<script>
 (function(){
 'use strict';
+if (document.documentElement.classList.contains('shell')) return;   // 竖屏外壳只负责转屏，不重复初始化页面
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const vp = $('#viewport'), stage = $('#stage'), bg = $('#bg'), svg = $('#ropes');
+if (bg && !bg.getAttribute('src') && bg.dataset.src) bg.src = bg.dataset.src;   // 图片延迟到真正显示的页面再加载
 const STAGE_VW = 636;          // 与 CSS --stage-w 保持一致
 const ROPE_START = 41;         // 绳索起点（vw）
 const ROPE_END = 600;          // 绳索终点（vw）
@@ -1237,6 +1286,7 @@ $$('.photo img').forEach(img => {
   const bad = () => { wrap.classList.add('load-fail'); };
   img.addEventListener('load', ok);
   img.addEventListener('error', bad);
+  if (!img.getAttribute('src') && img.dataset.src) img.src = img.dataset.src;
   if (img.complete){ (img.naturalWidth > 0) ? ok() : bad(); }
 });
 
@@ -2167,6 +2217,7 @@ $('#backStart').addEventListener('click', () => {
 (function mbgm(){
   const audio = $('#bgm'), box = $('#music'), btn = $('#musicBtn'), vol = $('#musicVol');
   if (!audio || !box || !btn || !vol) return;
+  if (!audio.getAttribute('src') && audio.dataset.src) audio.src = audio.dataset.src;
   const KEY = 'ygbx_bgm_vol';
   let target = 0.6, raf = 0, playing = false, starting = false, kickOff = () => {};
   try { const v = parseFloat(localStorage.getItem(KEY)); if (isFinite(v) && v >= 0 && v <= 1) target = v; } catch (e) {}
